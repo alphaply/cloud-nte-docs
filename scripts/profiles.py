@@ -12,6 +12,7 @@ release = json.loads((root / 'data/release.json').read_text(encoding='utf-8'))
 parser = argparse.ArgumentParser()
 parser.add_argument('repo', type=Path, nargs='?', default=root.parent / 'cloud-nte-script')
 parser.add_argument('--write', action='store_true')
+parser.add_argument('--candidates', action='store_true')
 args = parser.parse_args()
 
 def git(*cmd):
@@ -40,6 +41,13 @@ with tempfile.TemporaryDirectory() as tmp:
     sys.path.insert(0, tmp)
     from cloud_nte.planning.combat_profiles import ProfilePack
     pack = ProfilePack.model_validate_json(raw).model_dump(mode='json')
+    if args.candidates:
+        teams = json.loads(sys.stdin.buffer.read())
+        for team in teams:
+            validated = ProfilePack.model_validate(team).model_dump(mode='json')
+            if validated != team:
+                raise SystemExit('The assistant changes fields in this team')
+        print(len(teams), 'team templates verified by ProfilePack')
 snapshot = {'source': path, 'sha256': hashlib.sha256(raw).hexdigest(), **pack}
 dst = root / 'data/profiles.json'
 if args.write:

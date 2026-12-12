@@ -2,7 +2,9 @@
 
 [打开文档站](https://alphaply.github.io/cloud-nte-docs/) · [助手主项目](https://github.com/alphaply/cloud-nte-script) · [兑换码数据](data/codes.json) · [角色策略](docs/strategies/index.md)
 
-独立的 VitePress 静态站点。搜索索引、插画、示例截图、图标和 Compose 下载随站点发布。页面无需连接助手，没有登录或提交游戏账号的入口。
+这是面向 Cloud NTE 用户的教程站。[配队教程](https://alphaply.github.io/cloud-nte-docs/strategies/) 解释队伍编号、轮换和技能顺序。[策略档案生成页](https://alphaply.github.io/cloud-nte-docs/strategies/builder.html) 在浏览器内合并已有角色配置，下载可在助手中导入的 JSON。原文件留在本机。搜索索引、插画、示例截图、图标和 Compose 下载随站点发布。
+
+内置参数来自对应助手版本。两种主输出方案是基于内置数据的教学调整，维护在 [data/teams.json](data/teams.json)。CI 会用助手的 ProfilePack 校验生成的三套档案，实际战斗表现需要针对队伍另外验证。
 
 ## 本地维护
 

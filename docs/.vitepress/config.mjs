@@ -15,10 +15,10 @@ const guides = [
     link('清体力与周本','/guide/stamina'),link('查看结果与通知','/guide/logs'),
     link('常见问题','/guide/faq')
   ]},
-  { text:'游戏资料',items:[link('兑换码','/codes/'),link('角色出招策略','/strategies/')] }
+  { text:'队伍与档案',items:[link('配队与出招教程','/strategies/'),link('生成策略档案','/strategies/builder'),link('备份与恢复','/strategies/settings'),link('兑换码','/codes/')] }
 ]
 const strategies = [
-  {text:'角色策略',items:[link('队伍与轮换','/strategies/'),
+  {text:'角色策略',items:[link('配队与出招教程','/strategies/'),link('生成策略档案','/strategies/builder'),
     ...characters.map(c=>link(c.name,'/strategies/'+c.slug)),link('调整与备份档案','/strategies/settings')]},
   {text:'相关指南',items:[link('安排每周计划','/guide/week'),link('清体力与周本','/guide/stamina')]}
 ]
@@ -27,7 +27,7 @@ export default defineConfig({
   vite:{define:{__PACKAGED_AT__:String(Date.now())}},
   lang:'zh-CN',
   title:'Cloud NTE',
-  description:'云异环助手使用指南、兑换码与角色出招策略。查找安装步骤、配置每周计划和清体力关卡。',
+  description:'云异环助手使用手册。学习安装、设置每周计划与清体力关卡，按配队生成可直接导入 Cloud NTE 的角色出招策略。',
   head:[
     ['link',{rel:'icon',href:base + 'mark.svg',type:'image/svg+xml'}],
     ['meta',{name:'theme-color',content:'#344ccf'}],
@@ -38,7 +38,7 @@ export default defineConfig({
   markdown:{ image:{lazyLoading:true} },
   themeConfig:{
     logo:'/mark.svg',
-    nav:[link('首页','/'),link('使用指南','/guide/'),link('兑换码','/codes/'),link('角色策略','/strategies/'),link('常见问题','/guide/faq')],
+    nav:[link('首页','/'),link('使用指南','/guide/'),link('配队与策略','/strategies/'),link('常见问题','/guide/faq'),link('兑换码','/codes/')],
     sidebar:{'/guide/':guides,'/strategies/':strategies},
     socialLinks:[{icon:'github',link:release.repo,ariaLabel:'助手源码'}],
     outline:{level:[2,3],label:'本页目录'}, docFooter:{prev:'上一篇',next:'下一篇'},
