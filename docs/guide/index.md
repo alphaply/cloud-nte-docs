@@ -1,6 +1,6 @@
 # 第一次使用云异环助手
 
-Cloud NTE 在电脑或服务器上运行，通过浏览器操作国服云游戏。安装完成后，手机也能打开你自己部署的控制台。本手册依据助手 [v0.1.4.28](https://github.com/alphaply/cloud-nte-script/tree/v0.1.4.28) 编写。
+Cloud NTE 在电脑或服务器上运行，通过浏览器操作国服云游戏。安装完成后，手机也能打开你自己部署的控制台。本手册依据助手 [v0.1.4.29](https://github.com/alphaply/cloud-nte-script/tree/v0.1.4.29) 编写。
 
 ## 选一个安装入口
 
@@ -20,7 +20,7 @@ Cloud NTE 在电脑或服务器上运行，通过浏览器操作国服云游戏�
 
 ## 接下来，给队伍配置出招
 
-先看[四人配队教程](../strategies/index.md)，分清游戏队伍编号和角色出招参数。想改成明音凛或安魂曲主输出，可以[生成策略 JSON](../strategies/builder.md)，合并已有档案后导入助手。
+先看[四人配队教程](../strategies/index.md)，分清游戏队伍编号和角色出招参数。在时段编辑器点「获取角色策略」选择主输出，也可以[生成策略 JSON](../strategies/builder.md)，带到另一台设备上导入。
 
 ::: tip 已经装好助手了？
 直接查 [17 个模块](./modules.md)、[清体力与周本](./stamina.md)、[角色出招策略](../strategies/index.md) 或 [兑换码](../codes/index.md)。

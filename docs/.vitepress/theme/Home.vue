@@ -13,7 +13,7 @@ const shortcuts = [
 const guides=[
   ['添加账号并完成第一次运行','云时长、登录验证与手动试跑','/guide/login.html'],
   ['选出适合自己的日常模块','17 个模块的用途与建议频率','/guide/modules.html'],
-  ['为队伍配置角色出招策略','选择主输出、合并旧档案并导入 JSON','/strategies/builder.html'],
+  ['为队伍配置角色出招策略','选择主输出、预览差异和应用到时段','/strategies/'],
   ['查看运行结果与通知','核对领奖回执，下载录像和日志','/guide/logs.html']
 ]
 </script>

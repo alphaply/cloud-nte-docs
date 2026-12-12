@@ -113,7 +113,7 @@ function save(){
         <label><input type="checkbox" v-model="replace" :value="row.name" @change="result=''">用新方案替换{{row.name}}整条档案</label>
       </div>
     </template>
-    <p v-else class="warn">新文件只包含勾选角色。助手导入时会替换时段里的整份表单。如果已有自定义角色，请切回「合并已有档案」。</p>
+    <p v-else class="warn">新文件只包含勾选角色。v0.1.4.29 起可以在助手里合并。旧版会替换整份表单，已有自定义角色时请使用「合并已有档案」。</p>
     <h3>3　核对后下载</h3>
     <p v-if="merged.error" role="alert">{{merged.error}}</p>
     <p v-else-if="!chosen.length">请至少选择一个角色。</p>

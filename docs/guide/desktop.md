@@ -1,6 +1,6 @@
 # 电脑安装与更新
 
-从 [v0.1.4.28 源码 ZIP](https://github.com/alphaply/cloud-nte-script/archive/refs/tags/v0.1.4.28.zip) 或 [正式版本列表](https://github.com/alphaply/cloud-nte-script/tags) 下载，完整解压到一个可写、方便长期保留的目录。第一次会联网准备 Python、网页、Chrome 和识别模型，先保留启动窗口。
+从 [v0.1.4.29 源码 ZIP](https://github.com/alphaply/cloud-nte-script/archive/refs/tags/v0.1.4.29.zip) 或 [正式版本列表](https://github.com/alphaply/cloud-nte-script/tags) 下载，完整解压到一个可写、方便长期保留的目录。第一次会联网准备 Python、网页、Chrome 和识别模型，先保留启动窗口。
 
 ## Windows {#windows}
 
@@ -28,4 +28,4 @@ Intel Mac 可以使用 [Docker 部署](./docker.md)。
 
 在「系统设置 → 环境与监控」核对应用版本和资源状态，再去 [登录并运行](./login.md)。
 
-[项目部署说明](https://github.com/alphaply/cloud-nte-script/blob/v0.1.4.28/docs/deployment.md)
+[项目部署说明](https://github.com/alphaply/cloud-nte-script/blob/v0.1.4.29/docs/deployment.md)
