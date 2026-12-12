@@ -1,0 +1,87 @@
+{
+  "source": "src/cloud_nte/game/assets/combat-profiles.json",
+  "sha256": "42f02f0f223303795bcbf08096ce30d09c41756d2b5785bfb897bb16fb199273",
+  "version": "2026.11.16.1",
+  "profiles": [
+    {
+      "role": "support",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 80,
+      "field_seconds": 4.0,
+      "burst_seconds": 0.0,
+      "ultimate_lock_seconds": 3.0,
+      "cooldown_recheck_seconds": 12.0,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.8,
+      "q_settle_seconds": 2.5,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "character": "伊洛伊"
+    },
+    {
+      "role": "sub_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 70,
+      "field_seconds": 6.0,
+      "burst_seconds": 3.5,
+      "ultimate_lock_seconds": 15.0,
+      "cooldown_recheck_seconds": 10.0,
+      "enhanced_e_after_q": true,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.35,
+      "q_settle_seconds": 2.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "character": "黑羽"
+    },
+    {
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 50,
+      "field_seconds": 8.0,
+      "burst_seconds": 12.0,
+      "ultimate_lock_seconds": 20.0,
+      "cooldown_recheck_seconds": 4.0,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": true,
+      "e_settle_seconds": 0.35,
+      "q_settle_seconds": 1.5,
+      "e_hold_seconds": 0.01,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "character": "明音凛"
+    },
+    {
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 40,
+      "field_seconds": 8.0,
+      "burst_seconds": 0.0,
+      "ultimate_lock_seconds": 3.0,
+      "cooldown_recheck_seconds": 4.0,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.35,
+      "q_settle_seconds": 2.5,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "character": "安魂曲"
+    }
+  ]
+}

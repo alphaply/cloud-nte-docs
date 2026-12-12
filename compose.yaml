@@ -1,0 +1,14 @@
+# 只读托管构建好的文档。不会挂载助手的数据库。
+services:
+  docs:
+    image: nginx:1.28-alpine
+    ports:
+      - "${DOCS_BIND:-127.0.0.1}:${DOCS_PORT:-18766}:80"
+    volumes:
+      - ./dist/nas:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 4s
+      retries: 3
+      start_period: 10s

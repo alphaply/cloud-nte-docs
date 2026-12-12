@@ -1,0 +1,72 @@
+import { defineConfig } from 'vitepress'
+import { readFileSync } from 'node:fs'
+import { siteBase } from '../../lib/base.mjs'
+const read = name => JSON.parse(readFileSync(new URL('../../data/' + name + '.json',import.meta.url)))
+const release = read('release'), characters = read('characters'), codes = read('codes')
+const base = siteBase()
+const link = (text,link) => ({text,link})
+const guides = [
+  { text:'开始使用', items:[
+    link('选择安装方式','/guide/'), link('Windows 与 Mac','/guide/desktop'),
+    link('Docker 与 NAS','/guide/docker'), link('首次登录与运行','/guide/login')
+  ]},
+  { text:'设置助手', items:[
+    link('安排每周计划','/guide/week'),link('17 个模块怎么选','/guide/modules'),
+    link('清体力与周本','/guide/stamina'),link('查看结果与通知','/guide/logs'),
+    link('常见问题','/guide/faq')
+  ]},
+  { text:'游戏资料',items:[link('兑换码','/codes/'),link('角色出招策略','/strategies/')] }
+]
+const strategies = [
+  {text:'角色策略',items:[link('队伍与轮换','/strategies/'),
+    ...characters.map(c=>link(c.name,'/strategies/'+c.slug)),link('调整与备份档案','/strategies/settings')]},
+  {text:'相关指南',items:[link('安排每周计划','/guide/week'),link('清体力与周本','/guide/stamina')]}
+]
+export default defineConfig({
+  base,
+  vite:{define:{__PACKAGED_AT__:String(Date.now())}},
+  lang:'zh-CN',
+  title:'Cloud NTE',
+  description:'云异环助手使用指南、兑换码与角色出招策略。查找安装步骤、配置每周计划和清体力关卡。',
+  head:[
+    ['link',{rel:'icon',href:base + 'mark.svg',type:'image/svg+xml'}],
+    ['meta',{name:'theme-color',content:'#344ccf'}],
+    ['meta',{name:'referrer',content:'no-referrer'}]
+  ],
+  cleanUrls:false,
+  outDir:'../dist/' + (base === '/' ? 'nas' : 'pages'),
+  markdown:{ image:{lazyLoading:true} },
+  themeConfig:{
+    logo:'/mark.svg',
+    nav:[link('首页','/'),link('使用指南','/guide/'),link('兑换码','/codes/'),link('角色策略','/strategies/'),link('常见问题','/guide/faq')],
+    sidebar:{'/guide/':guides,'/strategies/':strategies},
+    socialLinks:[{icon:'github',link:release.repo,ariaLabel:'助手源码'}],
+    outline:{level:[2,3],label:'本页目录'}, docFooter:{prev:'上一篇',next:'下一篇'},
+    darkModeSwitchLabel:'外观',lightModeSwitchTitle:'切换至浅色',darkModeSwitchTitle:'切换至深色',
+    sidebarMenuLabel:'目录',returnToTopLabel:'返回顶部',skipToContentLabel:'跳到正文',
+    notFound:{title:'没有找到这一页',quote:'请检查地址，或使用顶部搜索查找文档。',linkText:'返回首页',linkLabel:'返回首页'},
+    footer:{message:'Cloud NTE · 社区维护的非官方使用指南',copyright:'适用于助手 ' + release.version + '　·　资料更新于 ' + release.date},
+    search:{
+      provider:'local',
+      options:{
+        disableQueryPersistence:true,
+        translations:{
+          button:{buttonText:'搜索文档',buttonAriaLabel:'搜索文档'},
+          modal:{displayDetails:'显示详情',resetButtonTitle:'清空搜索',backButtonTitle:'关闭',noResultsText:'未找到相关内容',
+            footer:{selectText:'选择',navigateText:'切换',closeText:'关闭'}}
+        },
+        miniSearch:{
+          options:{tokenize: text => text.match(/[a-z0-9]+|[\u3400-\u9fff]/gi) || []},
+          searchOptions:{combineWith:'AND',fuzzy:false,prefix:true},
+          _splitIntoSections(file){
+            if (file.replaceAll('\\','/').endsWith('/codes/index.md')) {
+              return [{titles:['兑换码速查'],text:'兑换码 礼包码 兑换入口 领取奖励',
+                anchor:''}, ...codes.map(c=>({titles:['兑换码', c.region+' · '+c.code],
+                  text:[c.event,c.rewards,c.code,c.region].join(' '),anchor:c.region==='国服'?'cn-'+c.code:'global-'+c.code}))]
+            }
+          }
+        }
+      }
+    }
+  }
+})

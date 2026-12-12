@@ -1,0 +1,22 @@
+{
+  "name": "cloud-nte-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "vitepress dev docs --host 127.0.0.1",
+    "check": "node --test tests/*.test.mjs && node scripts/check.mjs",
+    "build": "npm run check && vitepress build docs && node scripts/audit.mjs",
+    "build:pages": "node scripts/pages.mjs",
+    "preview": "vitepress preview docs --host 127.0.0.1",
+    "profiles:check": "node scripts/profiles.mjs"
+  },
+  "devDependencies": {
+    "@lucide/vue": "1.91.0",
+    "vitepress": "1.6.4",
+    "vue": "3.5.26"
+  }
+}

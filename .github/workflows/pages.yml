@@ -1,0 +1,66 @@
+name: 校验文档并发布 Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloud-nte-docs-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: 安装文档依赖
+        run: npm ci --no-fund --no-audit
+      - name: 读取已审核的助手提交
+        id: source
+        run: node -e "const sha=require('./data/release.json').sha; if (!/^[0-9a-f]{40}$/.test(sha)) process.exit(1); console.log('sha='+sha)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: alphaply/cloud-nte-script
+          ref: ${{ steps.source.outputs.sha }}
+          path: .source
+          persist-credentials: false
+          sparse-checkout: |
+            src/cloud_nte/core/schemas.py
+            src/cloud_nte/planning/combat_profiles.py
+            src/cloud_nte/game/assets/combat-profiles.json
+            compose.yaml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: 核对角色档案和下载文件
+        run: |
+          python -m pip install "apscheduler>=3.11,<4" "pydantic>=2.11,<3"
+          npm run profiles:check -- .source
+      - name: 构建与检查站内链接
+        run: npm run build:pages
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

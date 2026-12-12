@@ -1,0 +1,11 @@
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+dist/
+artifacts/
+.source/
+.venv/
+__pycache__/
+.env*
+*.log
+.DS_Store
