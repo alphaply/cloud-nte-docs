@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vitepress dev docs --host 127.0.0.1",
     "check": "node --test tests/*.test.mjs && node scripts/check.mjs",
-    "build": "npm run check && vitepress build docs && node scripts/audit.mjs",
+    "build": "npm run check && vitepress build docs && node scripts/catalog.mjs && node scripts/audit.mjs",
     "build:pages": "node scripts/pages.mjs",
     "preview": "vitepress preview docs --host 127.0.0.1",
     "profiles:check": "node scripts/profiles.mjs"

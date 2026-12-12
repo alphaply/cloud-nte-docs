@@ -6,6 +6,8 @@
 
 内置参数来自对应助手版本。两种主输出方案是基于内置数据的教学调整，维护在 [data/teams.json](data/teams.json)。CI 会用助手的 ProfilePack 校验生成的三套档案，实际战斗表现需要针对队伍另外验证。
 
+构建时会从同一份数据生成供助手按需读取的 [策略目录](https://alphaply.github.io/cloud-nte-docs/downloads/strategies.json)。目录包括格式版本、内置资源版本、方案说明和参数改动。使用助手本地的角色参数作为基准，单个目录最多 32 KiB。换版时可把 `dist/nas/downloads/strategies.json` 同步到助手的 `frontend/src/strategyCatalog.json`，供离线使用。
+
 ## 本地维护
 
 使用 Node.js 22.14 及以上版本。首次拉取执行 `npm ci`，再运行 `npm run dev`。普通文档更新仅需此仓库。
