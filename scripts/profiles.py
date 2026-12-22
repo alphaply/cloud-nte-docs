@@ -1,57 +1,49 @@
-"""Read only approved files from the pinned public Git revision."""
-import argparse
-import hashlib
+"""Cross-check the final bytes with the assistant's local, read-only checkout."""
 import json
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
-release = json.loads((root / 'data/release.json').read_text(encoding='utf-8'))
-parser = argparse.ArgumentParser()
-parser.add_argument('repo', type=Path, nargs='?', default=root.parent / 'cloud-nte-script')
-parser.add_argument('--write', action='store_true')
-parser.add_argument('--candidates', action='store_true')
-args = parser.parse_args()
+repo, site = map(Path, sys.argv[1:])
+sys.path.insert(0, str(repo.resolve() / 'src'))
+from cloud_nte.core.catalog_schema import (
+    CodesCatalog, ProfilesV2Pack, RemoteManifest, SynergiesCatalog, to_combat_profile,
+)
+from cloud_nte.planning.combat_profiles import ProfilePack, RoleTuning, builtin_profiles
 
-def git(*cmd):
-    return subprocess.check_output(['git', '-C', str(args.repo), *cmd])
-
-sha = release['sha']
-if git('rev-parse', sha + '^{commit}').decode().strip() != sha:
-    raise SystemExit('Unexpected source commit')
-if not args.write and git('rev-parse', 'HEAD').decode().strip() != sha:
-    # Later local checkouts are fine if the release tag still resolves to this revision.
-    if git('rev-parse', release['version'] + '^{commit}').decode().strip() != sha:
-        raise SystemExit('Release tag has moved')
-path = 'src/cloud_nte/game/assets/combat-profiles.json'
-if git('show', sha + ':compose.yaml') != (root / 'docs/public/downloads/compose.yaml').read_bytes().replace(b'\r\n', b'\n'):
-    raise SystemExit('The public compose download differs from the release file')
-raw = git('show', sha + ':' + path)
-if len(raw) > 128 * 1024:
-    raise SystemExit('Oversized profile pack')
-with tempfile.TemporaryDirectory() as tmp:
-    for name in ('core/schemas.py', 'planning/combat_profiles.py'):
-        dst = Path(tmp) / 'cloud_nte' / name
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_bytes(git('show', sha + ':src/cloud_nte/' + name))
-        (dst.parent / '__init__.py').touch()
-    (Path(tmp) / 'cloud_nte' / '__init__.py').touch()
-    sys.path.insert(0, tmp)
-    from cloud_nte.planning.combat_profiles import ProfilePack
-    pack = ProfilePack.model_validate_json(raw).model_dump(mode='json')
-    if args.candidates:
-        teams = json.loads(sys.stdin.buffer.read())
-        for team in teams:
-            validated = ProfilePack.model_validate(team).model_dump(mode='json')
-            if validated != team:
-                raise SystemExit('The assistant changes fields in this team')
-        print(len(teams), 'team templates verified by ProfilePack')
-snapshot = {'source': path, 'sha256': hashlib.sha256(raw).hexdigest(), **pack}
-dst = root / 'data/profiles.json'
-if args.write:
-    dst.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2)+'\n', encoding='utf-8', newline='\n')
-elif snapshot != json.loads(dst.read_text(encoding='utf-8')):
-    raise SystemExit('Profile snapshot mismatch. Review and re-run with --write.')
-print(release['version'], pack['version'], len(pack['profiles']), 'profiles verified')
+manifest = RemoteManifest.model_validate_json((site / 'downloads/manifest.json').read_bytes())
+print('manifest.json', manifest.version, 'minimum', manifest.min_app_version)
+models = {'profiles_v2': (ProfilesV2Pack, 'profiles'), 'synergies': (SynergiesCatalog, 'reactions'), 'codes': (CodesCatalog, 'codes')}
+builtin = builtin_profiles()
+base = {p.character: p for p in builtin.profiles}
+for key, entry in manifest.files.items():
+    raw = (site / entry.path).read_bytes()
+    entry.verify_bytes(raw)
+    if key == 'strategies_legacy':
+        # Schema 1 has no RemoteDocument model. Check its envelope and revalidate every patch.
+        legacy = json.loads(raw)
+        assert set(legacy) == {'schema', 'builtin', 'teams'} and type(legacy['schema']) is int and legacy['schema'] == 1
+        assert legacy['builtin'] == builtin.version and len(legacy['teams']) == entry.count
+        for team in legacy['teams']:
+            assert set(team) == {'id', 'name', 'intro', 'changes'}
+            for name, patch in team['changes'].items():
+                assert name in base and set(patch) <= set(RoleTuning.model_fields) - {'mechanics'}
+                RoleTuning.model_validate(patch, strict=True)
+            ProfilePack.model_validate({'profiles': [{**p.model_dump(), **team['changes'].get(p.character, {})} for p in builtin.profiles]})
+    else:
+        model, field = models[key]
+        data = model.model_validate_json(raw)
+        assert data.version == manifest.version and data.updated_at == entry.updated_at
+        assert len(getattr(data, field)) == entry.count
+        if key == 'profiles_v2':
+            for p in data.profiles:
+                assert (site / p.guide_path).is_file()
+                for variant in p.role_variants:
+                    to_combat_profile(p, variant)
+                if p.character in base:
+                    variant = 'as_sub_dps' if base[p.character].role == 'sub_dps' and p.role != 'sub_dps' else None
+                    assert p.verified == 'live' and to_combat_profile(p, variant) == base[p.character], p.character
+    print(entry.path, entry.count, entry.bytes, entry.sha256, 'OK')
+examples = json.load(sys.stdin)
+for pack in examples:
+    ProfilePack.model_validate(pack, strict=True)
+print(len(examples), 'simulator exports verified by ProfilePack')

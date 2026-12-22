@@ -11,15 +11,16 @@ const guides = [
     link('Docker 与 NAS','/guide/docker'), link('首次登录与运行','/guide/login')
   ]},
   { text:'设置助手', items:[
-    link('安排每周计划','/guide/week'),link('17 个模块怎么选','/guide/modules'),
-    link('清体力与周本','/guide/stamina'),link('查看结果与通知','/guide/logs'),
+    link('安排每周计划','/guide/week'),link('日常模块怎么选','/guide/modules'),
+    link('清体力与周本','/guide/stamina'),link('运行结果与诊断台','/guide/logs'),
     link('常见问题','/guide/faq')
   ]},
-  { text:'队伍与档案',items:[link('配队与出招教程','/strategies/'),link('生成策略档案','/strategies/builder'),link('备份与恢复','/strategies/settings'),link('兑换码','/codes/')] }
+  { text:'队伍与档案',items:[link('角色策略库','/strategies/'),link('四人配队模拟器','/strategies/builder'),link('在线同步与备份','/strategies/settings'),link('兑换码','/codes/')] }
 ]
 const strategies = [
-  {text:'角色策略',items:[link('配队与出招教程','/strategies/'),link('生成策略档案','/strategies/builder'),
-    ...characters.map(c=>link(c.name,'/strategies/'+c.slug)),link('调整与备份档案','/strategies/settings')]},
+  {text:'角色策略',items:[link('角色策略库','/strategies/'),link('四人配队模拟器','/strategies/builder'),link('在线同步与备份','/strategies/settings')]},
+  ...read('synergies').element_ring.map(element => ({text:element+'属性',collapsed:true,
+    items:characters.filter(c => c.element===element).map(c=>link(c.name,'/strategies/'+c.slug))})),
   {text:'相关指南',items:[link('安排每周计划','/guide/week'),link('清体力与周本','/guide/stamina')]}
 ]
 export default defineConfig({

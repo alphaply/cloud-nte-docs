@@ -12,10 +12,13 @@
     "build": "npm run check && vitepress build docs && node scripts/catalog.mjs && node scripts/audit.mjs",
     "build:pages": "node scripts/pages.mjs",
     "preview": "vitepress preview docs --host 127.0.0.1",
-    "profiles:check": "node scripts/profiles.mjs"
+    "profiles:check": "node scripts/profiles.mjs",
+    "wiki:sync": "node scripts/sync_wiki_roster.mjs",
+    "catalog:verify": "node scripts/catalog.mjs --verify"
   },
   "devDependencies": {
     "@lucide/vue": "1.91.0",
+    "postcss": "8.5.35",
     "vitepress": "1.6.4",
     "vue": "3.5.26"
   }

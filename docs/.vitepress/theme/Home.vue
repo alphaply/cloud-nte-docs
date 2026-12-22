@@ -1,62 +1,58 @@
 <script setup>
-import {withBase} from 'vitepress'
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronRight, Monitor, Server, Swords, Zap, ListChecks } from '@lucide/vue'
+import { withBase } from 'vitepress'
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronRight, Gift, Orbit, Server, Swords, Zap } from '@lucide/vue'
 import release from '../../../data/release.json'
+import characters from '../../../data/characters.json'
 import CharacterList from './CharacterList.vue'
-
+import AmbientHero from './components/AmbientHero.vue'
 const shortcuts = [
-  {title:'电脑安装',desc:'Windows / macOS',icon:Monitor,path:'/guide/desktop.html'},
-  {title:'Docker 部署',desc:'服务器与 NAS',icon:Server,path:'/guide/docker.html'},
-  {title:'每周计划',desc:'按模块安排一周',icon:CalendarDays,path:'/guide/week.html'},
-  {title:'清体力',desc:'材料、关卡与周本',icon:Zap,path:'/guide/stamina.html'}
+  ['安装与更新','电脑 / Docker / NAS', Server,'/guide/'],
+  ['每周计划','选时段，排日常', CalendarDays,'/guide/week.html'],
+  ['清体力','材料与周本预算', Zap,'/guide/stamina.html'],
+  ['兑换码','查区服与截止时间',Gift,'/codes/']
 ]
-const guides=[
-  ['添加账号并完成第一次运行','云时长、登录验证与手动试跑','/guide/login.html'],
-  ['选出适合自己的日常模块','17 个模块的用途与建议频率','/guide/modules.html'],
-  ['为队伍配置角色出招策略','选择主输出、预览差异和应用到时段','/strategies/'],
-  ['查看运行结果与通知','核对领奖回执，下载录像和日志','/guide/logs.html']
+const guides = [
+  ['首次登录与运行','更新云时长，试跑一次','/guide/login.html'],
+  ['选择常用模块','日常、每周和按需任务','/guide/modules.html'],
+  ['在线同步角色策略','测连通性，绑定主角昵称','/strategies/settings.html'],
+  ['结果与诊断','查回执，按需接管游戏','/guide/logs.html']
 ]
 </script>
+
 <template>
   <main class="portal">
     <section class="skyline">
-      <img :src="withBase('/images/harbor.webp')" alt="" width="2172" height="724" fetchpriority="high">
+      <AmbientHero/>
       <div class="sky-copy">
-        <div class="edition"><i></i> CLOUD NTE <span>{{release.version}}</span></div>
-        <h1>云异环助手使用手册</h1>
-        <p>从安装登录到日常任务，一步步配好周计划和战斗队伍。</p>
+        <div class="edition"><i/> CLOUD NTE <span>{{ release.version }}</span></div>
+        <h1>云异环助手指南</h1>
+        <p>排好一周日常，给四人小队定出招顺序。</p>
         <div class="hero-controls">
           <a :href="withBase('/guide/')" class="hero-main"><BookOpen :size="18"/>快速上手<ArrowRight :size="16"/></a>
-          <a :href="withBase('/strategies/')" class="hero-more">配队教程<ArrowUpRight :size="16"/></a>
+          <a :href="withBase('/strategies/builder.html')" class="hero-more"><Orbit :size="19"/>配队模拟器</a>
         </div>
       </div>
     </section>
-    <nav aria-label="常用指南" class="shortcuts">
-      <a v-for="(item,i) in shortcuts" :key="item.title" :href="withBase(item.path)">
-        <span class="tile" :class="'tone'+i"><component :is="item.icon" :size="24" :stroke-width="1.8"/></span>
-        <div><strong>{{ item.title }}</strong><small>{{ item.desc }}</small></div>
+    <nav aria-label="快捷入口" class="shortcuts">
+      <a v-for="([title,desc,icon,path],i) in shortcuts" :key="title" class="glass lift" :style="{'--i':i}" :href="withBase(path)">
+        <span class="tile" :class="'tone'+i"><component :is="icon" :size="23"/></span>
+        <span><strong>{{ title }}</strong><small>{{ desc }}</small></span>
         <ArrowUpRight :size="17" class="go"/>
       </a>
     </nav>
     <div class="resource-grid">
       <section>
-        <div class="section-heading"><ListChecks :size="23"/><h2>常用教程</h2><a :href="withBase('/guide/faq.html')">常见问题<ArrowRight :size="15"/></a></div>
-        <div class="role-list tutorial-list">
-          <a v-for="([title,desc,url],i) in guides" :key="url" :href="withBase(url)">
-            <span class="number">0{{i+1}}</span><span class="role-name"><strong>{{title}}</strong><small>{{desc}}</small></span>
-            <ChevronRight :size="17" class="go"/>
+        <div class="section-heading"><BookOpen :size="21"/><h2>常用教程</h2><a :href="withBase('/guide/faq.html')">常见问题<ArrowRight :size="15"/></a></div>
+        <div class="tutorial-list">
+          <a v-for="([title,desc,url],i) in guides" :key="url" class="glass lift" :style="{'--i':i}" :href="withBase(url)">
+            <span class="number">0{{ i+1 }}</span><span><strong>{{ title }}</strong><small>{{ desc }}</small></span><ChevronRight :size="17" class="go"/>
           </a>
         </div>
       </section>
       <section>
-        <div class="section-heading"><Swords :size="22"/><h2>角色出招策略</h2><a :href="withBase('/strategies/builder.html')">生成策略档案<ArrowRight :size="15"/></a></div>
+        <div class="section-heading"><Swords :size="21"/><h2>实机档案</h2><a :href="withBase('/strategies/')">全部 {{ characters.length }} 位<ArrowRight :size="15"/></a></div>
         <CharacterList compact/>
       </section>
     </div>
   </main>
 </template>
-<style scoped>
-.number{font:600 15px/1.5 var(--vp-font-family-mono);color:var(--vp-c-brand-1);padding:0 8px}
-.tutorial-list strong{white-space:normal}
-@media(max-width:640px){.number{padding:0 4px}.tutorial-list small{font-size:11px}.tutorial-list strong{font-size:14px}.sky-copy h1{font-size:clamp(23px,7.8vw,38px)}}
-</style>

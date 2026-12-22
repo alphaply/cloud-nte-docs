@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mergeProfiles,prepareTeam,validatePack } from '../lib/pack.mjs'
-import builtins from '../data/profiles.json' with {type:'json'}
+import { builtin as builtins } from '../lib/roster.mjs'
 import teams from '../data/teams.json' with {type:'json'}
 const pack = prepareTeam(builtins,teams[0])
 const old = {version:'mine',profiles:[{character:'黑羽',field_seconds:9},{character:'薄荷',priority:14}]}

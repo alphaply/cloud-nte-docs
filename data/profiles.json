@@ -1,10 +1,15 @@
 {
-  "source": "src/cloud_nte/game/assets/combat-profiles.json",
-  "sha256": "42f02f0f223303795bcbf08096ce30d09c41756d2b5785bfb897bb16fb199273",
   "version": "2026.11.16.1",
+  "legacy_roles": {
+    "伊洛伊": "support",
+    "黑羽": "sub_dps",
+    "明音凛": "main_dps",
+    "安魂曲": "main_dps"
+  },
   "profiles": [
     {
-      "role": "support",
+      "character": "伊洛伊",
+      "role": "sustain",
       "skill_order": [
         "e",
         "q"
@@ -21,29 +26,541 @@
       "e_hold_seconds": 0.06,
       "q_hold_seconds": 0.06,
       "mechanics": {},
-      "character": "伊洛伊"
+      "is_protagonist": false,
+      "verified": "live",
+      "aliases": [
+        "Iroi"
+      ],
+      "ocr_fixes": [
+        "伊洛依"
+      ],
+      "tags": [
+        "heal",
+        "team_buff",
+        "summon"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "role_variants": {
+        "as_buffer": {
+          "priority": 82,
+          "field_seconds": 3.5,
+          "skill_order": [
+            "e"
+          ]
+        }
+      }
     },
     {
+      "character": "法帝娅",
+      "role": "sustain",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 90,
+      "field_seconds": 5,
+      "burst_seconds": 4,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 8,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Fadia"
+      ],
+      "ocr_fixes": [
+        "法帝亚"
+      ],
+      "tags": [
+        "damage_share",
+        "heal"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "attack",
+        "attack",
+        "attack",
+        "attack"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 6,
+          "burst_seconds": 5,
+          "priority": 68
+        }
+      }
+    },
+    {
+      "character": "曳尔沐",
+      "role": "buffer",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 83,
+      "field_seconds": 4.5,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 9,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Elyms"
+      ],
+      "ocr_fixes": [
+        "拽尔沐",
+        "曳尔沭"
+      ],
+      "tags": [
+        "instant_cycle",
+        "team_buff",
+        "burst"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "e",
+        "e",
+        "q"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 6,
+          "priority": 70,
+          "quick_swap_after_skills": false,
+          "burst_macro": [
+            "e",
+            "e",
+            "attack",
+            "attack",
+            "attack",
+            "q"
+          ]
+        }
+      }
+    },
+    {
+      "character": "浔",
+      "role": "buffer",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 82,
+      "field_seconds": 3,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 7,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Hotori"
+      ],
+      "ocr_fixes": [
+        "潯"
+      ],
+      "tags": [
+        "burst",
+        "team_buff"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "skill_order": [
+            "q",
+            "e"
+          ],
+          "field_seconds": 6,
+          "burst_seconds": 5,
+          "quick_swap_after_skills": false,
+          "burst_macro": [
+            "q",
+            "attack",
+            "attack",
+            "attack"
+          ]
+        }
+      }
+    },
+    {
+      "character": "早雾",
+      "role": "buffer",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 81,
+      "field_seconds": 4,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 10,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.8,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.7,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Sakiri"
+      ],
+      "ocr_fixes": [
+        "早霧"
+      ],
+      "tags": [
+        "control",
+        "team_buff"
+      ],
+      "e_mode": "hold",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "role_variants": {
+        "as_support": {
+          "field_seconds": 3,
+          "e_mode": "tap",
+          "e_hold_seconds": 0.06,
+          "priority": 84
+        }
+      }
+    },
+    {
+      "character": "异能者·零",
       "role": "sub_dps",
       "skill_order": [
         "e",
         "q"
       ],
-      "priority": 70,
-      "field_seconds": 6.0,
-      "burst_seconds": 3.5,
-      "ultimate_lock_seconds": 15.0,
-      "cooldown_recheck_seconds": 10.0,
-      "enhanced_e_after_q": true,
+      "priority": 73,
+      "field_seconds": 4,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
       "repeat_e_during_burst": false,
-      "e_settle_seconds": 0.35,
-      "q_settle_seconds": 2.6,
+      "e_settle_seconds": 1.1,
+      "q_settle_seconds": 1.6,
       "e_hold_seconds": 0.06,
       "q_hold_seconds": 0.06,
       "mechanics": {},
-      "character": "黑羽"
+      "is_protagonist": true,
+      "verified": "community",
+      "aliases": [
+        "零",
+        "Esper Zero",
+        "主角"
+      ],
+      "ocr_fixes": [
+        "异能者零",
+        "異能者·零"
+      ],
+      "tags": [
+        "instant_cycle",
+        "burst"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "role_variants": {
+        "as_main_dps": {
+          "priority": 48,
+          "field_seconds": 7,
+          "quick_swap_after_skills": false,
+          "burst_macro": [
+            "e",
+            "attack",
+            "attack",
+            "q"
+          ]
+        }
+      }
     },
     {
+      "character": "九原",
+      "role": "sub_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 68,
+      "field_seconds": 5,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Jiuyuan"
+      ],
+      "ocr_fixes": [
+        "九源"
+      ],
+      "tags": [
+        "burst",
+        "control"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": {
+        "after_attacks": 1,
+        "hold_seconds": 0.85
+      },
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "e",
+        "attack",
+        "heavy",
+        "q"
+      ],
+      "role_variants": {
+        "as_main_dps": {
+          "priority": 46,
+          "field_seconds": 8,
+          "quick_swap_after_skills": false,
+          "heavy_attack": {
+            "after_attacks": 2,
+            "hold_seconds": 1.2
+          }
+        }
+      }
+    },
+    {
+      "character": "哈索尔",
+      "role": "sub_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 67,
+      "field_seconds": 5,
+      "burst_seconds": 3,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": true,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.75,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Hathor"
+      ],
+      "ocr_fixes": [
+        "哈索尓"
+      ],
+      "tags": [
+        "burst"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "e",
+        "q",
+        "e"
+      ],
+      "role_variants": {
+        "as_main_dps": {
+          "priority": 48,
+          "field_seconds": 8,
+          "burst_seconds": 5,
+          "quick_swap_after_skills": false,
+          "heavy_attack": {
+            "after_attacks": 2,
+            "hold_seconds": 0.6
+          }
+        }
+      }
+    },
+    {
+      "character": "灵可",
+      "role": "sub_dps",
+      "skill_order": [
+        "q"
+      ],
+      "priority": 69,
+      "field_seconds": 6,
+      "burst_seconds": 5,
+      "ultimate_lock_seconds": 15,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": true,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Linko"
+      ],
+      "ocr_fixes": [
+        "灵柯"
+      ],
+      "tags": [
+        "burst",
+        "followup"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "q",
+        "e",
+        "e",
+        "e"
+      ],
+      "role_variants": {
+        "as_main_dps": {
+          "field_seconds": 8,
+          "priority": 48,
+          "heavy_attack": {
+            "after_attacks": 2,
+            "hold_seconds": 0.5
+          }
+        }
+      }
+    },
+    {
+      "character": "达芙蒂尔",
+      "role": "sub_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 66,
+      "field_seconds": 4.5,
+      "burst_seconds": 2.5,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Daffodill"
+      ],
+      "ocr_fixes": [
+        "达芙蒂尓",
+        "达芙缇尔"
+      ],
+      "tags": [
+        "burst",
+        "break"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "q",
+        "e"
+      ],
+      "role_variants": {
+        "as_main_dps": {
+          "priority": 49,
+          "field_seconds": 7,
+          "burst_seconds": 6,
+          "quick_swap_after_skills": false,
+          "heavy_attack": {
+            "after_attacks": 2,
+            "hold_seconds": 0.5
+          }
+        }
+      }
+    },
+    {
+      "character": "明音凛",
       "role": "main_dps",
       "skill_order": [
         "q",
@@ -61,9 +578,104 @@
       "e_hold_seconds": 0.01,
       "q_hold_seconds": 0.06,
       "mechanics": {},
-      "character": "明音凛"
+      "is_protagonist": false,
+      "verified": "live",
+      "aliases": [
+        "明音",
+        "Akane Rin"
+      ],
+      "ocr_fixes": [
+        "明音凜"
+      ],
+      "tags": [
+        "burst"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "q",
+        "e",
+        "attack",
+        "attack",
+        "e"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "q",
+            "e"
+          ]
+        }
+      }
     },
     {
+      "character": "黑羽",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 70,
+      "field_seconds": 6.0,
+      "burst_seconds": 3.5,
+      "ultimate_lock_seconds": 15.0,
+      "cooldown_recheck_seconds": 10.0,
+      "enhanced_e_after_q": true,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.35,
+      "q_settle_seconds": 2.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "live",
+      "aliases": [
+        "Blackbird"
+      ],
+      "ocr_fixes": [
+        "黑习"
+      ],
+      "tags": [
+        "instant_cycle",
+        "team_buff"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "e",
+        "q",
+        "e"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 6,
+          "priority": 70,
+          "burst_seconds": 3.5,
+          "quick_swap_after_skills": false,
+          "burst_macro": [
+            "e",
+            "q",
+            "e"
+          ]
+        }
+      }
+    },
+    {
+      "character": "安魂曲",
       "role": "main_dps",
       "skill_order": [
         "q",
@@ -81,7 +693,882 @@
       "e_hold_seconds": 0.06,
       "q_hold_seconds": 0.06,
       "mechanics": {},
-      "character": "安魂曲"
+      "is_protagonist": false,
+      "verified": "live",
+      "aliases": [
+        "Lacrimosa"
+      ],
+      "ocr_fixes": [
+        "安魂典"
+      ],
+      "tags": [
+        "dot"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "q",
+        "e",
+        "attack"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "q",
+            "e"
+          ]
+        }
+      }
+    },
+    {
+      "character": "残虹",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 47,
+      "field_seconds": 9,
+      "burst_seconds": 4,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Zankou"
+      ],
+      "ocr_fixes": [
+        "残红"
+      ],
+      "tags": [
+        "dot",
+        "followup"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": {
+        "after_attacks": 2,
+        "hold_seconds": 0.55
+      },
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "e",
+        "attack",
+        "attack",
+        "heavy",
+        "q"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      }
+    },
+    {
+      "character": "白藏",
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 46,
+      "field_seconds": 8,
+      "burst_seconds": 7,
+      "ultimate_lock_seconds": 14,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Baicang"
+      ],
+      "ocr_fixes": [
+        "白蔵"
+      ],
+      "tags": [
+        "dot"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": {
+        "after_attacks": 3,
+        "hold_seconds": 0.6
+      },
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "q",
+        "attack",
+        "attack",
+        "attack",
+        "heavy",
+        "e"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "q",
+            "e"
+          ]
+        }
+      }
+    },
+    {
+      "character": "娜娜莉",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 49,
+      "field_seconds": 9,
+      "burst_seconds": 7,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Nanally"
+      ],
+      "ocr_fixes": [
+        "娜娜利"
+      ],
+      "tags": [
+        "followup"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": {
+        "after_attacks": 3,
+        "hold_seconds": 0.7
+      },
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "attack",
+        "attack",
+        "heavy"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      }
+    },
+    {
+      "character": "小吱",
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 48,
+      "field_seconds": 8,
+      "burst_seconds": 7,
+      "ultimate_lock_seconds": 12,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": true,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Chiz"
+      ],
+      "ocr_fixes": [
+        "小枝"
+      ],
+      "tags": [
+        "burst"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "q",
+        "e",
+        "e",
+        "e",
+        "attack"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "q",
+            "e",
+            "e"
+          ]
+        }
+      }
+    },
+    {
+      "character": "真红",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 47,
+      "field_seconds": 9,
+      "burst_seconds": 8,
+      "ultimate_lock_seconds": 6,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": true,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Shinku"
+      ],
+      "ocr_fixes": [
+        "真紅"
+      ],
+      "tags": [
+        "burst"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": {
+        "after_attacks": 3,
+        "hold_seconds": 0.55
+      },
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "attack",
+        "attack",
+        "heavy",
+        "e"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      }
+    },
+    {
+      "character": "妮夏",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 49,
+      "field_seconds": 9,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 5,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Nitsa"
+      ],
+      "ocr_fixes": [
+        "妮霞"
+      ],
+      "tags": [
+        "burst"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": {
+        "after_attacks": 2,
+        "hold_seconds": 0.65
+      },
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "e",
+        "e",
+        "attack",
+        "attack",
+        "heavy",
+        "q"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "e",
+            "q"
+          ]
+        }
+      }
+    },
+    {
+      "character": "Exe",
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 48,
+      "field_seconds": 10,
+      "burst_seconds": 10,
+      "ultimate_lock_seconds": 15,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "EXE"
+      ],
+      "ocr_fixes": [
+        "Exé",
+        "E×e"
+      ],
+      "tags": [
+        "summon"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": {
+        "after_attacks": 3,
+        "hold_seconds": 0.55
+      },
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "q",
+        "e",
+        "attack",
+        "attack",
+        "attack",
+        "heavy"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "q",
+            "e"
+          ]
+        }
+      }
+    },
+    {
+      "character": "卡厄斯",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 46,
+      "field_seconds": 9,
+      "burst_seconds": 8,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Chaos"
+      ],
+      "ocr_fixes": [
+        "卡厄斩"
+      ],
+      "tags": [
+        "burst"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": {
+        "after_attacks": 4,
+        "hold_seconds": 0.7
+      },
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "attack",
+        "attack",
+        "attack",
+        "heavy"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      }
+    },
+    {
+      "character": "埃德嘉",
+      "role": "sustain",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 91,
+      "field_seconds": 4.5,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 9,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 1.25,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Edgar"
+      ],
+      "ocr_fixes": [
+        "埃德佳"
+      ],
+      "tags": [
+        "heal"
+      ],
+      "e_mode": "hold",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "role_variants": {
+        "as_support": {
+          "priority": 85,
+          "field_seconds": 3.5,
+          "e_hold_seconds": 0.75
+        }
+      }
+    },
+    {
+      "character": "阿德勒",
+      "role": "sustain",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 89,
+      "field_seconds": 4,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 9,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Adler"
+      ],
+      "ocr_fixes": [
+        "阿德勤"
+      ],
+      "tags": [
+        "shield",
+        "dot",
+        "summon"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "priority": 66,
+          "field_seconds": 5,
+          "skill_order": [
+            "q",
+            "e"
+          ],
+          "burst_macro": [
+            "q",
+            "e"
+          ]
+        }
+      }
+    },
+    {
+      "character": "哈尼娅",
+      "role": "buffer",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 80,
+      "field_seconds": 4,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 9,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Haniel"
+      ],
+      "ocr_fixes": [
+        "哈尼亚"
+      ],
+      "tags": [
+        "team_buff",
+        "summon"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "priority": 67,
+          "field_seconds": 5.5,
+          "quick_swap_after_skills": false,
+          "heavy_attack": {
+            "after_attacks": 1,
+            "hold_seconds": 0.6
+          },
+          "burst_macro": [
+            "e",
+            "q",
+            "attack",
+            "heavy"
+          ]
+        }
+      }
+    },
+    {
+      "character": "海月",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 44,
+      "field_seconds": 8,
+      "burst_seconds": 5,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Mitsuki"
+      ],
+      "ocr_fixes": [
+        "海玥"
+      ],
+      "tags": [
+        "control"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "attack",
+        "attack",
+        "attack"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      }
+    },
+    {
+      "character": "翳",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 45,
+      "field_seconds": 8,
+      "burst_seconds": 6,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Skia"
+      ],
+      "ocr_fixes": [
+        "翳羽"
+      ],
+      "tags": [
+        "control"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": null,
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "attack",
+        "attack"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      }
+    },
+    {
+      "character": "薄荷",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 43,
+      "field_seconds": 7,
+      "burst_seconds": 3,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Mint"
+      ],
+      "ocr_fixes": [
+        "薄何"
+      ],
+      "tags": [
+        "heavy"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "heavy_attack": {
+        "after_attacks": 2,
+        "hold_seconds": 1.05
+      },
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "attack",
+        "heavy"
+      ],
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 3.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      }
     }
   ]
 }

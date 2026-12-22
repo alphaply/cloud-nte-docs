@@ -1,6 +1,8 @@
 {
-  "version": "v0.1.4.29",
-  "sha": "e7e7ffcde2c4dd388368d5b3b8a18e8400b85ce5",
+  "version": "v0.1.4.50",
+  "sha": "214778c2348ffbab8ca137cab5357f9d862c5cba",
   "repo": "https://github.com/alphaply/cloud-nte-script",
-  "date": "2026-12-12"
+  "date": "2026-12-22",
+  "updated_at": "2026-12-22T12:20:00Z",
+  "min_app_version": "0.1.4.50"
 }

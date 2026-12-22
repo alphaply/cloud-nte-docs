@@ -1,7 +1,7 @@
-# 黑羽 · 副输出与强化 E
+<!-- @content -->
 
 <script setup>
 import Character from '../.vitepress/theme/Character.vue'
 </script>
 
-<Character slug="heiyu"/>
+<Character :key="$params.slug" :slug="$params.slug"/>

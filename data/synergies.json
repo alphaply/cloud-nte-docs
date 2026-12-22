@@ -1,0 +1,20 @@
+{
+  "element_ring": ["光", "灵", "咒", "暗", "魂", "相"],
+  "element_color_map": {"光":"白", "灵":"绿", "咒":"红", "暗":"紫", "魂":"蓝", "相":"黄"},
+  "reactions": [
+    {"name":"创生", "elements":["光", "灵"]},
+    {"name":"覆纹", "elements":["灵", "咒"]},
+    {"name":"浊燃", "elements":["咒", "暗"]},
+    {"name":"黯星", "elements":["暗", "魂"]},
+    {"name":"浸染", "elements":["魂", "相"]},
+    {"name":"延滞", "elements":["相", "光"]},
+    {"name":"盈蓄", "elements":["光", "灵", "相"]},
+    {"name":"失谐", "elements":["暗", "魂", "咒"]}
+  ],
+  "team_rules": {
+    "demote_extra_main_dps": true,
+    "prioritize_sustain": true,
+    "prioritize_buffer": true,
+    "instant_cycle_weight": 1.5
+  }
+}

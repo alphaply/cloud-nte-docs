@@ -1,34 +1,44 @@
 <script setup>
-import {withBase} from 'vitepress'
-import {roleName} from './roles.js'
-import meta from '../../../data/characters.json'
-import builtins from '../../../data/profiles.json'
-import release from '../../../data/release.json'
-const props=defineProps({slug:{type:String,required:true}})
-const info = meta.find(c => c.slug===props.slug)
-const role = builtins.profiles.find(p => p.character===info.name)
+import { withBase } from 'vitepress'
+import { profiles, roleName } from '../../../lib/roster.mjs'
+import characters from '../../../data/characters.json'
+import { reactions } from '../../../data/synergies.json'
+const props = defineProps({ slug:{type:String,required:true} })
+const info = characters.find(c => c.slug === props.slug)
+const p = profiles.find(p => p.id === props.slug)
+const actions = { e:'E', q:'Q', attack:'普攻', heavy:'长按普攻', jump_attack:'跳击', dodge:'闪避' }
 const values = [
- ['技能优先顺序',role.skill_order.join(' → ').toUpperCase()],
- ['普通驻场',role.field_seconds+' 秒'],
- ['Q 爆发驻场',role.burst_seconds ? role.burst_seconds+' 秒' : '无额外窗口'],
- ['回场复查',role.cooldown_recheck_seconds+' 秒'],
- ['Q 最短重按间隔',role.ultimate_lock_seconds+' 秒'],
- ['档案优先级',role.priority]
+  ['优先技能',p.skill_order.map(k => (p[k+'_mode'] === 'hold' ? '长按 ' : '') + actions[k]).join(' → ')],
+  ['普通驻场',p.field_seconds+' 秒'], ['Q 后窗口',p.burst_seconds ? p.burst_seconds+' 秒' : '无额外窗口'],
+  ['回场复查',p.cooldown_recheck_seconds+' 秒'], ['Q 重按间隔',p.ultimate_lock_seconds+' 秒'], ['开场优先级',p.priority]
 ]
+const wiki = 'https://www.ntestation.com/' + encodeURIComponent(info.name === '黑羽' ? '黑羽（角色）' : info.name)
 </script>
+
 <template>
-  <p class="strategy-kicker">{{roleName[role.role]}} · {{ info.tip }}</p>
-  <p>{{info.intro}}</p>
-  <p><a :href="withBase('/strategies/builder.html#'+info.slug)">生成{{info.name}}的策略 JSON</a> · <a :href="withBase('/strategies/')">看四人配队教程</a></p>
-  <dl class="timings">
-    <div v-for="v in values" :key="v[0]"><dt>{{v[0]}}</dt><dd>{{v[1]}}</dd></div>
-  </dl>
+  <div class="profile-header glass" :data-element="p.element">
+    <span class="sigil">{{ p.element }}</span>
+    <div><strong>{{ p.rarity }} 级 · {{ p.arc }} · {{ roleName[p.role] }}</strong>
+      <small>{{ p.verified === 'live' ? '实机基础参数' : '社区建议，未实机验证' }}</small></div>
+    <a :href="withBase('/strategies/builder.html#'+p.id)">加入模拟器 →</a>
+  </div>
+  <p v-if="p.is_protagonist">男女主角共用「零」。昵称只填在助手账号里，不要填到公开档案中。</p>
   <h2>出场后怎么打</h2>
-  <p>{{info.detail}}</p>
-  <h2>复盘时看什么</h2>
-  <p>{{info.check}}</p>
-  <p>技能图标、血量和可换人状态由助手在对局中判断。新画面确认技能已用时，动作等待可能提前结束。复查间隔只决定什么时候再看一次。</p>
-  <h2>档案来源</h2>
-  <p>助手 {{release.version}} · 内置档案 {{builtins.version}}。参数由对应版本的 ProfilePack 校验。原项目有队伍实测记录，本页没有单独验证角色伤害或最优轮换。</p>
-  <p><a :href="withBase('/strategies/settings.html')">调整与备份档案</a> · <a :href="release.repo+'/blob/'+release.sha+'/'+builtins.source" target="_blank" rel="noopener">查看内置数据</a></p>
+  <p>{{ info.detail }}</p>
+  <p class="sequence">{{ p.burst_macro.map(a => (p[a+'_mode'] === 'hold' ? '长按 ' : '') + actions[a]).join(' → ') }}</p>
+  <p v-if="p.role_variants.as_sub_dps">副输出方案：普通驻场 {{ p.role_variants.as_sub_dps.field_seconds }} 秒，{{ p.role_variants.as_sub_dps.quick_swap_after_skills ? '交完技能就准备换人。' : '留出强化技能的时间。' }}</p>
+  <dl class="timings"><div v-for="[key,value] in values" :key="key"><dt>{{ key }}</dt><dd>{{ value }}</dd></div></dl>
+  <h2>搭配与注意事项</h2>
+  <p>{{ reactions.filter(r => r.elements.includes(p.element)).map(r => `${r.name}（${r.elements.join(' + ')}）`).join(' · ') }}</p>
+  <p>{{ info.check }}</p>
+  <small>连段与变体是参考建议，实际以技能就绪和队友状态为准。</small>
+  <p><a :href="withBase('/strategies/')">全部角色</a> · <a :href="withBase('/strategies/settings.html')">同步与备份</a> · <a :href="wiki" target="_blank" rel="noreferrer">百科技能资料 ↗</a></p>
 </template>
+
+<style scoped>
+.profile-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px;margin-top:20px}small{display:block;color:var(--vp-c-text-2);font-size:13px;line-height:1.8}
+.profile-header a{margin-left:auto;font-size:14px}.sequence{color:var(--vp-c-brand-1);font-weight:600}
+.timings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.timings div{border-radius:12px;padding:13px;background:var(--vp-c-bg-soft)}dt{font-size:13px;color:var(--vp-c-text-2)}dd{font-weight:650;margin:4px 0 0}
+@media(max-width:430px){.timings{grid-template-columns:repeat(2,minmax(0,1fr))}dd{font-size:14px}}
+</style>

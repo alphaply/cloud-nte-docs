@@ -1,19 +1,106 @@
-import {readFileSync, existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {validateCodes} from '../lib/codes.mjs'
-const read = name => JSON.parse(readFileSync('data/'+name+'.json','utf8'))
-const release=read('release'), people=read('characters'), codes=read('codes'), pack=read('profiles')
-validateCodes(codes)
-assert.match(release.version,/^v[0-9.]+$/)
+import { isTime, validateCodes } from '../lib/codes.mjs'
+import { prepareTeam, toLegacy, tuningFields, validatePack } from '../lib/pack.mjs'
+import { builtin, profiles, roleName } from '../lib/roster.mjs'
+import { snapshot, verify } from './catalog.mjs'
+import people from '../data/characters.json' with { type: 'json' }
+import release from '../data/release.json' with { type: 'json' }
+import codes from '../data/codes.json' with { type: 'json' }
+import teams from '../data/teams.json' with { type: 'json' }
+import rules from '../data/synergies.json' with { type: 'json' }
+
+const text = (value,max) => typeof value === 'string' && value.trim() && [...value].length <= max
+const exactKeys = (object, keys) => assert.deepEqual(Object.keys(object).sort(), keys.toSorted())
+const unique = values => assert.equal(new Set(values).size,values.length)
+const version = /^\d+\.\d+\.\d+(?:\.\d+)?$/
+assert.match(release.version.slice(1),version)
+assert.match(release.min_app_version,version)
 assert.match(release.sha,/^[0-9a-f]{40}$/)
-assert.match(pack.sha256,/^[0-9a-f]{64}$/)
-assert.equal(new Set(people.map(p=>p.slug)).size,people.length)
-assert.equal(new Set(pack.profiles.map(p=>p.character)).size,people.length)
-assert.equal(pack.profiles.length,people.length)
-for(const c of people){
-  assert.match(c.slug,/^[a-z]+$/)
-  assert(pack.profiles.find(p=>p.character===c.name))
-  assert(existsSync('docs/strategies/'+c.slug+'.md'))
-  assert(c.intro && c.tip && c.check && c.detail)
+assert(isTime(release.updated_at))
+validateCodes(codes)
+exactKeys(rules,['element_ring','element_color_map','reactions','team_rules'])
+assert.deepEqual(rules.element_ring,[...'光灵咒暗魂相'])
+assert.deepEqual(rules.element_color_map,{光:'白',灵:'绿',咒:'红',暗:'紫',魂:'蓝',相:'黄'})
+const recipes = {创生:'光灵',覆纹:'灵咒',浊燃:'咒暗',黯星:'暗魂',浸染:'魂相',延滞:'相光',盈蓄:'光灵相',失谐:'暗魂咒'}
+assert.equal(rules.reactions.length,8)
+unique(rules.reactions.map(r => r.name))
+for (const r of rules.reactions) {
+  exactKeys(r,['name','elements'])
+  assert.deepEqual(r.elements,[...recipes[r.name]])
 }
-console.log(release.version,people.length,'character guides,',codes.length,'redemption records')
+const flags = ['prioritize_sustain','prioritize_buffer','demote_extra_main_dps']
+exactKeys(rules.team_rules,[...flags,'instant_cycle_weight'])
+for (const flag of flags) assert.equal(typeof rules.team_rules[flag],'boolean')
+const weight = rules.team_rules.instant_cycle_weight
+assert(Number.isFinite(weight) && weight >= 0 && weight <= 100)
+
+const switches = ['jump_attack','quick_swap_after_skills','prefer_reaction_entry']
+const fields = [...tuningFields,'e_mode','q_mode','heavy_attack','burst_macro',...switches]
+function checkTuning(p) {
+  assert(Object.hasOwn(roleName,p.role))
+  validatePack({version:'test',profiles:[toLegacy(p)]})
+  for (const key of switches) assert.equal(typeof p[key],'boolean')
+  for (const key of ['e_mode','q_mode']) assert(['tap','hold'].includes(p[key]))
+  for (const m of Object.values(p.mechanics)) assert.match(m.interface,/^[\p{L}\p{N}_.-]{1,60}$/u)
+  if (p.heavy_attack !== null) {
+    const h = p.heavy_attack
+    exactKeys(h,['after_attacks','hold_seconds'])
+    assert(Number.isInteger(h.after_attacks) && h.after_attacks >= 1 && h.after_attacks <= 20)
+    assert(Number.isFinite(h.hold_seconds) && h.hold_seconds >= .01 && h.hold_seconds <= 2)
+  }
+  assert(p.burst_macro.length <= 16 && p.burst_macro.every(a => ['e','q','attack','heavy','jump_attack','dodge'].includes(a)))
+}
+unique(people.map(c => c.slug))
+unique(profiles.map(p => p.character))
+assert.equal(people.length,profiles.length)
+assert(profiles.length >= 1 && profiles.length <= 100)
+assert.equal(profiles.filter(p => p.is_protagonist).length,1)
+const names = new Map()
+for (const c of people) {
+  assert(c.detail.trim() && c.check.trim() && c.tip.trim())
+  assert(!['index','settings','builder'].includes(c.slug))
+}
+for (const p of profiles) {
+  exactKeys(p,[...fields,'character','id','rarity','element','arc','tags','aliases','ocr_fixes','verified','is_protagonist','summary','guide_path','role_variants'])
+  assert.match(p.id,/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+  assert(p.id.length <= 64 && p.guide_path === `strategies/${p.id}.html`)
+  assert(text(p.summary,240) && ['S','A'].includes(p.rarity) && rules.element_ring.includes(p.element))
+  assert(['液态','固态','气态','等离子','聚合'].includes(p.arc))
+  assert(['live','community'].includes(p.verified))
+  assert.equal(p.is_protagonist,['异能者·零','零'].includes(p.character))
+  assert(p.tags.length <= 32 && p.tags.every(t => typeof t === 'string' && /^[a-z][a-z0-9_]{0,39}$/.test(t)))
+  assert([p.aliases,p.ocr_fixes].every(list => Array.isArray(list) && list.length <= 16))
+  const implicit = p.is_protagonist ? ['异能者·零','零'] : p.character === '明音凛' ? ['明音'] : []
+  for (const alias of [p.character,...implicit,...p.aliases,...p.ocr_fixes]) {
+    assert(text(alias,40))
+    const key = alias.normalize('NFKC').replace(/\s/g,'').toLowerCase()
+    assert(!names.has(key) || names.get(key) === p.character,`重名 ${alias}`)
+    names.set(key,p.character)
+  }
+  checkTuning(p)
+  assert(p.role !== 'main_dps' || p.role_variants.as_sub_dps)
+  assert(Object.keys(p.role_variants).length <= 6 && !Array.isArray(p.role_variants))
+  for (const [key,changes] of Object.entries(p.role_variants)) {
+    const role = key.slice(3)
+    assert(key.startsWith('as_') && Object.hasOwn(roleName,role) && (!('role' in changes) || changes.role === role))
+    assert(Object.keys(changes).length && Object.keys(changes).every(k => fields.includes(k)))
+    checkTuning({...p,role,...changes})
+  }
+}
+validatePack(builtin)
+assert(teams.length > 0 && teams.length <= 24)
+unique(teams.map(t => t.id))
+for (const t of teams) {
+  exactKeys(t,['id','name','intro','changes'])
+  assert.match(t.id,/^[a-z0-9-]{1,32}$/)
+  assert(text(t.name,40) && text(t.intro,400) && typeof t.changes === 'object' && !Array.isArray(t.changes))
+  for (const [name,changes] of Object.entries(t.changes)) {
+    assert(builtin.profiles.some(p => p.character === name))
+    assert(typeof changes === 'object' && !Array.isArray(changes))
+    assert(Object.keys(changes).every(k => tuningFields.includes(k) && k !== 'mechanics'))
+  }
+  prepareTeam(builtin,t)
+}
+const output = snapshot()
+verify(file => output.get(file))
+console.log(release.version,profiles.length,'profiles,',codes.length,'codes,',output.size,'catalog files')
