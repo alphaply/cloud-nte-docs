@@ -1,17 +1,34 @@
-/* Cloud NTE · twilight / after dark */
+/* Shared surfaces stay opaque. Only the home schedule opts into backdrop blur. */
 :root {
   --vp-font-family-base:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  --vp-c-brand-1:#344ac1;--vp-c-brand-2:#536ae0;--vp-c-brand-3:#3e59d9;
-  --vp-c-text-1:#192341;--vp-c-text-2:#53607c;--vp-c-text-3:#697792;
-  --vp-c-bg:#f9fbff;--vp-c-bg-alt:#f2f5fc;--vp-c-bg-soft:#eef2fa;--vp-c-divider:#dce3f0;
-  --paper:#fff;--tint:#e8eeff;--glass:#ffffffd9;--glow:#4062d31c;--edge:#ffffffcc;
-  --vp-layout-max-width:1408px;--vp-nav-height:68px;
+  --vp-c-brand-1:#354bd1; --vp-c-brand-2:#465bd3; --vp-c-brand-3:#354bd1;
+  --vp-c-text-1:#14233d; --vp-c-text-2:#485875; --vp-c-text-3:#586888;
+  --vp-c-bg:#f7f9fd; --vp-c-bg-alt:#eff3fa; --vp-c-bg-soft:#edf1f9; --vp-c-divider:#d6dfef;
+  --paper:#fff; --tint:#edf1ff; --glow:#4062d31c;
+  --vp-layout-max-width:1408px; --vp-nav-height:74px;
 }
 .dark {
-  --vp-c-brand-1:#adbeff;--vp-c-brand-2:#8fa4ff;--vp-c-brand-3:#435adc;
-  --vp-c-text-1:#e9edfa;--vp-c-text-2:#b8c1da;--vp-c-text-3:#9aa9c4;
-  --vp-c-bg:#101627;--vp-c-bg-alt:#121b2d;--vp-c-bg-soft:#1c273d;--vp-c-divider:#303e5b;
-  --paper:#161f34;--tint:#26355a;--glass:#18223abf;--glow:#72acff21;--edge:#a3cfff16;
+  --vp-c-brand-1:#b7c6ff; --vp-c-brand-2:#95aafa; --vp-c-brand-3:#3b52cc;
+  --vp-c-text-1:#f4f7ff; --vp-c-text-2:#b9c7e3; --vp-c-text-3:#9eadca;
+  --vp-c-bg:#101a34; --vp-c-bg-alt:#10192f; --vp-c-bg-soft:#243457; --vp-c-divider:#37496d;
+  --paper:#1a2746; --tint:#203750; --glow:#09102430;
+}
+/* VitePress applies .dark with an inline script. A static visit still follows the device theme. */
+@media (scripting:none) and (prefers-color-scheme:dark) {
+  :root {
+    color-scheme:dark;
+    --vp-c-brand-1:#b7c6ff; --vp-c-brand-2:#95aafa; --vp-c-brand-3:#3b52cc;
+    --vp-c-text-1:#f4f7ff; --vp-c-text-2:#b9c7e3; --vp-c-text-3:#9eadca;
+    --vp-c-bg:#101a34; --vp-c-bg-alt:#10192f; --vp-c-bg-soft:#243457; --vp-c-divider:#37496d;
+    --paper:#1a2746; --tint:#203750;
+  }
+  html .portal { --action:#9bebe3; --on-action:#101a34 }
+  .plan-stage .ambient { --sky:#4c76cb92; --haze:#663a9b44 }
+  .plan-stage .ambient .city { color:#0d1938 }
+  .compose-file .shiki span[style] {color:var(--shiki-dark)!important}
+}
+@media(scripting:none) {
+  .VPNavBar .VPNavBarSearch,.VPNavBar .appearance,.VPNavBar .extra,.VPNavBar .hamburger,.VPLocalNav { display:none!important }
 }
 [data-element="光"]{--element:#a5b7d6;--tone:#f7fbff}
 [data-element="灵"]{--element:#24b792;--tone:#c7f5e8}
@@ -19,47 +36,95 @@
 [data-element="暗"]{--element:#9d68df;--tone:#e5d7ff}
 [data-element="魂"]{--element:#3885ea;--tone:#d3e6ff}
 [data-element="相"]{--element:#dfaa35;--tone:#ffebbb}
-.sigil{display:grid;place-items:center;width:43px;height:43px;background:linear-gradient(145deg,white,var(--tone));border:1px solid color-mix(in srgb,var(--element),transparent 50%);color:#1a2845;font-weight:700;border-radius:50% 50% 50% 14px;box-shadow:inset 0 -3px 0 var(--element)}
-.dark .sigil{background:color-mix(in srgb,var(--element) 20%,var(--paper));color:var(--tone)}
-.VPNavBarTitle .logo{width:34px;height:34px;margin-right:10px}.VPNavBarTitle .title{font-weight:750;font-size:19px;letter-spacing:-.5px}
-.VPNavBar:not(.has-sidebar) .wrapper .container{max-width:1192px}.VPNavBarMenuLink{font-weight:550!important}
-.VPNavBar:not(.has-sidebar){background-color:var(--vp-c-bg)!important}.VPNavBar .divider-line{background-color:var(--vp-c-divider)!important}
-@media(min-width:768px) and (max-width:1050px){
- .VPNavBarSearch .DocSearch-Button-Keys{display:none}
- .VPNavBarSearch .DocSearch-Button-Placeholder{padding-right:0}
- .VPNavBar .VPNavBarMenuLink{padding-inline:9px}
+.VPNavBarTitle .logo {width:34px;height:34px;margin-right:10px}
+.VPNavBarTitle .title {font-weight:720;font-size:19px;letter-spacing:-.025em}
+.VPNavBar:not(.has-sidebar) .wrapper .container {max-width:1140px}
+.VPNavBarMenuLink {font-weight:560!important}
+.VPNavBar:not(.has-sidebar) {background-color:var(--vp-c-bg)!important}
+.VPNavBar .divider-line {background-color:var(--vp-c-divider)!important}
+.nav-guide {display:none}
+@media(min-width:768px) {
+  .VPNavBar:not(.has-sidebar) .VPNavBarMenu {order:-1;margin-inline:auto}
+  .VPNavBar:not(.has-sidebar) .VPNavBarSearch {flex:0 0 auto;padding-left:0}
 }
-.vp-doc h1,.vp-doc h2,.vp-doc h3{letter-spacing:0}.vp-doc p,.vp-doc li{line-height:1.9}.vp-doc :where(li,td) strong{color:var(--vp-c-text-1)}
-.VPFooter{font-size:13px}.vp-doc,.portal,.codes-page{font-synthesis:weight}
-.VPContent{background:radial-gradient(ellipse 60% 440px at 78% 0%,var(--glow),transparent),radial-gradient(ellipse 50% 700px at 0% 600px,var(--glow),transparent)}
-.route-loader.loader{position:fixed;top:calc(var(--vp-nav-height) + 8px);left:50%;transform:translateX(-50%);z-index:99;box-shadow:0 6px 30px var(--glow);background:var(--paper);border-radius:30px;padding:6px 18px;border:1px solid var(--vp-c-divider);pointer-events:none}
-.portal,.codes-page{margin:0 auto;width:calc(100% - 80px);max-width:1192px;padding:32px 0 62px;line-height:1.55}
-.portal a,.codes-page a{text-decoration:none}
-.skyline{position:relative;isolation:isolate;display:flex;align-items:center;border-radius:26px;color:white;overflow:hidden;width:100%;min-height:360px;aspect-ratio:2.95;background:#222f67;box-shadow:0 18px 42px var(--glow)}
-.sky-copy{padding:38px 5.3%;width:100%}
-.edition,.section-heading,.section-heading a,.shortcuts a,.tutorial-list a,.regions,.region-line,.code-main,.code-meta,.code-meta a,.copy-code{display:flex;align-items:center}
-.edition{gap:10px;letter-spacing:.17em;color:#d4e3ff;font-size:12px;font-weight:650}.edition i{width:8px;height:8px;background:#ffbc73;border-radius:50%;box-shadow:0 0 12px #ffbb6785}
-.edition span{letter-spacing:.025em;font-size:12px;font-weight:500;border:1px solid #ffffff40;padding:2px 10px;border-radius:15px;color:#f0f4ff;background:#ffffff0d}
-.sky-copy h1{font-size:clamp(40px,4.7vw,62px);font-weight:780;line-height:1.22;margin:18px 0 13px}
-.sky-copy p{font-size:17px;color:#e7eeff;line-height:1.8;text-shadow:0 1px 4px #182749}
-.sky-copy .hero-note{font-size:13px;margin-top:14px;color:#e5edff}
-.glass{background:var(--glass);backdrop-filter:blur(13px);border:1px solid var(--vp-c-divider);border-radius:16px;box-shadow:inset 0 1px var(--edge),0 4px 14px #14275505}
-.lift{transition:transform .22s,border-color .22s,box-shadow .22s;animation:enter .38s ease-out calc(var(--i,0)*45ms) backwards}
-@keyframes enter{from{opacity:0;transform:translateY(9px)}}
-@media(hover:hover){.lift:not(:disabled):hover{border-color:var(--element,var(--vp-c-brand-2));transform:translateY(-3px);box-shadow:0 9px 24px var(--glow)}}
-:where(button,a,select,summary,[tabindex]):focus-visible{outline:2px solid var(--vp-c-brand-2);outline-offset:3px}
-.shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 38px}
-.shortcuts a,.tutorial-list a{gap:15px;padding:21px 18px}.tile{display:grid;place-items:center;width:47px;height:47px;border-radius:14px;flex-shrink:0}
-.tone0{color:#3556df;background:#e9efff}.tone1{color:#048071;background:#e2f6f4}.tone2{color:#7a4acb;background:#f1eaff}.tone3{color:#ae5208;background:#fff1dc}
-.dark .tile{background:var(--vp-c-bg-soft);color:#b2c9ff}.dark .tone1{color:#61d9c8}.dark .tone2{color:#ceadff}.dark .tone3{color:#ffbb71}
-.shortcuts strong,.tutorial-list strong{display:block;font-size:16px;font-weight:680}
-.shortcuts small,.tutorial-list small{display:block;font-size:13px;color:var(--vp-c-text-2);margin-top:3px}
-.go{margin-left:auto;flex-shrink:0;color:var(--vp-c-text-3)}.lift:hover .go,.number{color:var(--vp-c-brand-1)}
-.number{font:600 15px var(--vp-font-family-mono);padding:0 8px}.tutorial-list{display:grid;gap:10px}.tutorial-list a{padding:14px 18px}
-.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
-.section-heading{gap:10px;margin:0 0 16px;color:var(--vp-c-brand-1);flex-wrap:wrap}.section-heading h2{font-size:22px;font-weight:720;color:var(--vp-c-text-1)}
-.section-heading a{margin-left:auto;gap:6px;font-size:14px;font-weight:550}.section-heading a:hover,.codes-page a:hover{text-decoration:underline}
-.codes-page{max-width:890px;padding-top:42px}.codes-page h1{font-size:34px;font-weight:720}
+@media(min-width:768px) and (max-width:1100px) {
+  .VPNavBarSearch .DocSearch-Button-Keys {display:none}
+  .VPNavBarSearch .DocSearch-Button-Placeholder {padding-right:0}
+  .VPNavBar .VPNavBarMenuLink {padding-inline:8px}
+}
+@media(max-width:767px) {
+  :root {--vp-nav-height:60px}
+  .VPNavBarTitle .logo {width:28px;height:28px;margin-right:8px}
+  .VPNavBarTitle .title {font-size:16px}
+  .VPNavBar .wrapper {padding-inline:20px 8px}
+  .nav-guide {display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600}
+}
+.vp-doc h1,.vp-doc h2,.vp-doc h3 {letter-spacing:0}
+.vp-doc p,.vp-doc li {line-height:1.9}
+.vp-doc :where(li,td) strong {color:var(--vp-c-text-1)}
+@media(max-width:480px) {
+  .vp-doc:has(.profile-header) h1 {font-size:clamp(22px,6.4vw,28px); text-wrap:balance}
+}
+.vp-doc:has(.compose-file) h2 {scroll-margin-top:calc(var(--vp-nav-height) + 12px)}
+@media(max-width:959px) {
+  .vp-doc:has(.compose-file) h2 {scroll-margin-top:calc(var(--vp-nav-height) + 48px)}
+}
+.compose-file {
+  position:relative; margin-block:18px; background:var(--paper);
+  border:1px solid var(--vp-c-divider); border-radius:16px; overflow:hidden;
+}
+.compose-title {
+  padding:17px 18px; font:600 15px/24px var(--vp-font-family-mono);
+  color:var(--vp-c-text-1); border-bottom:1px solid var(--vp-c-divider);
+}
+.vp-doc .compose-file .language-yaml {position:static; margin:0; border-radius:0; overflow:visible}
+.vp-doc .compose-file .language-yaml pre {max-height:min(50vh,390px); padding:14px 0}
+.vp-doc .compose-file .language-yaml code {
+  padding:0 18px; font-size:13px; line-height:1.75;
+  width:100%; white-space:pre-wrap; overflow-wrap:anywhere;
+}
+/* Keep Shiki comments and YAML keys legible on our tinted code panels. */
+.compose-file span[style*="#6A737D" i] {--shiki-light:#485875!important; --shiki-dark:#b9c7e3!important}
+.compose-file span[style*="#22863A" i] {--shiki-light:#116630!important}
+.vp-doc .compose-file .language-yaml > .lang {display:none}
+.vp-doc .compose-file .language-yaml > button.copy,
+.vp-doc .compose-file .language-yaml > button.copy.copied {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  opacity:1; top:7px; right:9px; width:110px; height:44px; border-radius:10px;
+  color:var(--vp-c-brand-1); background:var(--tint); border:1px solid transparent;
+  font-size:14px; font-weight:600;
+}
+.vp-doc .compose-file .language-yaml > button.copy:hover {border-color:var(--vp-c-brand-1)}
+/* Reset VitePress's separate "Copied" tooltip so the label stays inside the button. */
+.vp-doc .compose-file .language-yaml > button.copy::before,
+.vp-doc .compose-file .language-yaml > button.copy.copied::before {
+  content:""; width:17px; height:17px; color:inherit; background:currentColor;
+  position:static; transform:none; padding:0; border:0; border-radius:0;
+  mask:var(--vp-icon-copy) center / contain no-repeat;
+}
+.vp-doc .compose-file .language-yaml > button.copy.copied::before {mask-image:var(--vp-icon-copied)}
+.vp-doc .compose-file .language-yaml > button.copy::after {content:attr(title)}
+.vp-doc .compose-file .language-yaml > button.copy.copied::after {content:"已复制"}
+@media(scripting:none) { .vp-doc .compose-file button.copy {display:none!important} }
+@media print { .vp-doc .compose-file .language-yaml pre {max-height:none} }
+.VPFooter {font-size:13px;text-wrap:balance}
+.VPFooter .message {font-size:13px}
+.VPFooter a {white-space:nowrap}
+.vp-doc,.portal,.codes-page {font-synthesis:weight}
+.route-loader.loader {position:fixed;top:calc(var(--vp-nav-height) + 8px);left:50%;transform:translateX(-50%);z-index:99;box-shadow:0 6px 30px var(--glow);background:var(--paper);border-radius:30px;padding:6px 18px;border:1px solid var(--vp-c-divider);pointer-events:none}
+.surface {background:var(--paper);border:1px solid var(--vp-c-divider);border-radius:16px}
+.lift {transition:transform .18s}
+@media(hover:hover) and (pointer:fine) {
+  .lift:not(:disabled):hover {border-color:var(--element,var(--vp-c-brand-2));transform:translateY(-2px)}
+}
+:where(button,a,select,summary,[tabindex],input):focus-visible {outline:2px solid var(--vp-c-brand-1);outline-offset:3px}
+.go {margin-left:auto;flex-shrink:0;color:var(--vp-c-text-3)}
+.lift:hover .go {color:var(--vp-c-brand-1)}
+.codes-page {margin:0 auto;width:calc(100% - 80px);max-width:890px;padding:42px 0 62px;line-height:1.55}
+.codes-page a {text-decoration:none}
+.codes-page a:hover {text-decoration:underline}
+.regions,.region-line,.code-main,.code-meta,.code-meta a,.copy-code {display:flex;align-items:center}
+.codes-page h1{font-size:34px;font-weight:720}
 .codes-page>p,.codes-page aside{margin:12px 0;color:var(--vp-c-text-2);line-height:1.85}
 .codes-page aside{background:var(--tint);border-radius:12px;padding:12px 18px;font-size:14px}.codes-page a{color:var(--vp-c-brand-1)}
 .region-line{gap:12px;justify-content:space-between;padding:20px 0 10px;flex-wrap:wrap}
@@ -76,21 +141,18 @@
 .history .code-main strong{color:var(--vp-c-text-2)}.no-codes{padding:10px 0;color:var(--vp-c-text-2)}
 .manual{font-size:13px;margin-top:10px}.manual input{padding:8px;border:1px solid var(--vp-c-divider);border-radius:6px;max-width:100%;margin-left:6px}
 .sr-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:1100px){.shortcuts a{padding:17px 13px;gap:10px}.shortcuts .go{display:none}.resource-grid{gap:21px}}
-@media(max-width:930px){
- .portal,.codes-page{width:calc(100% - 48px);padding-top:23px}.shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0 28px}
- .shortcuts a{padding:16px}.shortcuts .go{display:block}.resource-grid{grid-template-columns:minmax(0,1fr);gap:28px}.skyline{min-height:315px;aspect-ratio:auto}.sky-copy p{font-size:15px}
-}
-@media(max-width:680px){
- .portal,.codes-page{width:calc(100% - 32px);padding:16px 0 38px}.skyline{align-items:flex-end;border-radius:19px;min-height:390px}
- .sky-copy{padding:128px 20px 20px}.sky-copy .hero-note{font-size:12px;margin-top:12px}.edition{font-size:10px}.edition span{font-size:11px}.sky-copy h1{font-size:clamp(27px,8.5vw,42px);margin:10px 0}
- .sky-copy p{font-size:14px;line-height:1.65}
- .shortcuts a{gap:10px;padding:14px 10px;border-radius:12px}.shortcuts .go{display:none}.shortcuts .tile{width:34px;height:36px;border-radius:10px}
- .shortcuts .tile svg{width:20px}.shortcuts strong,.tutorial-list strong{font-size:15px}.shortcuts small{font-size:11px}
- .section-heading{margin-bottom:11px;gap:7px}.section-heading h2{font-size:19px}.section-heading a{font-size:13px}
- .tutorial-list a{padding:13px;gap:10px}.tutorial-list small{font-size:12px}.number{padding:0 4px}
+@media(max-width:930px){.codes-page{width:calc(100% - 48px);padding-top:23px}}
+@media(max-width:680px) {
+  /* Keep the last controls scrollable above the hosting badge and the home indicator. */
+  html {scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .Layout {padding-bottom:env(safe-area-inset-bottom)}
+  body:has(#nl-badge-frame) .Layout::after {content:"";display:block;flex:none;height:84px}
+  .codes-page {width:calc(100% - 32px);padding:16px 0 38px}
  .regions button{min-width:57px;font-size:13px}.date-short{font-size:11px}.region-line{gap:6px;padding-top:14px}
  .code-main{gap:7px}.code-main strong{font-size:15px}.code-main>span{font-size:11px}.codes-page h1{font-size:27px;margin-top:10px}.code-line{padding:15px}.code-line p{font-size:14px;margin-top:12px}.code-meta{font-size:12px}
 }
-@media(max-width:390px){.shortcuts{gap:8px}.shortcuts a{padding:12px;align-items:flex-start;flex-direction:column}.sky-copy{padding-inline:15px}}
-@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce) {
+  html:focus-within {scroll-behavior:auto}
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .lift,.portal .hero-actions>*,.portal .file-actions a {transform:none!important}
+}

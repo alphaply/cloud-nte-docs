@@ -4,7 +4,7 @@
 2. 看「执行结果」里的逐项回执。领奖、赠礼或扣费结果不明时，先回游戏核对，不要直接重跑。
 3. 排查识别失败时，查看「诊断日志」或从「录像与导出」下载文件。分享前去掉账号、链接和口令。
 
-<ShowcaseFrame src="/images/run-files.png" step="03" caption="录像需要提前开启。只查询官网云时长的任务没有游戏画面。"/>
+<ShowcaseFrame src="/images/product/run-export.webp" caption="在「录像与导出」下载录像和日志。录像要在运行前开启。" :width="1980" :height="1377"/>
 
 在「系统设置 → 存储与 AI」可调整保留期，在「消息通知」设置 Server 酱、PushPlus 或 Webhook。低配 NAS 建议关录像，任务详情里的「性能」仍可用来查看采样。
 

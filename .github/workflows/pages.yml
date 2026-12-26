@@ -1,4 +1,4 @@
-name: 校验目录并发布 Pages 与 CNB
+name: 校验双站目录并发布 GitHub Pages
 on:
   push:
     branches: [main]
@@ -36,12 +36,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/pages
-      - uses: actions/upload-artifact@v4
-        with:
-          name: root-site
-          path: dist/nas
-          retention-days: 1
-          if-no-files-found: error
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -54,46 +48,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-  cnb:
-    needs: build
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/download-artifact@v5
-        with:
-          name: root-site
-          path: site
-      - name: 可选 · 仅推送已校验的静态站点到 CNB 分发分支
-        working-directory: site
-        shell: bash
-        env:
-          CNB_REPO_URL: ${{ secrets.CNB_REPO_URL }}
-          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [[ -z "$CNB_REPO_URL" || -z "$CNB_TOKEN" ]]; then
-            echo 'CNB secrets 未配齐，跳过镜像。'
-            exit 0
-          fi
-          [[ "$CNB_REPO_URL" =~ ^https://cnb\.cool/([A-Za-z0-9_.-]+/)+[A-Za-z0-9_.-]+$ ]]
-          test -s index.html && test -s downloads/manifest.json
-          auth=$(printf 'cnb:%s' "$CNB_TOKEN" | base64 -w0)
-          printf '::add-mask::%s\n' "$auth"
-          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=2
-          export GIT_CONFIG_KEY_0=http.https://cnb.cool/.extraHeader GIT_CONFIG_VALUE_0="Authorization: Basic $auth"
-          export GIT_CONFIG_KEY_1=http.followRedirects GIT_CONFIG_VALUE_1=false
-          git init --quiet --initial-branch=docs-dist
-          git config user.name 'Cloud NTE Docs CI'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git remote add origin "$CNB_REPO_URL"
-          remote=$(git ls-remote --heads origin refs/heads/docs-dist)
-          if [[ -n "$remote" ]]; then
-            git fetch --depth=1 origin refs/heads/docs-dist
-            git reset --mixed FETCH_HEAD
-          fi
-          git add -f -A .
-          if ! git diff --cached --quiet; then
-            git commit -m "docs: 同步站点与远端目录 ${GITHUB_SHA:0:12}"
-            git push origin HEAD:refs/heads/docs-dist
-          fi

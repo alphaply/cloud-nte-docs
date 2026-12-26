@@ -9,7 +9,7 @@
 | 每周几次 | 即刻落槌收益、排球联赛 |
 | 有时间再跑 | 店长特供、粉爪大劫案、锄大地、锄大地 v2、即刻落槌竞价 |
 
-<ShowcaseFrame src="/images/module-picker.png" step="01" caption="标着「需配置」的模块，先打开设置选好目标。" phone/>
+<ShowcaseFrame src="/images/product/week.webp" caption="从右边添加任务，在左边拖动排序。" :width="1980" :height="1377"/>
 
 **赠礼会用掉背包里的礼物，呗果日常可能公开发帖。** 请先检查每一项。社区的[塔吉多签到](./login.md#taygedo)单独在工作台设置。
 

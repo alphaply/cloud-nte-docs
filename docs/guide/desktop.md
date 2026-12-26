@@ -6,19 +6,19 @@ description: 下载 Windows、macOS 或 Linux 桌面应用，首次启动自动�
 import DesktopDownload from '../.vitepress/theme/components/DesktopDownload.vue'
 </script>
 
-# 桌面应用下载与安装
+# 桌面版下载与安装
 
-**有电脑就从这里开始。** 双击安装，等进度走完，扫码登录后选一套日常。想让电脑关机后也能跑，请把助手装在[常开的 NAS 上](./docker.md)。
+选电脑系统和芯片，下载对应的安装包。想关机后继续跑，可以把助手[装在 NAS 上](./docker.md#start)。
 
 <DesktopDownload/>
 
 ## 三步开启自动日常 {#start}
 
-1. **下载并打开。** 选上方推荐的安装包。Windows 双击 `.exe`，Mac 打开 `.dmg` 后拖到「应用程序」，Linux 选 `.deb` 或 `.AppImage`。[第一次打开被拦住？](#packages)
-2. **等助手配好环境。** 启动页依次显示「便携 Python → 应用与依赖 → 浏览器与识别 → 本地服务」。等工作台自动打开。下载失败点「重新尝试」，无需自己安装 Python 或打开命令行。
-3. **登录，套用预设并定时。** 在「工作台 → 游戏账号」点「添加账号 → 保存并登录」，按官方页面扫码或完成短信验证。点「更新数据」确认云时长。打开「执行计划 → 每周排班 → 套用推荐预设」，首次选**工作日极速收菜**，核对后点「追加到周计划草稿」。
+1. **安装应用。** Windows 双击 `.exe`，Mac 打开 `.dmg` 后拖到「应用程序」，Linux 选 `.deb` 或 `.AppImage`。[第一次打开被拦住？](#packages)
+2. **打开工作台。** 首次启动会联网下载运行环境，建议至少预留 **3 GiB**。下载失败时点「重新尝试」。
+3. **登录并排班。** 在「游戏账号」点「添加账号 → 保存并登录」，按官方页面提示完成验证。打开「执行计划 → 每周排班」，[挑一套预设](./week.md#presets)，把想跑的时段改成「定时自动」。保存后去「定时总览」看下次运行时间。
 
-**预设默认手动运行。** 要自动收菜，逐个点新增时段的「编辑 → 定时自动」，选时间（例如 08:00），点「应用时段」。最后点「保存周计划」，去「定时总览」确认下次运行时间。[先试跑一次](./login.md#trial) · [设置周末和周本](./week.md)
+[只想先跑一次？用临时清单](./login.md#trial)
 
 ## 关窗后继续跑 {#tray}
 
@@ -28,25 +28,21 @@ import DesktopDownload from '../.vitepress/theme/components/DesktopDownload.vue'
 
 ## 选安装包与首次放行 {#packages}
 
-安装包只带启动器和助手。首次还会联网下载几百 MB 的运行环境，**建议至少预留 3 GiB**，旧数据和录像另算。以 [桌面版 1.0.0 Preview 1](https://github.com/alphaply/cloud-nte-script/releases/tag/desktop-v1.0.0-preview.1) 为例，Windows 安装包约 44 MiB，首次启动后应用与环境约占 1.32 GiB，依赖缓存约占 665 MiB。实际占用因系统而异。
+「国内加速下载」走第三方镜像，下载慢时可以换「GitHub 直连」。中英文 MSI、两种 Mac 芯片的应用 ZIP 和 Linux DEB 都在下载卡片的「更多格式」里。
 
-依赖下载会在清华、阿里云和官方源之间测速选择，浏览器也会尝试可用加速源。之后启动会复用缓存。
-
-在发布页找 `Cloud-NTE-` 开头的附件。**GitHub 直链**指向项目原文件，连接慢可切换**国内加速**节点。若只看到「桌面预览版」，说明当前提供的是试用包，迁移前先备份。
-
-镜像由第三方提供。若下载卡片有「在本机校验」，选中刚下载的文件就能核对 SHA-256，文件不会上传。也可以对照同版 GitHub Release 的 `desktop-SHA256SUMS.txt`。来源不明、校验不符或系统明确报毒，请停止安装。
+要核对文件，可对照同版 GitHub Release 附带的 `desktop-SHA256SUMS.txt`。来源不明、校验不符或系统明确报毒时，停止安装。
 
 ### Windows x64 {#windows}
 
-Windows 10 / 11 个人电脑选 `windows-x64.exe`，按提示安装到当前用户。如果提示补装 WebView2，按安装程序引导完成即可。需要集中部署时，展开下载卡片里的「简体中文 MSI」或「英文 MSI」，两者选一个即可。
+Windows 10 / 11 个人电脑选 `windows-x64.exe`，按提示安装到当前用户。如果提示补装 WebView2，按安装程序引导完成即可。批量部署可选择简体中文或英文 MSI。
 
-首个预览版还没有发布者签名，首次打开可能触发 [SmartScreen 提醒](https://learn.microsoft.com/windows/apps/package-and-deploy/publish-first-app)。仅在确认来源和校验值后，点「更多信息 → 仍要运行」。无需关闭系统防护。
+当前安装包还没有发布者签名，首次打开可能触发 [SmartScreen 提醒](https://learn.microsoft.com/windows/apps/package-and-deploy/publish-first-app)。仅在确认来源和校验值后，点「更多信息 → 仍要运行」。无需关闭系统防护。
 
 ### macOS 14 及以上 {#mac}
 
-点屏幕左上角「苹果菜单 → 关于本机」。芯片写着 Apple M 系列选 `macos-arm64.dmg`，处理器写着 Intel 选 `macos-x64.dmg`。将 **Cloud NTE** 拖进「应用程序」，再从那里打开。也可以在「备用格式」下载同架构的 `.app.zip`，解压后拖入「应用程序」。
+点屏幕左上角「苹果菜单 → 关于本机」。芯片写着 Apple M 系列选 `macos-arm64.dmg`，处理器写着 Intel 选 `macos-x64.dmg`。将 **Cloud NTE** 拖进「应用程序」，再从那里打开。也可以在「更多格式」下载同架构的 `.app.zip`，解压后拖入「应用程序」。
 
-试用版尚未公证。确认下载可信且校验一致后，macOS 14 可试右键应用选「打开」。[macOS 15 起](https://developer.apple.com/cn/news/?id=saqachfa)先尝试打开一次，再到「系统设置 → 隐私与安全性」，找到该应用，点「仍要打开」并按提示确认。[Apple 放行说明](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)
+当前应用尚未公证。确认下载可信且校验一致后，macOS 14 可试右键应用选「打开」。[macOS 15 起](https://developer.apple.com/cn/news/?id=saqachfa)先尝试打开一次，再到「系统设置 → 隐私与安全性」，找到该应用，点「仍要打开」并按提示确认。[Apple 放行说明](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)
 
 ::: details 熟悉终端且已核对来源和校验值？
 仅当应用确实位于下列路径、问题仅为下载隔离标记时，可单独移除这个应用的标记，再双击打开。若提示恶意软件、文件损坏或签名被篡改，请停止操作并重新核查来源。

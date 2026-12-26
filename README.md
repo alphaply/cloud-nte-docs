@@ -1,6 +1,6 @@
 # Cloud NTE · 云异环助手指南
 
-[使用手册](https://alphaply.github.io/cloud-nte-docs/) · [配队模拟器](https://alphaply.github.io/cloud-nte-docs/strategies/builder.html) · [助手仓库](https://github.com/alphaply/cloud-nte-script) · [远端清单](https://alphaply.github.io/cloud-nte-docs/downloads/manifest.json)
+[官网与使用手册（Netlify）](https://cloudnte.netlify.app/) · [配队模拟器](https://cloudnte.netlify.app/strategies/builder.html) · [助手仓库](https://github.com/alphaply/cloud-nte-script) · [远端清单](https://cloudnte.netlify.app/downloads/manifest.json) · [备用站（GitHub Pages）](https://alphaply.github.io/cloud-nte-docs/)
 
 非官方静态指南。个人电脑看[桌面安装](docs/guide/desktop.md)，常开设备看 [NAS / Docker](docs/guide/docker.md)。站点维护 27 位角色、六系环合、分服兑换码、旧版队伍方案、推荐预设和公告。配队和备份合并均在浏览器本地完成。实机标记只对应原基础参数，社区策略、主副输出变体和时间轴不是实测伤害排名。
 
@@ -16,6 +16,7 @@
 | `npm run catalog:public` | 从 `data/` 重新生成并校验 `docs/public/downloads/` 下六份内容与清单。开发、构建命令都会先运行 |
 | `npm run catalog:verify` | 重读对应构建目录，验证版本、时间、条数、UTF-8 长度与 SHA-256 |
 | `npm run profiles:check -- ../cloud-nte-script` | 用含 `PresetsCatalog` 和 `NoticesCatalog` 的助手源码和虚拟环境复核。可追加 `dist/pages` 或设置 `PYTHON` |
+| `npm run profiles:check -- ../cloud-nte-script-v0.1.5.9 dist/nas --legacy-nas` | 再用旧版源码核对默认四键清单、下载代理与模拟器导出。旧版缺少预设和公告模型，仍需执行上一行的新版检查 |
 | `npm run desktop:sync` | 交叉核对 GitHub Release、`desktop-latest.json`、`desktop-SHA256SUMS.txt`，固化标签、提交和九个安装包的直链、大小与 SHA-256。无需下载安装包 |
 | `npm run wiki:sync` | 查询[公开图鉴](https://www.ntestation.com/角色)，仅把新角色草稿写到 `dist/wiki-drafts.json`，不自动上线 |
 
@@ -79,24 +80,33 @@ diff -r dist/nas/downloads dist/pages/downloads
 
 安装包仅托管于助手的 [GitHub Releases](https://github.com/alphaply/cloud-nte-script/releases)。**不要把安装包放进本仓库、Netlify 或静态站。** 正式发包后运行 `npm run desktop:sync`，复核并提交 [desktop.json](data/desktop.json)。这样即使 GitHub API 在国内不可用，下载页也能用站内元数据拼出直链和[国内镜像](docs/public/downloads/updater/mirrors.json)地址。开关 `CATALOG_EXTENDED` 不影响下载。
 
-脚本标签和桌面版本独立。优先正式 `v*`，其次仅接受与包版本一致的 `desktop-vX.Y.Z-preview.N` 桌面预发布并明确标注。同步时要求 Windows EXE、中英文 MSI、两种 Mac 架构的 DMG 和应用 ZIP、Linux AppImage 和 DEB 齐全。若发布格式改变，先更新 `lib/desktop.mjs` 和测试。校验失败保留原记录。
+脚本标签和桌面版本独立。优先正式 `v*`，其次仅接受与包版本一致的 `desktop-vX.Y.Z-preview.N` 桌面预发布。下载区展示安装包版本（如 `v1.0.0`），下载和更多格式的链接保留完整的原始发布标签。同步时要求 Windows EXE、中英文 MSI、两种 Mac 架构的 DMG 和应用 ZIP、Linux AppImage 和 DEB 齐全。若发布格式改变，先更新 `lib/desktop.mjs` 和测试。校验失败保留原记录。
 
-打开页面不会访问 GitHub API。主动点「检查新版」时才会查询最近十个版本。若连接失败，可继续使用站内记录的直链和镜像。桌面下载页使用 `gh-proxy.com` 和 `ghproxy.net`，暂时排除预览版连通性检查不通过的 `ghfast.top`，不改动脚本更新器的镜像列表。镜像只用于下载，浏览器可在本机校验所选文件。
+下载区直接使用已核对的附件，不在浏览器里查询发布列表。国内加速使用[公开代理清单](docs/public/downloads/updater/mirrors.json)的第一项，GitHub 直连始终保留。更新器使用同一份清单。变更节点时请核对发布附件、校验清单和脚本更新元数据。
 
-## GitHub Pages 与 CNB 镜像
+## 官网主站与备用站
 
-GitHub Pages 的 Source 选 **GitHub Actions**。推到 `main` 时[工作流](.github/workflows/pages.yml)构建两套静态站并校验目录一致性。CNB 与 Pages 独立发布，不配镜像也能正常发布 Pages。
+- **主站 [Netlify](https://cloudnte.netlify.app/)** 按 [netlify.toml](netlify.toml) 独立执行 `npm run build`，发布 `dist/nas` 到根路径 `/`。
+- **备用站 [GitHub Pages](https://alphaply.github.io/cloud-nte-docs/)** 的 Source 选 **GitHub Actions**。推到 `main` 时，[工作流](.github/workflows/pages.yml)构建根路径和 `/cloud-nte-docs/` 两套站点，校验目录并逐文件比对 `downloads/`，只发布 `dist/pages`。
 
-### 三步开启 CNB
-
-1. 在 CNB 新建分发仓库，专留 `docs-dist` 分支给 CI（首次自动创建）。创建仅对此仓库有推送权限的令牌。
-2. 在 GitHub **Settings → Secrets and variables → Actions** 添加 `CNB_REPO_URL`（如 `https://cnb.cool/group/repo.git`，不含凭据）与 `CNB_TOKEN`。任一缺失会跳过镜像。
-3. 推送 `main` 或手动在 `main` 运行工作流。检查 CNB 的 `docs-dist` 根目录有 `index.html` 和 `downloads/manifest.json`。将该分支接入静态托管，配置助手使用可直接返回这七份 JSON 的 HTTPS 根地址，先测连通性。
-
-镜像只推 `dist/nas` 内容，不强推、不改默认源码分支。**CNB Git 仓库地址不是静态站地址**；公开访问、跨域、网络延迟和备案要求以所选托管区域、域名与服务商为准。
+助手同步在线资源时，按主站、备用站的顺序填写站点根地址，保留备用站的 `/cloud-nte-docs/` 前缀。两站的 [mirrors.json](docs/public/downloads/updater/mirrors.json) 只列 GitHub 下载代理前缀，请勿将文档站地址写入其中。
 
 ## NAS
 
-将 `dist/nas/` **内部文件**复制到 NAS、EdgeOne 全球区或 Cloudflare Pages 的站点根目录，保留子目录和 `.html` 后缀，不要配置单页应用回退。仓库根目录运行 `docker compose up -d --wait docs` 后可访问 `http://127.0.0.1:18766/`。`DOCS_BIND` 与 `DOCS_PORT` 可调整监听地址和端口。
+自行托管手册时，将 `dist/nas/` **内部文件**复制到 NAS 的站点根目录，保留子目录和 `.html` 后缀，不要配置单页应用回退。仓库根目录运行 `docker compose up -d --wait docs` 后可访问 `http://127.0.0.1:18766/`。`DOCS_BIND` 与 `DOCS_PORT` 可调整监听地址和端口。
 
-根目录的 [compose.yaml](compose.yaml) 只托管手册，站内[下载文件](docs/public/downloads/compose.yaml)部署助手。演示图来自助手公开文档及隔离示例，首页用[本地 SVG](design/cover.md)。请勿提交私人账号截图、验证码、控制链接、口令、数据库或会话记录。
+根目录的 [compose.yaml](compose.yaml) 只托管手册。[Docker 指南](docs/guide/docker.md)通过 VitePress 文件片段直接嵌入[助手部署配置](docs/public/downloads/compose.yaml)。更新时只替换这一份配置，保留原下载路径。测试会核对语法高亮和复制内容，两个构建再分别比对产物。
+
+首页用[本地 SVG](design/cover.md)和[实际界面截图](docs/public/images/product/)。截图在隔离浏览器中加载主仓前端，使用模拟数据「我的账号」和「账号 1」。切勿使用真实会话或提交手机号、UID、验证码、控制链接、口令、数据库或会话记录。
+
+### 角色展示顺序
+
+在[首发批次表](data/character-releases.json)记录国服首次可获取的日期、版本、角色 `slug` 和公告链接。图鉴、配队选人和策略侧栏按日期从新到旧排列，复刻不改日期。同一天的角色共用一条记录，按 `ids` 的顺序展示。保持策略目录与玩家选人顺序独立，不要调整 `profiles.json` 来改变显示顺序。
+
+[公测当天的 15 位角色](https://www.taptap.cn/moment/796593396679445768)均记为 [2026 年 4 月 23 日](https://yh.wanmei.com/news/gamebroad/20260421/261849.html)。首期限定娜娜莉排在这批最前，随后按 S、A 两档保留原有相对顺序，男女主角合用的异能者·零放在最后。小吱可通过「都市大亨」解锁。
+
+### 角色头像
+
+头像取自[异环信息站的公开图鉴](https://www.ntestation.com/角色)和[图鉴数据](https://www.ntestation.com/images/character_data.json)，游戏美术归《异环》权利方所有。根据中文名、稀有度、属性、弧盘类型和[角色名称表](https://www.ntestation.com/角色名称表)核对。黑羽对应「黑羽（角色）」，安魂曲对应 `Requiem_Icon.png`，早雾对应 `Sagiri_Icon.png`。零的两种形象共用一份档案，头像左侧为女主角、右侧为男主角。
+
+新增时用角色 `slug` 命名，将核对过的图标压为 160 × 160 的静态 VP8 WebP，放在 `docs/public/images/characters/`。每张最多 12 KiB，目录最多 250 KiB。将原图 URL 和成品 SHA-256 记入[头像来源表](data/character-avatars.json)，运行 `npm test` 和双站构建。来源表只供维护和校验，不参与客户端目录或配队导出。

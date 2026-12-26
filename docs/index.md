@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 云异环助手使用手册
+title: 云异环助手 · 下载与使用指南
 titleTemplate: Cloud NTE
 ---
 

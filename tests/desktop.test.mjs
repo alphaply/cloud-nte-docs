@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
 import {
-  browserPlatform, detectPlatform, downloadLinks, findDesktopRelease,
+  browserPlatform, desktopVersion, detectPlatform, downloadLinks, findDesktopRelease,
   platforms, releasesPage, validDesktopPin, validDesktopRelease
 } from '../lib/desktop.mjs'
 import { pinDesktopRelease } from '../scripts/desktop.mjs'
@@ -50,15 +50,23 @@ const suffixes = [
 const packages = suffixes.map(suffix => asset('Cloud-NTE-1.2.3-' + suffix))
 const release = { tag_name: tag, assets: [checksum, ...packages, asset('desktop-latest.json'), asset('source.zip')] }
 
+test('home and installer show the desktop version independently of the script tag', () => {
+  const stable = findDesktopRelease([release])
+  assert.equal(desktopVersion(stable), 'v1.2.3')
+  assert.equal(desktopVersion({ ...stable, tag:'desktop-v1.2.3-preview.12' }), 'v1.2.3')
+  assert.equal(desktopVersion(desktop), 'v' + desktop.version)
+})
+
 test('verified attachment names use a fixed repository and release tag, including both Linux formats', () => {
   const pinned = findDesktopRelease([{ tag_name: 'v0.2.0.2', assets: [asset('prebuilt.zip')] }, release])
   assert(validDesktopRelease(pinned))
   assert.deepEqual(pinned.files, packages.map(({ name, size }) => ({ name, size })))
   const links = platforms.flatMap(platform => downloadLinks(pinned, platform))
   assert.equal(links.length, 9)
-  assert.deepEqual(links.filter(l => !l.optionalLabel).map(l => l.suffix), [
-    'windows-x64.exe', 'macos-arm64.dmg', 'macos-x64.dmg', 'linux-x64.AppImage', 'linux-x64.deb'
+  assert.deepEqual(platforms.map(p => downloadLinks(pinned,p)[0].suffix), [
+    'windows-x64.exe', 'macos-arm64.dmg', 'macos-x64.dmg', 'linux-x64.AppImage'
   ])
+  assert.deepEqual(downloadLinks(pinned,platforms[3]).map(l => l.suffix), ['linux-x64.AppImage','linux-x64.deb'])
   for (const [index, link] of links.entries()) {
     assert.equal(link.url, releasesPage + '/download/' + tag + '/' + packages[index].name)
     assert.equal(link.size, '42.9 MiB')

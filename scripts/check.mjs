@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { isTime, validateCodes } from '../lib/codes.mjs'
 import { repository, validDesktopPin } from '../lib/desktop.mjs'
 import { prepareTeam, toLegacy, tuningFields, validatePack } from '../lib/pack.mjs'
 import { builtin, profiles, roleName } from '../lib/roster.mjs'
 import { catalogOptions, snapshot, verify } from './catalog.mjs'
 import people from '../data/characters.json' with { type: 'json' }
+import avatars from '../data/character-avatars.json' with { type: 'json' }
+import debuts from '../data/character-releases.json' with { type: 'json' }
 import release from '../data/release.json' with { type: 'json' }
 import desktop from '../data/desktop.json' with { type: 'json' }
 import mirrors from '../docs/public/downloads/updater/mirrors.json' with { type: 'json' }
@@ -23,7 +27,10 @@ assert(isTime(release.updated_at))
 assert.equal(release.repo, repository)
 assert(validDesktopPin(desktop), '桌面安装包、直链或校验值不完整')
 assert.equal(mirrors.schema_version, 1)
-assert(mirrors.mirrors.length > 0)
+assert(isTime(mirrors.updated_at))
+assert(Array.isArray(mirrors.mirrors) && mirrors.mirrors.length > 0)
+unique(mirrors.mirrors)
+assert(statSync(new URL('../docs/public/downloads/updater/mirrors.json', import.meta.url)).size <= 1024, '更新器代理清单须在 1 KiB 以内')
 for (const prefix of mirrors.mirrors) {
   const url = new URL(prefix)
   assert(url.protocol === 'https:' && prefix === url.origin + '/', '镜像须为 HTTPS 站点根地址')
@@ -62,6 +69,37 @@ function checkTuning(p) {
   assert(p.burst_macro.length <= 16 && p.burst_macro.every(a => ['e','q','attack','heavy','jump_attack','dodge'].includes(a)))
 }
 unique(people.map(c => c.slug))
+unique(debuts.map(batch => batch.date))
+assert.deepEqual(debuts.flatMap(batch => batch.ids).sort(), people.map(c => c.slug).sort(), '每个角色须且仅须登记一次国服首发日期')
+for (const { date, version, ids, source } of debuts) {
+  assert.match(date, /^\d{4}-\d{2}-\d{2}$/)
+  assert.equal(new Date(date).toISOString().slice(0,10), date)
+  assert.match(version, /^\d+\.\d+$/)
+  assert(Array.isArray(ids) && ids.length > 0)
+  assert.equal(new URL(source).protocol, 'https:')
+}
+const imageDir = new URL('../docs/public/images/characters/', import.meta.url)
+exactKeys(avatars, people.map(c => c.slug))
+assert.deepEqual(readdirSync(imageDir).sort(), people.map(c => c.slug + '.webp').sort())
+unique(Object.values(avatars).map(a => a.sha256))
+let avatarBytes = 0
+for (const { slug, name } of people) {
+  const avatar = avatars[slug]
+  assert.equal(avatar.name, name, '头像与角色名不符 ' + slug)
+  assert(avatar.sources.length && avatar.sources.every(src => new URL(src).protocol === 'https:'), name)
+  const file = readFileSync(new URL(slug + '.webp', imageDir))
+  assert(file.length >= 30 && file.length <= 12 * 1024, '头像过大或不完整 ' + slug)
+  // The checked-in thumbnails are square, opaque, lossy WebP (VP8 key frames).
+  assert.equal(file.toString('ascii', 0, 4), 'RIFF', slug)
+  assert.equal(file.readUInt32LE(4) + 8, file.length, slug)
+  assert.equal(file.toString('ascii', 8, 16), 'WEBPVP8 ', slug)
+  assert.equal(file.toString('hex', 23, 26), '9d012a', slug)
+  assert.deepEqual([file.readUInt16LE(26), file.readUInt16LE(28)], [160, 160], slug)
+  assert.equal(createHash('sha256').update(file).digest('hex'), avatar.sha256, '请核对头像来源与角色 ' + name)
+  avatarBytes += file.length
+}
+assert(avatarBytes <= 250 * 1024, '角色头像总计超过 250 KiB')
+console.log(people.length, 'character avatars verified,', avatarBytes, 'bytes')
 unique(profiles.map(p => p.character))
 assert.equal(people.length,profiles.length)
 assert(profiles.length >= 1 && profiles.length <= 100)

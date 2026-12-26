@@ -26,7 +26,7 @@
 
 「按模块排一周」适合只改几项。选模块，点亮要跑的星期。清体力还需点「配置关卡」。同一天有多个时段时，先指定一个目标。点「应用到周计划」后再保存。
 
-<ShowcaseFrame src="/images/planner.webp" step="01" caption="只改星期会保留已有参数。用「统一设置」会改选中日期的配置。"/>
+<ShowcaseFrame src="/images/product/module-week.webp" caption="按模块排一周，选中周三和周六收取展览柜收益。" :width="1980" :height="1377"/>
 
 ::: warning 注意两个相似的按钮
 「套用推荐预设」追加手动时段。「套用默认日常」会替换七天草稿。只想试一次，用[临时清单](./login.md#trial)。

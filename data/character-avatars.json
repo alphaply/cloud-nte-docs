@@ -1,0 +1,192 @@
+{
+  "yiluoyi": {
+    "name": "伊洛伊",
+    "sources": [
+      "https://www.ntestation.com/images/8/82/Iroi_Icon.png"
+    ],
+    "sha256": "e97f74c7cc43bc4921eb150461fe486da085476ae3f9f966816e601574f30472"
+  },
+  "fadiya": {
+    "name": "法帝娅",
+    "sources": [
+      "https://www.ntestation.com/images/4/41/Fadia_Icon.png"
+    ],
+    "sha256": "249a9e4f5d29e3b85a52bbf6a32fa2af14d7c24465df8d6ffb8d6f8b9cc5f82a"
+  },
+  "yeermu": {
+    "name": "曳尔沐",
+    "sources": [
+      "https://www.ntestation.com/images/4/48/Elyms_Icon.png"
+    ],
+    "sha256": "80f19c338037ca322230132344f156bb5035c145cb3292fe0d819cff9e330f4c"
+  },
+  "xun": {
+    "name": "浔",
+    "sources": [
+      "https://www.ntestation.com/images/1/1a/Hotori_Icon.png"
+    ],
+    "sha256": "d3c65d6383f67b72a071074021e734a4aaaf458af5b379504867da643821a189"
+  },
+  "zaowu": {
+    "name": "早雾",
+    "sources": [
+      "https://www.ntestation.com/images/1/14/Sagiri_Icon.png"
+    ],
+    "sha256": "7a0b75a00405389e43cf137e3de0385d57da0b4bd93ea405aa84eeb143459e33"
+  },
+  "zero": {
+    "name": "异能者·零",
+    "sources": [
+      "https://www.ntestation.com/images/e/eb/ZeroFemale_Icon.png",
+      "https://www.ntestation.com/images/7/75/ZeroMale_Icon.png"
+    ],
+    "sha256": "a1283d3de52326af0f299c0ce8f296f053841d711d4b16a1b598f3cb05e818ae"
+  },
+  "jiuyuan": {
+    "name": "九原",
+    "sources": [
+      "https://www.ntestation.com/images/4/4b/Jiuyuan_Icon.png"
+    ],
+    "sha256": "0ef2637ab650149d7554e5e2c20fd735fa5ea43a71cb8261e1cc80e4fd05dee3"
+  },
+  "hasuoer": {
+    "name": "哈索尔",
+    "sources": [
+      "https://www.ntestation.com/images/3/3d/Hathor_Icon.png"
+    ],
+    "sha256": "1cf1c607ba2232dacb74671751cc9fba3fe2a1d9cf1a0fa702fd5ecd9250907d"
+  },
+  "lingke": {
+    "name": "灵可",
+    "sources": [
+      "https://www.ntestation.com/images/7/73/Linko_Icon.png"
+    ],
+    "sha256": "538d1896e4bf5496a396f956f405749fce5641c182e2978760f4eb4d8c9273de"
+  },
+  "dafudier": {
+    "name": "达芙蒂尔",
+    "sources": [
+      "https://www.ntestation.com/images/7/78/Daffodill_Icon.png"
+    ],
+    "sha256": "46591dee488b2ee7425d2ea82f7709d1f490391c600cbdd5130f2e9a58999d98"
+  },
+  "mingyinlin": {
+    "name": "明音凛",
+    "sources": [
+      "https://www.ntestation.com/images/4/47/Akane_Icon.png"
+    ],
+    "sha256": "a51cf9dcd6e03d283382909cb88ce169d578846dcc98bbad71c83e76564e6504"
+  },
+  "heiyu": {
+    "name": "黑羽",
+    "sources": [
+      "https://www.ntestation.com/images/f/f9/Blackbird_Icon.png"
+    ],
+    "sha256": "b8e9db0a49b245993ec79997b08c58cad67d22fc489e22d4882712480ca63456"
+  },
+  "anhunqu": {
+    "name": "安魂曲",
+    "sources": [
+      "https://www.ntestation.com/images/4/41/Requiem_Icon.png"
+    ],
+    "sha256": "8bb46e65aef3a71f140083a4594b74c0a3d84d62009221a370e20cadac7127d7"
+  },
+  "canhong": {
+    "name": "残虹",
+    "sources": [
+      "https://www.ntestation.com/images/8/86/Zankou_icon.png"
+    ],
+    "sha256": "0aecae7a43e61d9b87aaf3735acde1c39031df4f8aa47a8daaa4900b27abf8fb"
+  },
+  "baizang": {
+    "name": "白藏",
+    "sources": [
+      "https://www.ntestation.com/images/9/9f/Baicang_Icon.png"
+    ],
+    "sha256": "f783e23a286ab17350652974e826dd47b13b33e99913e7f67054f3d7be1525b5"
+  },
+  "nanali": {
+    "name": "娜娜莉",
+    "sources": [
+      "https://www.ntestation.com/images/c/c2/Nanally_Icon.png"
+    ],
+    "sha256": "db906b3733861e4de1c5fb794c5beed7072d5e091b56de73c58fddae4952392b"
+  },
+  "xiaozhi": {
+    "name": "小吱",
+    "sources": [
+      "https://www.ntestation.com/images/7/77/Chiz_Icon.png"
+    ],
+    "sha256": "9dafce11a94399ed44e41491331f33326f0f6ffef68c398d1b06aa0b17411a0a"
+  },
+  "zhenhong": {
+    "name": "真红",
+    "sources": [
+      "https://www.ntestation.com/images/7/72/Shinku_Icon.png"
+    ],
+    "sha256": "46e976276d44d0bed2ecdf25e9d463b6b1968842d7ddd6929810b41053da96cb"
+  },
+  "nixia": {
+    "name": "妮夏",
+    "sources": [
+      "https://www.ntestation.com/images/1/1d/Nitsa_Icon.png"
+    ],
+    "sha256": "d3ce9b1fd05e3719908090811287529fe35f3621c1bb791fb21f49842e1f9209"
+  },
+  "exe": {
+    "name": "Exe",
+    "sources": [
+      "https://www.ntestation.com/images/1/1a/Exe_Icon.png"
+    ],
+    "sha256": "d119eb093552f97ddfe68db4e6e7335bf72c133c0daa9cab609b9afaa4d566dc"
+  },
+  "kaesi": {
+    "name": "卡厄斯",
+    "sources": [
+      "https://www.ntestation.com/images/7/79/Chaos_Icon.png"
+    ],
+    "sha256": "66ba87200c78bdbe56e54d48a96348bdc3c34fbd87bf2279c758311fa5381487"
+  },
+  "aidejia": {
+    "name": "埃德嘉",
+    "sources": [
+      "https://www.ntestation.com/images/b/bc/Edgar_Icon.png"
+    ],
+    "sha256": "7b5d66367263dbd0cded48c09eeb37c53fb6a829b6f589ca07a884718d72858c"
+  },
+  "adele": {
+    "name": "阿德勒",
+    "sources": [
+      "https://www.ntestation.com/images/d/db/Adler_Icon.png"
+    ],
+    "sha256": "e3d17519f16519f09ba66c2cfc2849613febe173bd1d31ac1cc71ca4db68cded"
+  },
+  "haniya": {
+    "name": "哈尼娅",
+    "sources": [
+      "https://www.ntestation.com/images/5/5b/Haniel_Icon.png"
+    ],
+    "sha256": "22537875b09fdefdc7a19d2ddd487e515aa31b4a4fb19a448947672d211b75ac"
+  },
+  "haiyue": {
+    "name": "海月",
+    "sources": [
+      "https://www.ntestation.com/images/2/20/Mitsuki_Icon.png"
+    ],
+    "sha256": "c888b6f11d822c6d7fbde477003cc88c83ff7289fe04854b423f3fdcdddf501f"
+  },
+  "yi": {
+    "name": "翳",
+    "sources": [
+      "https://www.ntestation.com/images/8/8e/Skia_Icon.png"
+    ],
+    "sha256": "11438f6ab7062299e08d55ef68d030d2ffb50aa990d6e9b4bbe4ff682ee4d9a5"
+  },
+  "bohe": {
+    "name": "薄荷",
+    "sources": [
+      "https://www.ntestation.com/images/8/8b/Mint_Icon.png"
+    ],
+    "sha256": "a241aa2487c004fa586c241cb61ca182b67d98b1dfba594f24f2c925a12a3bfe"
+  }
+}

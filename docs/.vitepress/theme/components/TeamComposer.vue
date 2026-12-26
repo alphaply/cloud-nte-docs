@@ -5,6 +5,7 @@ import { X } from '@lucide/vue'
 import { compose, profiles, roleName } from '../../../../lib/roster.mjs'
 import { toLegacy } from '../../../../lib/pack.mjs'
 import CharacterList from '../CharacterList.vue'
+import CharacterAvatar from './CharacterAvatar.vue'
 import PackExport from './PackExport.vue'
 import RingLoader from './RingLoader.vue'
 import TeamTimeline from './TeamTimeline.vue'
@@ -56,7 +57,8 @@ const purpose = { sustain:'先保全队', buffer:'铺增益', sub_dps:'接爆发
     <div class="slots">
       <template v-for="n in 4" :key="n">
         <button v-if="team[n-1]" type="button" :aria-label="'移除'+team[n-1].character" @click="pick(team[n-1].id)">
-          <span>{{ team[n-1].character }}</span><X :size="15"/>
+          <CharacterAvatar :profile="team[n-1]"/>
+          <span>{{ team[n-1].character }}</span><X :size="15" aria-hidden="true"/>
         </button>
         <span v-else>＋ {{ n }} 号位</span>
       </template>
@@ -75,10 +77,10 @@ const purpose = { sustain:'先保全队', buffer:'铺增益', sub_dps:'接爆发
         <div v-else class="rotation">
           <h2>建议开场顺序</h2>
           <div class="sequence">
-            <a v-for="(p,i) in result.timeline" :key="p.id" class="glass lift" :href="withBase('/'+p.guide_path)" :style="{'--i':i}">
+            <a v-for="(p,i) in result.timeline" :key="p.id" class="surface lift" :href="withBase('/'+p.guide_path)">
               <small>0{{ i+1 }} · {{ purpose[p.role] }}</small>
-              <strong>{{ p.character }}</strong>
-              <span>{{ p.skill_order.map(a => (p[a+'_mode'] === 'hold' ? '长按 ' : '') + a.toUpperCase()).join(' → ') }}</span>
+              <strong><CharacterAvatar :profile="p"/>{{ p.character }}</strong>
+              <span class="skills">{{ p.skill_order.map(a => (p[a+'_mode'] === 'hold' ? '长按 ' : '') + a.toUpperCase()).join(' → ') }}</span>
             </a>
           </div>
           <h3>可触发的环合</h3>
@@ -109,13 +111,20 @@ const purpose = { sustain:'先保全队', buffer:'铺增益', sub_dps:'接爆发
 .team-head strong{margin-right:auto}.team-head button,.choice select{background:var(--tint);color:var(--vp-c-brand-1);padding:8px 14px;font-size:14px;border-radius:10px;appearance:auto;cursor:pointer}
 .team-head button:disabled{opacity:.5}.slots,.sequence{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}
 .slots>*{font-size:14px;border-radius:12px;min-height:51px;border:1px dashed var(--vp-c-divider);color:var(--vp-c-text-2);justify-content:center;gap:6px}
-.slots button{border:1px solid var(--vp-c-brand-2);background:var(--tint);color:var(--vp-c-brand-1);font-weight:600}
+.slots button{--avatar-size:32px;flex-wrap:nowrap;min-width:0;padding:8px;border:1px solid var(--vp-c-brand-2);background:var(--tint);color:var(--vp-c-brand-1);font-weight:600}
+.slots button svg{flex:none}
 .team p,summary{font-size:14px}.choice,small,.explain{color:var(--vp-c-text-2)}.notice{background:var(--vp-c-bg-soft);padding:12px 15px;border-radius:12px}
 .sequence a{display:grid;gap:4px;padding:14px 12px;color:var(--vp-c-text-1);text-decoration:none;font-size:14px}
-.sequence span{font:600 13px/1.6 var(--vp-font-family-mono);color:var(--vp-c-brand-1)}.sequence strong{font-size:16px}
+.sequence .skills{font:600 13px/1.6 var(--vp-font-family-mono);color:var(--vp-c-brand-1)}
+.sequence strong{--avatar-size:32px;display:flex;align-items:center;gap:9px;font-size:16px;margin-block:4px}
 .links{margin:16px 0}.reaction{background:var(--vp-c-bg-soft);padding:8px 12px;gap:12px;font-size:13px;border-radius:12px}.advanced{background:var(--tint)}
 .reaction i{font-style:normal;border:2px solid var(--element);border-radius:50%;width:26px;line-height:22px;text-align:center;position:relative}
 .reaction i+i::before{content:'';position:absolute;width:12px;right:calc(100% + 2px);height:2px;background:var(--vp-c-text-3);top:10px}
 .explain b{color:var(--vp-c-text-1)}summary{cursor:pointer;color:var(--vp-c-brand-1);margin-top:14px}
-@media(max-width:640px){.sequence,.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.team-head button{padding:8px;font-size:13px}.team-head{gap:6px}.slots>*{min-height:43px}.team-head strong{font-size:14px}}
+@media(max-width:720px){.sequence,.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.team-head button{padding:8px;font-size:13px}.team-head{gap:6px}.slots>*{min-height:48px}.team-head strong{font-size:14px}}
+@media(max-width:380px){
+  .slots button{--avatar-size:28px;padding:6px;gap:4px;font-size:13px}
+  .sequence a{padding:12px 9px}
+  .sequence strong{--avatar-size:28px;gap:6px;font-size:14px}
+}
 </style>

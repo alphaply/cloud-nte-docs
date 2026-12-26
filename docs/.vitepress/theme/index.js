@@ -1,4 +1,5 @@
 import { h, ref } from 'vue'
+import { withBase } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import RingLoader from './components/RingLoader.vue'
 import ShowcaseFrame from './components/ShowcaseFrame.vue'
@@ -8,6 +9,7 @@ const pending = ref(false)
 export default {
   extends: DefaultTheme,
   Layout: () => h(DefaultTheme.Layout, null, {
+    'nav-bar-content-before': () => h('a', { class:'nav-guide', href:withBase('/guide/') }, '使用指南'),
     'layout-top': () => pending.value ? h(RingLoader, { class:'route-loader', label:'正在打开页面' }) : null
   }),
   enhanceApp({ app, router }) {

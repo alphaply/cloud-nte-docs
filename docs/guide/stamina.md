@@ -12,7 +12,7 @@
 
 设置「本次最多用」和「至少保留体力」，看预计用量，应用后保存周计划。
 
-<ShowcaseFrame src="/images/stam-mobile.webp" step="02" caption="预览按最近读数试算。周本和普通本共用这次预算。" phone/>
+<ShowcaseFrame src="/images/product/stamina-mobile.webp" caption="先打审判官，再刷硬币记，最后给自己留 60 体力。" phone :width="880" :height="1960"/>
 
 ## 指定周本「审判官」 {#inquisitor}
 

@@ -3,6 +3,10 @@ import { join, relative } from 'node:path'
 import assert from 'node:assert/strict'
 import postcss from 'postcss'
 import { siteBase } from '../lib/base.mjs'
+import desktop from '../data/desktop.json' with { type: 'json' }
+import characters from '../data/characters.json' with { type: 'json' }
+import debuts from '../data/character-releases.json' with { type: 'json' }
+import { downloadLinks, platforms, releasesPage } from '../lib/desktop.mjs'
 
 const base = siteBase()
 const root = base === '/' ? 'dist/nas' : 'dist/pages'
@@ -11,6 +15,7 @@ const paths = new Set(files.map(f => relative(root,f).replaceAll('\\','/')))
 const origin = 'https://docs.invalid'
 const html = new Map()
 const selectors = new Set(), queries = new Set()
+const blur = [], solid = new Set(), reduced = new Set()
 for (const file of paths) {
   assert(!/\.(?:exe|msi|dmg|zip|appimage|deb|pkg|rpm|tar\.gz|7z)$/i.test(file), '禁止在文档站托管安装包 ' + file)
   assert(!/(?:^|\/)(?:\.data|\.env|\.git|node_modules|\.source)\b|\.(?:log|db|sqlite|py|map)$/i.test(file),'Unexpected file '+file)
@@ -21,15 +26,100 @@ for (const file of paths) {
     const css = postcss.parse(src,{from:file})
     css.walkRules(rule => selectors.add(rule.selector))
     css.walkAtRules('media', rule => queries.add(rule.params))
+    css.walkDecls(/^animation(?:-iteration-count)?$/, decl => {
+      if (/(?:\.ambient|\.schedule-example|\.home-hero|\.plan-stage)\b/.test(decl.parent.selector)) {
+        assert(!decl.value.includes('infinite'), 'Unexpected looping animation on ' + decl.parent.selector)
+      }
+    })
+    css.walkDecls(/^(?:-webkit-)?backdrop-filter$/, decl => {
+      if (decl.value !== 'none') blur.push(decl)
+      else if (decl.parent.selector.startsWith('.schedule-example')) {
+        for (const query of decl.parent.parent.params?.split(',') ?? []) solid.add(query.replaceAll(' ', ''))
+      }
+    })
+    css.walkDecls(/^(?:animation|transition|scroll-behavior)$/, decl => {
+      if (decl.parent.parent?.params?.replaceAll(' ', '') !== '(prefers-reduced-motion:reduce)') return
+      if (decl.parent.selectors?.includes('*') && decl.important) reduced.add(decl.prop + ':' + decl.value)
+    })
   }
   if (file.endsWith('.html')) html.set(file,src)
 }
 // Vue scoped :global() can accidentally turn a descendant selector into a rule for the whole document.
-for (const selector of ['.dark .ambient','.dark .lane i','.skyline','.install-routes','.desktop-download','.picker','.timeline']) {
+for (const selector of ['.dark .ambient','.dark .schedule-example','.dark .lane i','.home-hero','.phone-action','.gallery-top','.screen-picker','.desktop-download','.picker','.timeline']) {
   assert([...selectors].some(s => s.includes(selector)), `Missing compiled style ${selector}`)
 }
-for (const query of ['prefers-reduced-motion','max-width:680px','max-width:480px']) {
+for (const query of ['prefers-reduced-motion','prefers-reduced-transparency','max-width:680px','max-width:480px']) {
   assert([...queries].some(q => q.replaceAll(' ','').includes(query)), `Missing media query ${query}`)
+}
+assert(blur.length, 'Missing desktop schedule glass')
+for (const query of ['(prefers-reduced-motion:reduce)','(prefers-reduced-transparency:reduce)','(scripting:none)']) {
+  assert(solid.has(query), 'Missing solid schedule fallback for ' + query)
+}
+for (const rule of ['animation:none','transition:none','scroll-behavior:auto']) {
+  assert(reduced.has(rule), 'Missing reduced motion override for ' + rule)
+}
+for (const decl of blur) {
+  assert(decl.parent.selectors.every(s => /^\.schedule-example(?:\[data-v-[\da-f]+\])?$/.test(s)), 'Unexpected blur on ' + decl.parent.selector)
+  assert.match(decl.value, /^blur\(12px\)\s*saturate\((125%|1\.25)\)$/)
+  const media = decl.parent.parent.params?.replaceAll(' ', '') ?? ''
+  for (const gate of ['min-width:960px','hover:hover','pointer:fine']) assert(media.includes(gate), gate)
+}
+const home = html.get('index.html')
+for (const value of ['id="download"','href="#download"','id="devices"','下载桌面版','每周计划','08:30','08:00','审判官','20:00','专项挂机',base+'guide/docker.html',base+'guide/desktop.html']) {
+  assert(home.includes(value), 'Incomplete home SSR: '+value)
+}
+const visibleText = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, '')
+assert.doesNotMatch(visibleText(home), /工作日极速收菜|3 GiB|校验安装包|检查新版|预览版|preview|SHA-256/i)
+assert(html.get('guide/desktop.html').includes('3 GiB'), 'First launch requirements belong in the guide')
+assert.equal(home.match(/name="weekday"/g)?.length, 7)
+for (const [index, day] of [...'一二三四五六日'].entries()) {
+  assert(home.includes('for="weekday-' + index + '"') && home.includes('aria-label="周' + day + '"'))
+  assert(home.includes('id="plan-' + index + '"'), 'Missing schedule for ' + day)
+}
+for (const screen of ['workspace','week','stamina','results']) {
+  const path = 'images/product/' + screen
+  assert(home.includes('href="' + base + path + '.webp"'), 'No static screenshot link for ' + screen)
+  for (const suffix of ['', '-mobile', '-dark', '-dark-mobile']) {
+    const image = path + suffix + '.webp'
+    assert(paths.has(image) && readFileSync(join(root,image)).equals(readFileSync(join('docs/public',image))), 'Missing or changed screenshot ' + image)
+  }
+}
+assert(!/character-card|CharacterList\.|\/roster\./.test(home), 'Do not render or preload the roster on the home page')
+assert(!home.includes('images/characters/'), 'Homepage must not preload character portraits')
+const portraits = source => [...source.matchAll(/<img\b[^>]*\bsrc="([^"]*\/images\/characters\/[^"]+)"/g)].map(m => m[1])
+const newestFirst = debuts.toSorted((a,b) => b.date.localeCompare(a.date)).flatMap(batch => batch.ids)
+const expected = newestFirst.map(id => base + 'images/characters/' + id + '.webp')
+for (const file of ['strategies/index.html','strategies/builder.html']) {
+  assert.deepEqual(portraits(html.get(file)), expected, 'Verify all portraits in debut order on ' + file)
+}
+const characterLinks = newestFirst.map(id => base + 'strategies/' + id + '.html')
+for (const [file, source] of html) {
+  if (!file.startsWith('strategies/')) continue
+  const nav = source.match(/<nav\b[^>]*\bid="VPSidebarNav"[^>]*>([\s\S]*?)<\/nav>/)
+  assert(nav, 'Missing strategies sidebar on ' + file)
+  const links = [...nav[1].matchAll(/href="([^"]+)"/g)].map(m => m[1]).filter(url => characterLinks.includes(url))
+  assert.deepEqual(links, characterLinks, 'Verify all sidebar links in debut order on ' + file)
+}
+for (const c of characters) {
+  const path = 'images/characters/' + c.slug + '.webp'
+  assert.deepEqual(portraits(html.get('strategies/' + c.slug + '.html')), [base + path], c.name)
+  assert(readFileSync(join(root,path)).equals(readFileSync(join('docs/public',path))), 'Changed portrait ' + path)
+}
+const docker = html.get('guide/docker.html')
+const source = readFileSync('docs/public/downloads/compose.yaml','utf8')
+assert.equal(readFileSync(join(root,'downloads/compose.yaml'),'utf8'), source)
+const yaml = docker.match(/<div class="language-yaml\b[^>]*><button [^>]*class="copy"[^>]*>[\s\S]*?<pre\b[^>]*><code>([\s\S]*?)<\/code><\/pre>/)
+assert(yaml && docker.includes('compose.yaml'), 'Docker guide is missing the native YAML copy block')
+const decoded = yaml[1].replace(/<[^>]+>/g,'').replaceAll('&quot;','"').replaceAll('&#39;',"'")
+  .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
+assert.equal(decoded, source, 'Rendered compose.yaml differs from the download')
+for (const page of [home,html.get('guide/desktop.html')]) {
+  assert(page.includes('href="'+releasesPage+'/tag/'+desktop.tag+'"'), 'No JS fallback for desktop release missing')
+  assert(visibleText(page).includes('v' + desktop.version), 'Display the installer version')
+  for (const platform of platforms) {
+    const [file] = downloadLinks(desktop, platform)
+    assert(page.includes('href="' + file.url + '"'), 'Missing static download for ' + platform.id)
+  }
 }
 let count = 0, anchors = 0
 for (const [file,src] of html) {

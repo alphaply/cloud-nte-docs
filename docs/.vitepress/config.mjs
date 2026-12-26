@@ -1,16 +1,49 @@
 import { defineConfig } from 'vitepress'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { siteBase } from '../../lib/base.mjs'
 const read = name => JSON.parse(readFileSync(new URL('../../data/' + name + '.json',import.meta.url)))
 const release = read('release'), characters = read('characters'), codes = read('codes')
+// Only the display order goes to the picker. Keep source URLs out of the
+// client bundle and the original strategy order in the updater catalog.
+const debuts = read('character-releases').sort((a,b) => b.date.localeCompare(a.date))
+const byVersion = Map.groupBy(debuts, batch => batch.version)
+const bySlug = new Map(characters.map(c => [c.slug, c]))
 const { mirrors } = JSON.parse(readFileSync(new URL('../public/downloads/updater/mirrors.json', import.meta.url)))
-// The desktop preview failed TLS checks on ghfast.top. Leave the script updater feed intact.
-const desktopMirrors = mirrors.filter(prefix => prefix !== 'https://ghfast.top/')
+const composePath = fileURLToPath(new URL('../public/downloads/compose.yaml', import.meta.url))
+
+// Shiki trims the file ending. Keep the snippet's exact whitespace for VitePress's copy button.
+function preserveComposeEnding(md) {
+  const fence = md.renderer.rules.fence
+  md.renderer.rules.fence = (tokens, index, ...args) => {
+    const html = fence(tokens, index, ...args)
+    const token = tokens[index]
+    if (token.src?.[0] !== composePath) return html
+    const ending = token.content.slice(token.content.trimEnd().length)
+    return html.replace('</code>', ending + '</code>')
+  }
+}
 const base = siteBase()
+const mainSite = 'https://cloudnte.netlify.app/'
+const pagesSite = 'https://alphaply.github.io/cloud-nte-docs/'
+const onPages = base === new URL(pagesSite).pathname
 const link = (text,link) => ({text,link})
+
+// VitePress 1.6.4 leaves a queued animation frame and trailing scroll callback
+// after VPDocAsideOutline unmounts. Recheck this guard when upgrading VitePress.
+const outlineGuard = {
+  name:'cloud-nte:detached-outline',
+  enforce:'pre',
+  transform(code, id) {
+    if (!id.endsWith('/vitepress/dist/client/theme-default/composables/outline.js')) return
+    const guard = 'if (!isAsideEnabled.value)'
+    if (!code.includes(guard)) return this.warn('Recheck VitePress outline cleanup after upgrade')
+    return code.replace(guard, 'if (!container.value || !marker.value || !isAsideEnabled.value)')
+  }
+}
 const guides = [
   { text:'开始使用', items:[
-    link('选择安装方式','/guide/'), link('桌面应用下载与安装','/guide/desktop'),
+    link('快速上手','/guide/'), link('桌面版下载与安装','/guide/desktop'),
     link('Docker 与 NAS','/guide/docker'), link('首次登录与运行','/guide/login')
   ]},
   { text:'设置助手', items:[
@@ -22,16 +55,23 @@ const guides = [
 ]
 const strategies = [
   {text:'角色策略',items:[link('角色策略库','/strategies/'),link('四人配队模拟器','/strategies/builder'),link('在线同步与备份','/strategies/settings')]},
-  ...read('synergies').element_ring.map(element => ({text:element+'属性',collapsed:true,
-    items:characters.filter(c => c.element===element).map(c=>link(c.name,'/strategies/'+c.slug))})),
+  ...[...byVersion].map(([version, batches], index) => ({
+    text:'版本 ' + version, collapsed:index > 1,
+    items:batches.flatMap(batch => batch.ids).map(id => link(bySlug.get(id).name, '/strategies/' + id))
+  })),
   {text:'相关指南',items:[link('安排每周计划','/guide/week'),link('清体力与周本','/guide/stamina')]}
 ]
 export default defineConfig({
   base,
-  vite:{define:{__PACKAGED_AT__:String(Date.now()), __DESKTOP_MIRRORS__:JSON.stringify(desktopMirrors)}},
+  vite:{plugins:[outlineGuard],define:{
+    __PACKAGED_AT__:String(Date.now()),
+    __CHARACTER_ORDER__:JSON.stringify(debuts.flatMap(batch => batch.ids)),
+    __DESKTOP_MIRRORS__:JSON.stringify(mirrors),
+    __DESKTOP_PAGE__:JSON.stringify((onPages ? pagesSite : mainSite) + 'guide/desktop.html')
+  }},
   lang:'zh-CN',
   title:'Cloud NTE',
-  description:'云异环助手安装与使用指南。个人电脑用桌面应用，NAS 用 Docker。扫码登录，套用日常预设，定时收菜、清体力和打周本。',
+  description:'用云异环助手在电脑或 NAS 上排好一周，定时收菜、清体力、打周本。下载桌面版，或查看 Docker 部署和使用指南。',
   head:[
     ['link',{rel:'icon',href:base + 'mark.svg',type:'image/svg+xml'}],
     ['meta',{name:'theme-color',content:'#344ccf'}],
@@ -39,23 +79,26 @@ export default defineConfig({
   ],
   cleanUrls:false,
   outDir:'../dist/' + (base === '/' ? 'nas' : 'pages'),
-  markdown:{ image:{lazyLoading:true} },
+  markdown:{ image:{lazyLoading:true}, codeCopyButtonTitle:'复制代码', config:preserveComposeEnding },
   themeConfig:{
     logo:'/mark.svg',
-    nav:[link('首页','/'),link('下载与指南','/guide/'),link('配队与策略','/strategies/'),link('常见问题','/guide/faq'),link('兑换码','/codes/')],
+    siteTitle:'云异环助手',
+    nav:[link('下载','/#download'),link('使用指南','/guide/'),link('配队与策略','/strategies/'),link('兑换码','/codes/'),link('常见问题','/guide/faq')],
     sidebar:{'/guide/':guides,'/strategies/':strategies},
     socialLinks:[{icon:'github',link:release.repo,ariaLabel:'助手源码'}],
     outline:{level:[2,3],label:'本页目录'}, docFooter:{prev:'上一篇',next:'下一篇'},
     darkModeSwitchLabel:'外观',lightModeSwitchTitle:'切换至浅色',darkModeSwitchTitle:'切换至深色',
     sidebarMenuLabel:'目录',returnToTopLabel:'返回顶部',skipToContentLabel:'跳到正文',
     notFound:{title:'没有找到这一页',quote:'请检查地址，或使用顶部搜索查找文档。',linkText:'返回首页',linkLabel:'返回首页'},
-    footer:{message:'Cloud NTE · 社区维护的非官方使用指南',copyright:'资料更新于 ' + release.date + '　·　桌面版以发布页附件为准'},
+    footer:{
+      message:'非官方工具 · 运行游戏会消耗国服云时长 · <a href="' + (onPages ? mainSite : pagesSite) + '">' + (onPages ? '主站' : '备用站') + '</a>'
+    },
     search:{
       provider:'local',
       options:{
         disableQueryPersistence:true,
         translations:{
-          button:{buttonText:'搜索文档',buttonAriaLabel:'搜索文档'},
+          button:{buttonText:'搜索文档',buttonAriaLabel:'搜索文档 ⌘ K 或 Ctrl K'},
           modal:{displayDetails:'显示详情',resetButtonTitle:'清空搜索',backButtonTitle:'关闭',noResultsText:'未找到相关内容',
             footer:{selectText:'选择',navigateText:'切换',closeText:'关闭'}}
         },

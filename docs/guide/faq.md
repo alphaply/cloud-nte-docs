@@ -2,7 +2,7 @@
 
 ## 只有 ZIP，找不到安装包 {#installer}
 
-先看[桌面下载页](./desktop.md)推荐的文件名。首个[桌面预览版](https://github.com/alphaply/cloud-nte-script/releases/tag/desktop-v1.0.0-preview.1)独立发布，脚本稳定版页面可能只有 `prebuilt.zip`。双击安装请选带 `Cloud-NTE-` 前缀、与你的系统和芯片匹配的附件。Mac 备用的 `.app.zip` 里是应用，别选页面底部的 `Source code` 源码包。
+从[桌面下载页](./desktop.md)选择电脑系统，点「国内加速下载」或「GitHub 直连」。如果只看到 `prebuilt.zip`，你打开的是脚本发布页。桌面安装包的文件名以 `Cloud-NTE-` 开头。
 
 遇到 Windows SmartScreen 或 Mac 未公证提示，请先核对同版校验文件，再看 [Windows 放行](./desktop.md#windows)或 [Mac 放行](./desktop.md#mac)。不要关闭系统防护。
 

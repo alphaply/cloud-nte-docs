@@ -10,7 +10,7 @@ aside: false
 
 ## 按属性和定位找角色
 
-E 是变轨技能，Q 是极轨终结。实机标记只覆盖基础参数；社区档案和变体未验证伤害收益。
+E 是变轨技能，Q 是极轨终结。点开角色能看出招顺序和驻场时间。
 
 <script setup>
 import CharacterList from '../.vitepress/theme/CharacterList.vue'
@@ -18,4 +18,4 @@ import CharacterList from '../.vitepress/theme/CharacterList.vue'
 
 <CharacterList/>
 
-角色资料参考[异环百科图鉴](https://www.ntestation.com/角色)。
+角色资料与头像来自[异环信息站公开图鉴](https://www.ntestation.com/角色)。游戏美术归《异环》权利方所有。

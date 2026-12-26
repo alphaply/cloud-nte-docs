@@ -92,7 +92,7 @@ async function copy(c){
       <div v-if="!groups[type].length" class="no-codes">
         {{ type==='current' ? '暂无已核对且未过期的兑换码。' : type==='pending' ? '没有待核实的记录。' : '暂无历史记录。' }}
       </div>
-      <article v-for="c in groups[type]" :key="key(c)" :id="key(c)" class="code-line glass lift">
+      <article v-for="c in groups[type]" :key="key(c)" :id="key(c)" class="code-line surface">
         <div class="code-main">
           <strong>{{c.code}}</strong><span>{{c.event}}</span>
           <button v-if="type!=='history'" :class="{copied:copied===key(c)}" class="copy-code"

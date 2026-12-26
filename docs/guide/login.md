@@ -8,7 +8,7 @@
 2. 在执行详情的接管画面完成官网登录。有二维码时可扫码，否则按页面提示输入手机、短信验证码，或拖动滑块完成验证。
 3. 回到账号卡片，点「更新数据」。检查免费云时长、畅玩卡和采集时间。若还显示「登录」，先重新验证。
 
-<ShowcaseFrame src="/images/accounts.png" step="01" caption="在自己的账号卡片核对云时长和采集时间。不同版本的按钮位置可能略有差异。"/>
+<ShowcaseFrame src="/images/product/workspace.webp" caption="在工作台看云游戏余额、体力和上次运行结果。" :width="1980" :height="1377"/>
 
 ## 想先试一次 {#trial}
 
