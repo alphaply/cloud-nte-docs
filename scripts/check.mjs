@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict'
 import { isTime, validateCodes } from '../lib/codes.mjs'
+import { repository, validDesktopPin } from '../lib/desktop.mjs'
 import { prepareTeam, toLegacy, tuningFields, validatePack } from '../lib/pack.mjs'
 import { builtin, profiles, roleName } from '../lib/roster.mjs'
-import { snapshot, verify } from './catalog.mjs'
+import { catalogOptions, snapshot, verify } from './catalog.mjs'
 import people from '../data/characters.json' with { type: 'json' }
 import release from '../data/release.json' with { type: 'json' }
+import desktop from '../data/desktop.json' with { type: 'json' }
+import mirrors from '../docs/public/downloads/updater/mirrors.json' with { type: 'json' }
 import codes from '../data/codes.json' with { type: 'json' }
 import teams from '../data/teams.json' with { type: 'json' }
 import rules from '../data/synergies.json' with { type: 'json' }
@@ -17,6 +20,14 @@ assert.match(release.version.slice(1),version)
 assert.match(release.min_app_version,version)
 assert.match(release.sha,/^[0-9a-f]{40}$/)
 assert(isTime(release.updated_at))
+assert.equal(release.repo, repository)
+assert(validDesktopPin(desktop), '桌面安装包、直链或校验值不完整')
+assert.equal(mirrors.schema_version, 1)
+assert(mirrors.mirrors.length > 0)
+for (const prefix of mirrors.mirrors) {
+  const url = new URL(prefix)
+  assert(url.protocol === 'https:' && prefix === url.origin + '/', '镜像须为 HTTPS 站点根地址')
+}
 validateCodes(codes)
 exactKeys(rules,['element_ring','element_color_map','reactions','team_rules'])
 assert.deepEqual(rules.element_ring,[...'光灵咒暗魂相'])
@@ -101,6 +112,7 @@ for (const t of teams) {
   }
   prepareTeam(builtin,t)
 }
-const output = snapshot()
-verify(file => output.get(file))
+const options = catalogOptions()
+const output = snapshot(options)
+verify(file => output.get(file), options)
 console.log(release.version,profiles.length,'profiles,',codes.length,'codes,',output.size,'catalog files')

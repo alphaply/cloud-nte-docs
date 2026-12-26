@@ -28,7 +28,7 @@ jobs:
         run: |
           npm run build
           npm run build:pages
-      - name: 重新读取两套目录，校验五份 JSON 和跨站一致性
+      - name: 重新读取两套目录，校验七份 JSON 和跨站一致性
         run: |
           npm run catalog:verify
           DOCS_BASE=/cloud-nte-docs/ npm run catalog:verify

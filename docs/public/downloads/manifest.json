@@ -1,0 +1,36 @@
+{
+  "schema": 2,
+  "version": "d959bd73bd1949eacf1c4109dfea69b7cf0526c07021e6f15a9fa2dca31b5352",
+  "updated_at": "2026-12-26T06:03:00Z",
+  "min_app_version": "0.1.5.0",
+  "files": {
+    "profiles_v2": {
+      "path": "downloads/profiles-v2.json",
+      "sha256": "bb96571166777ba8e017e8b6cbb0ab950d543a5acf36507f8bd63c19465c43a3",
+      "bytes": 40846,
+      "count": 27,
+      "updated_at": "2026-12-26T06:03:00Z"
+    },
+    "synergies": {
+      "path": "downloads/synergies.json",
+      "sha256": "b6297342d542072e3bb0918ce2a6e796b139f637c155b1ee9802e79846b351c6",
+      "bytes": 1322,
+      "count": 8,
+      "updated_at": "2026-12-26T06:03:00Z"
+    },
+    "codes": {
+      "path": "downloads/codes.json",
+      "sha256": "663ba656f7d6d573b697ae30170689b8d95ead4dae74c3bfbf4aaad895902bb6",
+      "bytes": 5608,
+      "count": 11,
+      "updated_at": "2026-12-26T06:03:00Z"
+    },
+    "strategies_legacy": {
+      "path": "downloads/strategies.json",
+      "sha256": "2b77d0c42060b0d015e74f7b5d46c4962083ccbefb84ed724e35a1c706910dca",
+      "bytes": 1053,
+      "count": 3,
+      "updated_at": "2026-12-26T06:03:00Z"
+    }
+  }
+}

@@ -54,5 +54,5 @@ i{position:absolute;width:4px;height:4px;border-radius:50%;background:white;box-
 i:nth-child(3n){width:2px;height:2px}
 @keyframes revolve{to{transform:rotate(360deg)}}
 @keyframes drift{0%,100%{opacity:.1;transform:translate(0,0)}50%{opacity:.85;transform:translate(8px,-25px)}}
-@media(max-width:680px){.orbit{top:20%;width:min(82%,310px);right:-5%}.ambient::after{background:linear-gradient(0deg,#141d54f5,#151f57ad 50%,transparent 90%)}.city{width:154%;left:-52%;bottom:14%;top:auto}}
+@media(max-width:680px){.orbit{top:16%;width:min(72%,270px);right:-4%}.ambient::after{background:linear-gradient(0deg,#141d54f5,#151f57ad 55%,transparent 89%)}.city{width:154%;left:-52%;bottom:14%;top:auto}}
 </style>

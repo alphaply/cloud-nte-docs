@@ -7,13 +7,16 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "dev": "vitepress dev docs --host 127.0.0.1",
+    "dev": "npm run catalog:public && vitepress dev docs --host 127.0.0.1",
+    "test": "npm run check",
     "check": "node --test tests/*.test.mjs && node scripts/check.mjs",
-    "build": "npm run check && vitepress build docs && node scripts/catalog.mjs && node scripts/audit.mjs",
+    "build": "npm run check && npm run catalog:public && vitepress build docs && node scripts/catalog.mjs --verify && node scripts/audit.mjs",
     "build:pages": "node scripts/pages.mjs",
     "preview": "vitepress preview docs --host 127.0.0.1",
     "profiles:check": "node scripts/profiles.mjs",
     "wiki:sync": "node scripts/sync_wiki_roster.mjs",
+    "desktop:sync": "node scripts/desktop.mjs",
+    "catalog:public": "node scripts/catalog.mjs --public",
     "catalog:verify": "node scripts/catalog.mjs --verify"
   },
   "devDependencies": {

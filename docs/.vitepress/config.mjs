@@ -3,11 +3,14 @@ import { readFileSync } from 'node:fs'
 import { siteBase } from '../../lib/base.mjs'
 const read = name => JSON.parse(readFileSync(new URL('../../data/' + name + '.json',import.meta.url)))
 const release = read('release'), characters = read('characters'), codes = read('codes')
+const { mirrors } = JSON.parse(readFileSync(new URL('../public/downloads/updater/mirrors.json', import.meta.url)))
+// The desktop preview failed TLS checks on ghfast.top. Leave the script updater feed intact.
+const desktopMirrors = mirrors.filter(prefix => prefix !== 'https://ghfast.top/')
 const base = siteBase()
 const link = (text,link) => ({text,link})
 const guides = [
   { text:'开始使用', items:[
-    link('选择安装方式','/guide/'), link('Windows 与 Mac','/guide/desktop'),
+    link('选择安装方式','/guide/'), link('桌面应用下载与安装','/guide/desktop'),
     link('Docker 与 NAS','/guide/docker'), link('首次登录与运行','/guide/login')
   ]},
   { text:'设置助手', items:[
@@ -25,10 +28,10 @@ const strategies = [
 ]
 export default defineConfig({
   base,
-  vite:{define:{__PACKAGED_AT__:String(Date.now())}},
+  vite:{define:{__PACKAGED_AT__:String(Date.now()), __DESKTOP_MIRRORS__:JSON.stringify(desktopMirrors)}},
   lang:'zh-CN',
   title:'Cloud NTE',
-  description:'云异环助手使用手册。学习安装、设置每周计划与清体力关卡，按配队生成可直接导入 Cloud NTE 的角色出招策略。',
+  description:'云异环助手安装与使用指南。个人电脑用桌面应用，NAS 用 Docker。扫码登录，套用日常预设，定时收菜、清体力和打周本。',
   head:[
     ['link',{rel:'icon',href:base + 'mark.svg',type:'image/svg+xml'}],
     ['meta',{name:'theme-color',content:'#344ccf'}],
@@ -39,14 +42,14 @@ export default defineConfig({
   markdown:{ image:{lazyLoading:true} },
   themeConfig:{
     logo:'/mark.svg',
-    nav:[link('首页','/'),link('使用指南','/guide/'),link('配队与策略','/strategies/'),link('常见问题','/guide/faq'),link('兑换码','/codes/')],
+    nav:[link('首页','/'),link('下载与指南','/guide/'),link('配队与策略','/strategies/'),link('常见问题','/guide/faq'),link('兑换码','/codes/')],
     sidebar:{'/guide/':guides,'/strategies/':strategies},
     socialLinks:[{icon:'github',link:release.repo,ariaLabel:'助手源码'}],
     outline:{level:[2,3],label:'本页目录'}, docFooter:{prev:'上一篇',next:'下一篇'},
     darkModeSwitchLabel:'外观',lightModeSwitchTitle:'切换至浅色',darkModeSwitchTitle:'切换至深色',
     sidebarMenuLabel:'目录',returnToTopLabel:'返回顶部',skipToContentLabel:'跳到正文',
     notFound:{title:'没有找到这一页',quote:'请检查地址，或使用顶部搜索查找文档。',linkText:'返回首页',linkLabel:'返回首页'},
-    footer:{message:'Cloud NTE · 社区维护的非官方使用指南',copyright:'适用于助手 ' + release.version + '　·　资料更新于 ' + release.date},
+    footer:{message:'Cloud NTE · 社区维护的非官方使用指南',copyright:'资料更新于 ' + release.date + '　·　桌面版以发布页附件为准'},
     search:{
       provider:'local',
       options:{

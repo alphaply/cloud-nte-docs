@@ -1,0 +1,208 @@
+{
+  "schema": 2,
+  "version": "d959bd73bd1949eacf1c4109dfea69b7cf0526c07021e6f15a9fa2dca31b5352",
+  "updated_at": "2026-12-26T06:03:00Z",
+  "codes": [
+    {
+      "code": "CRAZYPUKALAND",
+      "region": "国服",
+      "rewards": "1.6 前瞻奖励，三组合计 300 环晶及养成材料",
+      "event": "1.6 前瞻",
+      "verified_at": "2026-12-12",
+      "expires_at": "2026-12-13T23:59:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "TapTap 直播整理",
+          "url": "https://www.taptap.cn/moment/880012059478065773"
+        },
+        {
+          "name": "九游",
+          "url": "https://www.9game.cn/yihuan/12268841.html/"
+        }
+      ]
+    },
+    {
+      "code": "RVRomance",
+      "region": "国服",
+      "rewards": "1.6 前瞻奖励，三组合计 300 环晶及养成材料",
+      "event": "1.6 前瞻",
+      "verified_at": "2026-12-12",
+      "expires_at": "2026-12-13T23:59:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "TapTap 直播整理",
+          "url": "https://www.taptap.cn/moment/880012059478065773"
+        },
+        {
+          "name": "九游",
+          "url": "https://www.9game.cn/yihuan/12268841.html/"
+        }
+      ]
+    },
+    {
+      "code": "FINALE1217",
+      "region": "国服",
+      "rewards": "1.6 前瞻奖励，三组合计 300 环晶及养成材料",
+      "event": "1.6 前瞻",
+      "verified_at": "2026-12-12",
+      "expires_at": "2026-12-13T23:59:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "TapTap 直播整理",
+          "url": "https://www.taptap.cn/moment/880012059478065773"
+        },
+        {
+          "name": "九游",
+          "url": "https://www.9game.cn/yihuan/12268841.html/"
+        }
+      ]
+    },
+    {
+      "code": "YHDOUYIN1105",
+      "region": "国服",
+      "rewards": "抖音渠道养成材料，领取条件待确认",
+      "event": "渠道礼包",
+      "verified_at": "2026-12-12",
+      "expires_at": null,
+      "status": "unconfirmed",
+      "sources": [
+        {
+          "name": "Gachage",
+          "url": "https://gachage.win/zh/nte/codes/"
+        }
+      ]
+    },
+    {
+      "code": "INVALIDNUMBER",
+      "region": "国服",
+      "rewards": "1.5 前瞻直播礼包",
+      "event": "1.5 前瞻",
+      "verified_at": "2026-12-12",
+      "expires_at": "2026-11-01T23:59:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "前瞻整理",
+          "url": "https://sifangshangxia.cn/preview.html"
+        },
+        {
+          "name": "NTE Life",
+          "url": "https://ntelife.kr/zh/version-1-5"
+        }
+      ]
+    },
+    {
+      "code": "HIOLDFRIEND",
+      "region": "国服",
+      "rewards": "1.5 前瞻直播礼包",
+      "event": "1.5 前瞻",
+      "verified_at": "2026-12-12",
+      "expires_at": "2026-11-01T23:59:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "前瞻整理",
+          "url": "https://sifangshangxia.cn/preview.html"
+        },
+        {
+          "name": "NTE Life",
+          "url": "https://ntelife.kr/zh/version-1-5"
+        }
+      ]
+    },
+    {
+      "code": "EXENORESPONSE",
+      "region": "国服",
+      "rewards": "1.5 前瞻直播礼包",
+      "event": "1.5 前瞻",
+      "verified_at": "2026-12-12",
+      "expires_at": "2026-11-01T23:59:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "前瞻整理",
+          "url": "https://sifangshangxia.cn/preview.html"
+        },
+        {
+          "name": "NTE Life",
+          "url": "https://ntelife.kr/zh/version-1-5"
+        }
+      ]
+    },
+    {
+      "code": "CRAZYPUKALAND",
+      "region": "国际服",
+      "rewards": "100 Annulith、4,000 甲虫币及指南、染料",
+      "event": "1.6 前瞻",
+      "verified_at": "2026-12-12",
+      "expires_at": "2026-12-14T15:59:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "NTE Guide Hub",
+          "url": "https://nevernesslab.com/codes"
+        },
+        {
+          "name": "togame",
+          "url": "https://togame.io/b/nte-codes/"
+        }
+      ]
+    },
+    {
+      "code": "RVRomance",
+      "region": "国际服",
+      "rewards": "100 Annulith、6,000 甲虫币及指南、染料",
+      "event": "1.6 前瞻",
+      "verified_at": "2026-12-12",
+      "expires_at": "2026-12-14T15:59:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "NTE Guide Hub",
+          "url": "https://nevernesslab.com/codes"
+        },
+        {
+          "name": "togame",
+          "url": "https://togame.io/b/nte-codes/"
+        }
+      ]
+    },
+    {
+      "code": "FINALE1223",
+      "region": "国际服",
+      "rewards": "100 Annulith、12,000 甲虫币及指南、染料",
+      "event": "1.6 前瞻",
+      "verified_at": "2026-12-12",
+      "expires_at": "2026-12-14T15:59:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "NTE Guide Hub",
+          "url": "https://nevernesslab.com/codes"
+        },
+        {
+          "name": "togame",
+          "url": "https://togame.io/b/nte-codes/"
+        }
+      ]
+    },
+    {
+      "code": "COMEBACK",
+      "region": "国际服",
+      "rewards": "Fabricated Dice × 1，领取条件待确认",
+      "event": "常驻候选",
+      "verified_at": "2026-12-12",
+      "expires_at": null,
+      "status": "unconfirmed",
+      "sources": [
+        {
+          "name": "NTE Guide Hub",
+          "url": "https://nevernesslab.com/codes"
+        }
+      ]
+    }
+  ]
+}

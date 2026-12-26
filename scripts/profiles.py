@@ -6,13 +6,20 @@ from pathlib import Path
 repo, site = map(Path, sys.argv[1:])
 sys.path.insert(0, str(repo.resolve() / 'src'))
 from cloud_nte.core.catalog_schema import (
-    CodesCatalog, ProfilesV2Pack, RemoteManifest, SynergiesCatalog, to_combat_profile,
+    CodesCatalog, NoticesCatalog, PresetsCatalog, ProfilesV2Pack, RemoteManifest,
+    SynergiesCatalog, to_combat_profile,
 )
 from cloud_nte.planning.combat_profiles import ProfilePack, RoleTuning, builtin_profiles
 
 manifest = RemoteManifest.model_validate_json((site / 'downloads/manifest.json').read_bytes())
 print('manifest.json', manifest.version, 'minimum', manifest.min_app_version)
-models = {'profiles_v2': (ProfilesV2Pack, 'profiles'), 'synergies': (SynergiesCatalog, 'reactions'), 'codes': (CodesCatalog, 'codes')}
+models = {
+    'profiles_v2': (ProfilesV2Pack, 'profiles'),
+    'synergies': (SynergiesCatalog, 'reactions'),
+    'codes': (CodesCatalog, 'codes'),
+    'presets': (PresetsCatalog, 'presets'),
+    'notices': (NoticesCatalog, 'notices'),
+}
 builtin = builtin_profiles()
 base = {p.character: p for p in builtin.profiles}
 for key, entry in manifest.files.items():
@@ -43,6 +50,16 @@ for key, entry in manifest.files.items():
                     variant = 'as_sub_dps' if base[p.character].role == 'sub_dps' and p.role != 'sub_dps' else None
                     assert p.verified == 'live' and to_combat_profile(p, variant) == base[p.character], p.character
     print(entry.path, entry.count, entry.bytes, entry.sha256, 'OK')
+for key in ('presets', 'notices'):
+    if key in manifest.files:
+        continue
+    # Old NAS clients must not see new manifest keys, but these bytes must
+    # already pass validation in the new client before the switch is enabled.
+    raw = (site / 'downloads' / f'{key}.json').read_bytes()
+    model, field = models[key]
+    data = model.model_validate_json(raw)
+    assert data.version == manifest.version and data.updated_at == manifest.updated_at
+    print(key, len(getattr(data, field)), len(raw), 'unlisted OK')
 examples = json.load(sys.stdin)
 for pack in examples:
     ProfilePack.model_validate(pack, strict=True)

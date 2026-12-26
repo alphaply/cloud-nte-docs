@@ -1,19 +1,19 @@
 <script setup>
 import { withBase } from 'vitepress'
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronRight, Gift, Orbit, Server, Swords, Zap } from '@lucide/vue'
-import release from '../../../data/release.json'
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChevronRight, Gift, Orbit, Swords, Zap } from '@lucide/vue'
 import characters from '../../../data/characters.json'
 import CharacterList from './CharacterList.vue'
 import AmbientHero from './components/AmbientHero.vue'
+import InstallRoutes from './components/InstallRoutes.vue'
 const shortcuts = [
-  ['安装与更新','电脑 / Docker / NAS', Server,'/guide/'],
-  ['每周计划','选时段，排日常', CalendarDays,'/guide/week.html'],
+  ['每周计划','预设与定时运行', CalendarDays,'/guide/week.html'],
   ['清体力','材料与周本预算', Zap,'/guide/stamina.html'],
+  ['配队模拟器','选四人，看出招', Orbit,'/strategies/builder.html'],
   ['兑换码','查区服与截止时间',Gift,'/codes/']
 ]
 const guides = [
-  ['首次登录与运行','更新云时长，试跑一次','/guide/login.html'],
-  ['选择常用模块','日常、每周和按需任务','/guide/modules.html'],
+  ['首次登录与运行','游戏账号、塔吉多签到与试跑','/guide/login.html'],
+  ['选择常用模块','日常、周本与即刻落槌','/guide/modules.html'],
   ['在线同步角色策略','测连通性，绑定主角昵称','/strategies/settings.html'],
   ['结果与诊断','查回执，按需接管游戏','/guide/logs.html']
 ]
@@ -24,13 +24,11 @@ const guides = [
     <section class="skyline">
       <AmbientHero/>
       <div class="sky-copy">
-        <div class="edition"><i/> CLOUD NTE <span>{{ release.version }}</span></div>
-        <h1>云异环助手指南</h1>
-        <p>排好一周日常，给四人小队定出招顺序。</p>
-        <div class="hero-controls">
-          <a :href="withBase('/guide/')" class="hero-main"><BookOpen :size="18"/>快速上手<ArrowRight :size="16"/></a>
-          <a :href="withBase('/strategies/builder.html')" class="hero-more"><Orbit :size="19"/>配队模拟器</a>
-        </div>
+        <div class="edition"><i/> CLOUD NTE <span>国服云游戏 · 非官方</span></div>
+        <h1>云异环助手</h1>
+        <p>双击安装，扫码登录。选好预设，定时收菜。</p>
+        <InstallRoutes hero/>
+        <p class="hero-note">桌面版首启自动下载环境，关窗留在托盘，可开机自启。</p>
       </div>
     </section>
     <nav aria-label="快捷入口" class="shortcuts">

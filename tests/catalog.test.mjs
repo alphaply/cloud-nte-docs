@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import test from 'node:test'
+import { fileURLToPath } from 'node:url'
 import { snapshot, verify } from '../scripts/catalog.mjs'
 import { profiles, compose, matches, builtin } from '../lib/roster.mjs'
 import { countdown, validateCodes } from '../lib/codes.mjs'
@@ -7,9 +12,24 @@ import codes from '../data/codes.json' with { type:'json' }
 
 const team = (...names) => names.map(name => profiles.find(p => p.character === name))
 
+test('public downloads are self-contained and return to four keys after a preview build', t => {
+  const cwd = mkdtempSync(join(tmpdir(), 'cloud-nte-docs-'))
+  t.after(() => rmSync(cwd, { recursive: true, force: true }))
+  const root = join(cwd, 'docs/public')
+  mkdirSync(join(root, 'downloads'), { recursive: true })
+  const script = fileURLToPath(new URL('../scripts/catalog.mjs', import.meta.url))
+  for (const extended of [true, false]) {
+    const env = { ...process.env, CATALOG_EXTENDED: '1' }
+    if (!extended) delete env.CATALOG_EXTENDED
+    execFileSync(process.execPath, [script, '--public'], { cwd, env })
+    const manifest = verify(path => readFileSync(join(root, path)), { extended })
+    assert.equal(Object.keys(manifest.files).length, extended ? 6 : 4)
+  }
+})
+
 test('schema 1 stays separate from the full roster; check final UTF-8 bytes and detect changed and truncated payloads', () => {
   const files = snapshot()
-  assert.equal(files.size,5)
+  assert.equal(files.size,7)
   verify(file => files.get(file))
   const data = JSON.parse(files.get('downloads/profiles-v2.json'))
   assert.equal(data.profiles.length,profiles.length)

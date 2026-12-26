@@ -12,6 +12,7 @@ const origin = 'https://docs.invalid'
 const html = new Map()
 const selectors = new Set(), queries = new Set()
 for (const file of paths) {
+  assert(!/\.(?:exe|msi|dmg|zip|appimage|deb|pkg|rpm|tar\.gz|7z)$/i.test(file), '禁止在文档站托管安装包 ' + file)
   assert(!/(?:^|\/)(?:\.data|\.env|\.git|node_modules|\.source)\b|\.(?:log|db|sqlite|py|map)$/i.test(file),'Unexpected file '+file)
   if (!/\.(?:html|css|js|json|yaml|svg)$/.test(file)) continue
   const src = readFileSync(join(root,file),'utf8')
@@ -24,7 +25,7 @@ for (const file of paths) {
   if (file.endsWith('.html')) html.set(file,src)
 }
 // Vue scoped :global() can accidentally turn a descendant selector into a rule for the whole document.
-for (const selector of ['.dark .ambient','.dark .lane i','.skyline','.picker','.timeline']) {
+for (const selector of ['.dark .ambient','.dark .lane i','.skyline','.install-routes','.desktop-download','.picker','.timeline']) {
   assert([...selectors].some(s => s.includes(selector)), `Missing compiled style ${selector}`)
 }
 for (const query of ['prefers-reduced-motion','max-width:680px','max-width:480px']) {

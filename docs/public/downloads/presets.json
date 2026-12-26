@@ -1,0 +1,104 @@
+{
+  "schema": 2,
+  "version": "d959bd73bd1949eacf1c4109dfea69b7cf0526c07021e6f15a9fa2dca31b5352",
+  "updated_at": "2026-12-26T06:03:00Z",
+  "presets": [
+    {
+      "id": "weekday-quick",
+      "name": "工作日极速收菜",
+      "audience": "上班上学前想领完奖励，把体力留到晚上",
+      "description": "周一到周五收邮件、一咖舍和家具收益，派物流、去喷泉签到，最后领活跃奖励。跳过战斗、赠礼和竞价，不花体力。",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "modules": [
+        {
+          "kind": "mail"
+        },
+        {
+          "kind": "coffee",
+          "params": {
+            "coffee_wait_seconds": 30
+          }
+        },
+        {
+          "kind": "furniture"
+        },
+        {
+          "kind": "courier"
+        },
+        {
+          "kind": "fountain"
+        },
+        {
+          "kind": "activity_rewards"
+        }
+      ]
+    },
+    {
+      "id": "weekend-weekly",
+      "name": "周末全清 + 周本",
+      "audience": "周末想补齐周本和日常，不挑具体关卡",
+      "description": "优先打还有领奖次数的随机周本，再刷随机界域。每次最多用 180 体力，至少留 40。收取店铺、家具、物流和展览柜收益，再领活跃奖励。要打审判官请先改成指定周本。",
+      "weekdays": [
+        6,
+        7
+      ],
+      "modules": [
+        {
+          "kind": "mail"
+        },
+        {
+          "kind": "stamina",
+          "params": {
+            "auto_weekly_first": true,
+            "prefer_game_cultivation": false,
+            "prefer_double_claim": false,
+            "stamina_budget": 180,
+            "stamina_reserve": 40
+          }
+        },
+        {
+          "kind": "coffee"
+        },
+        {
+          "kind": "furniture"
+        },
+        {
+          "kind": "courier"
+        },
+        {
+          "kind": "fountain"
+        },
+        {
+          "kind": "pearls"
+        },
+        {
+          "kind": "activity_rewards"
+        }
+      ]
+    },
+    {
+      "id": "auction-collection",
+      "name": "即刻落槌 · 收益与藏品",
+      "audience": "周三、周六收展览柜收益，想按自己的预算收集藏品",
+      "description": "先领收益，再按账号的竞价设置进场。请先核对模式、局数、支出上限和留红方式。付费场会扣金贝铢，已授权的清仓可能卖掉旧藏品。只想收菜就删掉竞价模块。",
+      "weekdays": [
+        3,
+        6
+      ],
+      "modules": [
+        {
+          "kind": "pearls"
+        },
+        {
+          "kind": "auction"
+        }
+      ]
+    }
+  ]
+}

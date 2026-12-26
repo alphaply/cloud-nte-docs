@@ -58,7 +58,7 @@ function save(){
 <template>
   <section class="pack-box" aria-label="生成 Cloud NTE 策略档案">
     <h3>导出到助手</h3>
-    <p>支持在线目录的版本可直接在主 WebUI 点「一键同步」。要保留这里指定的主输出，请下载 JSON，在目标时段导入。</p>
+    <p>可在助手「系统设置 → 在线资源」点「保存并立即同步」。要保留这里指定的主输出，请下载 JSON，在目标时段导入。</p>
     <details>
       <summary>合并已有档案（可选）</summary>
       <p>选择从目标时段导出的完整备份，仅在本页处理。同名角色默认保留原参数。</p>
