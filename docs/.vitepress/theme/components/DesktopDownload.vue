@@ -42,10 +42,10 @@ onMounted(() => { interactive.value = true })
           <template v-if="selected">{{ selected.file.name }} <span>{{ selected.file.size }}</span></template>
           <template v-else-if="detected === 'mac'">在「苹果菜单 → 关于本机」查看芯片型号</template>
           <template v-else-if="detected === 'unsupported'">这台设备可用 <a :href="withBase('/guide/docker.html')">Docker 版</a></template>
-          <template v-else>选电脑系统，下载对应安装包</template>
+          <template v-else>请选择电脑系统</template>
         </div>
         <div class="more">
-          <a :href="releaseUrl" target="_blank" rel="noopener noreferrer">更多格式（MSI / DEB / Release）</a>
+          <a :href="releaseUrl" target="_blank" rel="noopener noreferrer">更多格式（MSI / DEB / ZIP）</a>
           <span aria-hidden="true">·</span>
           <a :href="home ? withBase('/guide/desktop.html') : '#start'">安装指引</a>
         </div>

@@ -32,7 +32,7 @@ function close(event) {
 <template>
   <div class="gantt surface" :class="{'has-today':today}" :style="{'--today':today}">
     <div class="ruler">
-      <h2>版本时间轴<small>点按查看详情</small></h2>
+      <h2>版本时间轴</h2>
       <span v-if="today" class="mobile-today">今日 {{ date }}</span>
       <div class="ticks" aria-hidden="true">
         <span v-for="tick in axis.ticks" :key="tick.at" :style="{left:tick.at+'%'}">{{ tick.label }}</span>
@@ -59,11 +59,11 @@ function close(event) {
                  @pointerleave="preview=null" @focusout="close" @keydown.esc="close">
           <summary :style="barStyle(item)" @click.prevent="toggle($event, item)">
             <span class="identity">
-              <span class="type">{{ item.label }}</span>
+              <span v-if="item.kind !== 'event'" class="type">{{ item.label }}</span>
               <span class="name">{{ item.name }}</span>
               <span v-if="item.rerun" class="rerun">返场</span>
               <span v-if="item.module" class="support">
-                <Zap :size="13" aria-hidden="true"/>助手专项<span class="sr-note"> · {{ item.moduleName }}</span>
+                <Zap :size="13" aria-hidden="true"/>可自动跑<span class="sr-note"> · {{ item.moduleName }}</span>
               </span>
             </span>
             <span class="track" aria-hidden="true"><span class="bar"><i/></span></span>
@@ -75,7 +75,7 @@ function close(event) {
           </div>
         </details>
       </section>
-      <p v-if="!groups.length">本期暂无此类项目。</p>
+      <p v-if="!groups.length">本期暂无安排</p>
     </div>
   </div>
 </template>
@@ -106,7 +106,6 @@ function close(event) {
   font-size:13px;
 }
 h2 { font-weight:600; font-size:14px }
-h2 small { font-size:12px; color:var(--vp-c-text-3); margin-left:12px; font-weight:400 }
 .time-label { text-align:center }
 .mobile-today { display:none }
 .ticks,.plot,details { position:relative }

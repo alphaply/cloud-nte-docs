@@ -4,7 +4,7 @@ import { withBase } from 'vitepress'
 import { Expand, X } from '@lucide/vue'
 const props = defineProps({
   src:{type:String,required:true}, caption:{type:String,required:true},
-  step:String, phone:Boolean, width:Number, height:Number, defer:Boolean, mobileSrc:String
+  phone:Boolean, width:Number, height:Number, defer:Boolean, mobileSrc:String
 })
 const frame = ref(null)
 const dialog = ref(null)
@@ -36,8 +36,8 @@ function expand(event) {
 
 <template>
   <figure ref="frame" class="frame surface" :class="{phone,product:mobileSrc}">
-    <a class="preview" :href="withBase(src)" target="_blank" rel="noopener" :aria-label="'放大截图 ' + (step || '') + '，' + caption" @click="expand">
-      <span v-if="!mobileSrc" class="chrome"><b v-if="step">{{ step }}</b><i aria-hidden="true"/><Expand :size="16"/></span>
+    <a class="preview" :href="withBase(src)" target="_blank" rel="noopener" :aria-label="'放大截图，' + caption" @click="expand">
+      <span v-if="!mobileSrc" class="chrome"><i aria-hidden="true"/><Expand :size="16"/></span>
       <picture>
         <!-- Do not fetch off-screen previews on first paint. Keep the real fallback for no-JS readers. -->
         <source v-if="!near" media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'/%3E">
@@ -45,7 +45,6 @@ function expand(event) {
         <img loading="lazy" decoding="async" :width="width" :height="height" :src="withBase(src)" :alt="caption">
       </picture>
     </a>
-    <figcaption v-if="!mobileSrc">{{ caption }}</figcaption>
     <dialog ref="dialog" :aria-label="caption" @click.self="dialog.close()" @close="expanded=false">
       <div class="bar">{{ caption }}<button aria-label="关闭大图" type="button" autofocus @click="dialog.close()"><X :size="22"/></button></div>
       <img v-if="expanded" :src="withBase(src)" :alt="caption" @click="dialog.close()">
@@ -58,7 +57,6 @@ function expand(event) {
 .frame .preview{width:100%;cursor:zoom-in;display:block;text-decoration:none}.preview:focus-visible{outline-offset:-3px}
 .preview::after{display:none}
 .chrome,.bar{display:flex;justify-content:space-between;align-items:center;color:var(--vp-c-text-2);background:var(--vp-c-bg-alt);padding:9px 15px;gap:14px}
-.chrome b{font:600 12px var(--vp-font-family-mono);color:var(--vp-c-brand-1)}
 .chrome i{height:7px;width:7px;margin-right:auto;background:var(--vp-c-divider);box-shadow:12px 0 var(--vp-c-divider),24px 0 var(--vp-c-divider);border-radius:50%}
 .phone .chrome i{width:26%;border-radius:10px;margin-inline:auto;box-shadow:none}
 .frame img{display:block;width:100%;margin:0;border:0;border-radius:0}
@@ -68,7 +66,6 @@ function expand(event) {
   .frame.product{max-width:400px;border-radius:16px}
   .product .preview img{aspect-ratio:440/980}
 }
-figcaption{font-size:13px;padding:10px 16px;color:var(--vp-c-text-2);line-height:1.65}
 dialog{background:var(--paper);padding:0;border:none;color:var(--vp-c-text-1);border-radius:14px;max-width:95vw;max-height:92dvh;overflow:auto;margin:auto}
 dialog::backdrop{background:#050a20c9}
 .bar{font-size:14px;position:sticky;top:0;left:0;line-height:1.5}.bar button{padding:11px}

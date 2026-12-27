@@ -61,7 +61,7 @@ onUnmounted(() => {
     <header>
       <h1>活动日历</h1>
       <p>国服 · 北京时间</p>
-      <p class="updated">更新于 {{ data.updated_at.slice(0,16).replace('T',' ') }}</p>
+      <time class="updated" :datetime="data.updated_at">{{ stamp(data.updated_at) }} 更新</time>
     </header>
     <section class="version surface" aria-label="当前版本">
       <div class="skyline" aria-hidden="true"><AmbientHero/></div>
@@ -75,7 +75,7 @@ onUnmounted(() => {
         <Clock3 :size="17" aria-hidden="true"/>
         <template v-if="version.state === '已结束'">本期已结束</template>
         <template v-else>
-          {{ version.state === '即将开始' ? '距版本开启' : '版本剩余' }} <strong>{{ version.left }}</strong>
+          {{ version.state === '即将开始' ? '距开服约' : '版本剩余' }} <strong>{{ version.left }}</strong>
         </template>
       </div>
     </section>
@@ -101,21 +101,20 @@ onUnmounted(() => {
                 <ArrowUpRight :size="14" aria-hidden="true"/>
               </a>
               <p>{{ range(item) }}</p>
-              <span v-if="item.module" class="support"><Zap :size="13" aria-hidden="true"/>助手专项 · {{ item.moduleName }}</span>
+              <span v-if="item.module" class="support"><Zap :size="13" aria-hidden="true"/>可自动跑<template v-if="item.moduleName !== item.name"> · {{ item.moduleName }}</template></span>
             </div>
             <div class="count" :class="{urgent:item.urgent}">
               <small>{{ item.state }}</small>
               <strong>{{ item.left }}</strong>
             </div>
           </li>
-          <li v-if="!active.length">本期暂无未结束的项目。</li>
+          <li v-if="!active.length">{{ ended.length ? '本期已全部结束' : '本期暂无安排' }}</li>
         </ul>
         <details v-if="ended.length">
           <summary>已结束 · {{ ended.length }} 项</summary>
           <a v-for="item in ended" :key="item.kind + item.name" :href="item.source" target="_blank" rel="noreferrer">{{ item.name }} · {{ range(item) }} ↗</a>
         </details>
       </template>
-      <p class="note">开服以维护结束为准，倒计时包含公告截止的最后一分钟。实际时间以游戏内为准。</p>
     </section>
 
     <aside>
@@ -127,17 +126,17 @@ onUnmounted(() => {
               <a :href="c.source" target="_blank" rel="noreferrer">
                 {{ c.name }}<template v-if="c.season"> · 第 {{ c.season }} 期</template><ArrowUpRight :size="14" aria-hidden="true"/>
               </a>
-              <p>{{ c.season ? c.title || '特别路线（推算）' : '每周一 05:00' }}</p>
+              <p>{{ c.season ? c.title || '预计赛期' : '每周一 05:00' }}</p>
             </div>
             <strong>{{ remaining(c.next,now) }}</strong>
             <p>{{ stamp(cnTime(c.next)) }} {{ c.season ? '预计换期' : '重置' }}</p>
-            <span v-if="c.module" class="support"><Zap :size="13" aria-hidden="true"/>助手模块 · {{ modules[c.module] }}</span>
+            <span v-if="c.module" class="support"><Zap :size="13" aria-hidden="true"/>可自动跑<template v-if="modules[c.module] !== c.name"> · {{ modules[c.module] }}</template></span>
           </div>
         </div>
       </section>
       <section class="surface codes">
         <h2><Gift :size="18" aria-hidden="true"/>国服兑换码</h2>
-        <p v-if="!currentCodes.length">暂无已核实的有效兑换码。</p>
+        <p v-if="!currentCodes.length">暂无已核实的兑换码</p>
         <a v-for="code in currentCodes" :key="code.code" :href="withBase('/codes/#cn-'+code.code)">{{ code.code }}</a>
         <a :href="withBase('/codes/')">查看全部兑换码 <ArrowRight :size="15" aria-hidden="true"/></a>
       </section>
@@ -158,7 +157,7 @@ header,.version,.tools,.filters,.views,button,li,a,h2,.deadline,.support { displ
 h1 { font-weight:720; font-size:30px; line-height:1.4; letter-spacing:-.03em }
 p,small,summary { font-size:13px; line-height:1.7; color:var(--vp-c-text-2) }
 header p { margin-left:16px }
-.updated { margin-left:auto; color:var(--vp-c-text-3) }
+.updated { margin-left:auto; color:var(--vp-c-text-3); font-size:13px }
 a { gap:6px; width:fit-content; font-weight:600; line-height:1.6; overflow-wrap:anywhere }
 a:hover,summary:hover { color:var(--vp-c-brand-1); text-decoration:underline; text-underline-offset:3px }
 a svg { color:var(--vp-c-text-3); flex-shrink:0 }
@@ -187,7 +186,6 @@ button { padding:8px 15px; font-size:14px; line-height:20px; border-radius:8px; 
 .views button { padding:6px 13px }
 .views button[aria-pressed=true] { color:var(--vp-c-brand-1); background:var(--paper); box-shadow:0 1px 4px #00103614 }
 .views button:hover { color:var(--vp-c-brand-1) }
-.note { font-size:12px; margin:10px 0 22px; color:var(--vp-c-text-3) }
 ul { padding-inline:22px }
 li { padding:16px 0 }
 li+li { border-top:1px solid var(--vp-c-divider) }
@@ -197,7 +195,7 @@ li+li { border-top:1px solid var(--vp-c-divider) }
 .deadline.urgent,.urgent strong,.urgent small { color:var(--vp-c-danger-1) }
 .support { font-size:12px; margin-top:5px; gap:4px }
 summary { margin-top:16px; cursor:pointer }
-aside { display:grid; grid-template-columns:2fr 1fr; gap:18px }
+aside { display:grid; grid-template-columns:2fr 1fr; gap:18px; margin-top:20px }
 aside section { padding:20px 24px; min-width:0 }
 h2 { gap:8px; font-size:17px; font-weight:650 }
 .cycles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:14px }
@@ -219,9 +217,9 @@ h2 { gap:8px; font-size:17px; font-weight:650 }
 @media(max-width:740px) {
   .calendar-page { width:calc(100% - 32px); padding:20px 0 36px }
   h1 { font-size:26px }
-  header { flex-wrap:wrap; justify-content:space-between }
-  header p { font-size:12px; margin:0 }
-  .updated { width:100%; font-size:11px }
+  header { flex-wrap:wrap; gap:0 10px }
+  header p,.updated { font-size:12px }
+  header p { margin:0 }
   .version { flex-direction:column; align-items:flex-start; margin:12px 0; gap:8px; padding:12px 16px }
   .skyline { inset-inline:40% 0 }
   .skyline :deep(.city) { bottom:-8% }
@@ -233,7 +231,7 @@ h2 { gap:8px; font-size:17px; font-weight:650 }
   .tools { margin-bottom:9px; flex-wrap:wrap }
   button,.views button { padding:7px 10px; font-size:13px; gap:4px }
   .views button { padding:5px 8px }
-  aside { grid-template-columns:minmax(0,1fr); gap:12px }
+  aside { grid-template-columns:minmax(0,1fr); gap:12px; margin-top:12px }
   aside section { padding:16px }
   ul { padding-inline:14px }
   li { gap:6px; padding:14px 0 }

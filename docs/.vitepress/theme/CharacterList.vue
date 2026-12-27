@@ -32,13 +32,13 @@ const picked = p => props.selected?.includes(p.id)
       <span class="bio">
         <strong>{{ p.character }}</strong>
         <b>{{ roleName[p.role] }}</b>
-        <small>{{ p.rarity }} 级 · {{ p.element }}属性 · 0+1</small>
+        <small>{{ p.rarity }} 级 · {{ p.element }}属性</small>
       </span>
       <component :is="!selected ? ChevronRight : picked(p) ? Check : Plus" :size="16" class="go"/>
       <small v-if="!selected" class="summary">{{ p.summary }}</small>
     </component>
   </div>
-  <p v-if="!rows.length">没有符合条件的角色，试试重置筛选。</p>
+  <p v-if="!rows.length">没有匹配的角色，试试重置筛选。</p>
 </template>
 
 <style scoped>

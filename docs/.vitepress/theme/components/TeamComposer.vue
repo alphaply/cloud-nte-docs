@@ -68,19 +68,18 @@ const purpose = { sustain:'先保全队', buffer:'铺增益', sub_dps:'接爆发
         <span v-else>＋ {{ n }} 号位</span>
       </template>
     </div>
-    <p v-if="team.some(p => p.is_protagonist)" class="notice">零 = 你的主角。请在助手当前账号绑定游戏昵称，男女主角共用此档案。</p>
+    <p v-if="team.some(p => p.is_protagonist)" class="notice">男女主角共用「零」，记得在账号设置里绑定游戏昵称。</p>
     <div v-show="team.length < 4"><CharacterList :selected="selected" @pick="pick"/></div>
     <template v-if="result">
       <p v-if="mains.length > 1" class="choice">
         <label>主输出 <select :value="title" @change="mainId=$event.target.value"><option v-for="p in mains" :key="p.id" :value="p.id">{{ p.character }}</option></select></label>
-        其他主输出改用短轮换。点上方队员即可换人。
+        其他主输出只打短连招。
       </p>
-      <p v-else-if="!mains.length" class="notice">没有主输出，按技能轮换。需要长时间驻场时，可换入一名主输出。</p>
-      <small v-else>点上方队员移除，再选新角色。</small>
+      <p v-else-if="!mains.length" class="notice">这队没有主输出，按技能轮换。</p>
       <div ref="preview" class="preview" aria-live="polite" :aria-busy="pending">
         <RingLoader v-if="pending" label="正在排轴" skeleton/>
         <div v-else class="rotation">
-          <h2>0+1 自动出招顺序</h2>
+          <h2>出招顺序</h2>
           <div class="sequence">
             <a v-for="(p,i) in result.timeline" :key="p.id" class="surface lift" :href="withBase('/'+p.guide_path)">
               <small>0{{ i+1 }} · {{ purpose[p.role] }}</small>
@@ -88,19 +87,19 @@ const purpose = { sustain:'先保全队', buffer:'铺增益', sub_dps:'接爆发
               <span class="skills">{{ comboText(p) }}</span>
             </a>
           </div>
-          <h3>可触发的环合</h3>
+          <h3>环合</h3>
           <div class="links">
             <span v-for="r in result.reactions" :key="r.name" class="reaction" :class="{advanced:r.elements.length===3}">
               <b>{{ r.elements.length === 3 ? '进阶' : '基础' }} · {{ r.name }}</b>
               <i v-for="e in r.elements" :key="e" :data-element="e">{{ e }}</i>
             </span>
-            <small v-if="!result.reactions.length">属性未凑齐环合。试着搭配光、灵、相或暗、魂、咒。</small>
+            <small v-if="!result.reactions.length">还没凑齐环合，试试光、灵、相或暗、魂、咒。</small>
           </div>
           <TeamTimeline :rows="result.timeline" :total="result.total"/>
-          <h3>为什么这样排？</h3>
-          <p v-if="!team.some(p => p.role === 'sustain')" class="notice">没有生存位。续航不够时，考虑换入治疗或护盾角色。</p>
+          <h3>队员分工</h3>
+          <p v-if="!team.some(p => p.role === 'sustain')" class="notice">缺生存位，扛不住就换个治疗或盾辅。</p>
           <p class="explain" v-for="p in result.timeline" :key="p.id">
-            <b>{{ p.character }} · {{ roleName[p.role] }}</b>　{{ p.demoted ? '改用副输出节奏，关键动作结束后再交接。' : p.summary }}
+            <b>{{ p.character }} · {{ roleName[p.role] }}</b>　{{ p.demoted ? '打完短连招就换人。' : p.summary }}
           </p>
         </div>
       </div>

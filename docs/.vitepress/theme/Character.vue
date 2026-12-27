@@ -58,19 +58,19 @@ const summary = moves.filter((m,i) => m.priority && moves.findIndex(step => step
         <i v-if="index" aria-hidden="true">→</i><kbd>{{ step.key }}</kbd>
       </span>
     </div>
-    <small>A 普攻　Z 长按普攻　E 变轨　Q 终结　·　冷却中不发技能</small>
+    <small>A 普攻　Z 长按普攻　E 变轨　Q 终结</small>
     <div v-if="summary.length" class="windows">
       <div v-for="step of summary" :key="step.index"><b>{{ step.key }} · 第 {{ step.index+1 }} 步</b>{{ step.timing }}</div>
     </div>
     <p class="note">{{ info.check }}</p>
     <details>
-      <summary>逐步查看按键与间隔</summary>
+      <summary>每一步的按键和间隔</summary>
       <ol>
         <li v-for="(step,i) of moves" :key="i"><b>{{ step.key }}</b>　{{ step.label }}
           <small v-if="step.timing">{{ step.timing }}{{ step.required ? ' · 超时中止本轮' : '' }}</small>
         </li>
       </ol>
-      <small>0+1 指零觉醒、一张专武。窗口从发键开始计时，允许穿插普攻。保护期会暂缓换人，紧急闪避和救援仍优先。连招需要支持分段出招的助手，旧版沿用基础策略。</small>
+      <p>按键后开始计时。保护期内暂缓换人，闪避和救援优先。旧版助手只用基础策略。</p>
     </details>
   </section>
   <section class="partners">
@@ -82,8 +82,8 @@ const summary = moves.filter((m,i) => m.priority && moves.findIndex(step => step
         <a v-else :href="withBase('/' + member.guide_path)">{{ member.character }}</a>
       </span>
     </p>
-    <small>可触发 {{ team.reactions.map(r => r.name).join('、') }}。按实际在队角色排轴，缺位自动跳过。</small>
-    <a :href="href">在模拟器查看这支队伍 →</a>
+    <p>可触发{{ team.reactions.map(r => '「' + r.name + '」').join('、') }}</p>
+    <a :href="href">在模拟器试这队 →</a>
   </section>
 </template>
 
@@ -104,7 +104,6 @@ i{font-style:normal;color:var(--vp-c-text-3)}
 .note{font-size:14px}summary{cursor:pointer;color:var(--vp-c-brand-1);font-weight:550}
 details{border-bottom:1px solid var(--vp-c-divider);padding:4px 0 16px}
 details li{padding-left:4px}details li b{color:var(--vp-c-brand-1)}
-.partners>a{display:inline-block;margin-top:10px}
 @media(max-width:560px){
   .profile-header{--avatar-size:58px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px;font-size:14px}
   .profile-header .character-avatar{grid-row:span 2}

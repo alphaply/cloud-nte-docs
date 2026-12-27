@@ -71,7 +71,7 @@ export default defineConfig({
   }},
   lang:'zh-CN',
   title:'Cloud NTE',
-  description:'用云异环助手在电脑或 NAS 上排好一周，定时收菜、清体力、打周本。下载桌面版，或查看 Docker 部署和使用指南。',
+  description:'用云异环助手在电脑或 NAS 上定时收菜、清体力、打周本。',
   head:[
     ['link',{rel:'icon',href:base + 'mark.svg',type:'image/svg+xml'}],
     ['meta',{name:'theme-color',content:'#344ccf'}],
@@ -91,7 +91,7 @@ export default defineConfig({
     sidebarMenuLabel:'目录',returnToTopLabel:'返回顶部',skipToContentLabel:'跳到正文',
     notFound:{title:'没有找到这一页',quote:'请检查地址，或使用顶部搜索查找文档。',linkText:'返回首页',linkLabel:'返回首页'},
     footer:{
-      message:'非官方工具 · 运行游戏会消耗国服云时长 · <a href="' + (onPages ? mainSite : pagesSite) + '">' + (onPages ? '主站' : '备用站') + '</a>'
+      message:'非官方工具 · 进游戏会消耗国服云时长 · <a href="' + (onPages ? mainSite : pagesSite) + '">' + (onPages ? '主站' : '备用站') + '</a>'
     },
     search:{
       provider:'local',

@@ -24,7 +24,7 @@ const percent = value => value / rows.value[0].limit * 100 + '%'
         </div>
       </div>
       <div v-if="days === 30" class="month">
-        <span>这个月有几个周日？</span>
+        <span>这 30 天里有几个周日？</span>
         <div class="controls" role="group" aria-label="周日次数">
           <button v-for="n in [4,5]" :key="n" type="button" :aria-pressed="sundays === n"
                   @click="sundays=n">{{ n }} 个</button>
@@ -36,7 +36,7 @@ const percent = value => value / rows.value[0].limit * 100 + '%'
           <div class="ticks">
             <span v-for="n in ticks" :key="n" :style="{left:percent(n)}">{{ n }}<template v-if="n===rows[0].limit"> 分钟</template></span>
           </div>
-          <span>可用余量</span>
+          <span>剩余时长</span>
         </div>
         <div class="plot">
           <div class="grid" aria-hidden="true">
@@ -57,21 +57,27 @@ const percent = value => value / rows.value[0].limit * 100 + '%'
           </div>
         </div>
       </div>
-      <p class="note"><i class="reserve" aria-hidden="true"/>每天另留 1 分钟。周日加跑周本、展柜和排球。<template v-if="days === 30 && sundays === 5">NAS 余量较少，遇到重试先查余额。</template></p>
+      <div class="legend">
+        <span><i class="reserve" aria-hidden="true"/>每天预留 1 分钟</span>
+        <span>周日加跑周本、展柜和排球，先查余额</span>
+        <strong v-if="days === 30 && sundays === 5">NAS 重试前先查余额</strong>
+      </div>
     </div>
     <div class="pass surface">
       <div class="skyline" aria-hidden="true"><AmbientHero/></div>
       <h2><Ticket :size="21" aria-hidden="true"/>98 元畅玩卡</h2>
       <p class="duration"><strong>28</strong> 天不限时</p>
-      <p>每天全清含锄大地 v2，照常领免费时长。</p>
-      <a href="#cloud">自动领时长和兑卡 <ArrowDown :size="14" aria-hidden="true"/></a>
+      <p>有卡也能领免费时长，到期后接着用。</p>
+      <a href="#cloud">怎么自动领 <ArrowDown :size="14" aria-hidden="true"/></a>
       <div class="coverage" aria-hidden="true">
         <i v-for="day in days" :key="day" :class="{off:day>28}"/>
       </div>
       <div class="key">
-        <span>畅玩卡覆盖 {{ Math.min(days,28) }} 天</span>
-        <span v-if="days>28">免费余额补 {{ days-28 }} 天</span>
-        <span v-else>整周不限时</span>
+        <template v-if="days>28">
+          <span>用卡 28 天</span>
+          <span>免费时长补 {{ days-28 }} 天</span>
+        </template>
+        <span v-else>本周可攒 {{ rows[0].limit }} 分钟</span>
       </div>
     </div>
   </section>
@@ -81,7 +87,7 @@ const percent = value => value / rows.value[0].limit * 100 + '%'
 .budget { display:grid; grid-template-columns:minmax(0,2.2fr) minmax(292px,1fr); gap:16px }
 .free,.pass { padding:20px 24px }
 .free { --start:130px; --end:96px; --cols:var(--start) minmax(0,1fr) var(--end); min-width:0 }
-.toolbar,h2,.controls,.month,.track,.note,.key,.coverage { display:flex; align-items:center }
+.toolbar,h2,.controls,.month,.track,.legend,.legend span,.key,.coverage { display:flex; align-items:center }
 .toolbar,.key { justify-content:space-between; gap:8px }
 h2 { font-size:18px; font-weight:670; gap:8px }
 h2 svg { color:var(--vp-c-brand-1) }
@@ -115,8 +121,9 @@ button:hover { color:var(--vp-c-brand-1) }
 .reserve { background:repeating-linear-gradient(-55deg,var(--vp-c-text-3) 0 1px,transparent 1px 4px) }
 .left { font-size:13px; color:var(--vp-c-text-2) }
 .left strong { font-size:20px; font-weight:660; color:var(--ink) }
-.note { margin-top:12px; font-size:13px; line-height:1.65; color:var(--vp-c-text-2); gap:7px }
-.note i { width:13px; height:13px; flex-shrink:0; border-radius:3px; background-color:var(--vp-c-bg-soft) }
+.legend { margin-top:12px; font-size:13px; line-height:1.65; color:var(--vp-c-text-2); gap:4px 18px; flex-wrap:wrap }
+.legend i { width:13px; height:13px; margin-right:7px; border-radius:3px; background-color:var(--vp-c-bg-soft) }
+.legend strong { color:var(--red); font-weight:600 }
 .pass {
   position:relative;
   isolation:isolate;
@@ -176,8 +183,7 @@ button:hover { color:var(--vp-c-brand-1) }
   .track { grid-area:2 / 1 / 3 / -1; height:21px; line-height:21px; font-size:11px }
   .track::after { content:""; position:absolute; right:0; top:-4px; bottom:-4px; border-right:2px solid var(--red) }
   .left strong { font-size:17px }
-  .note { font-size:12px; margin-top:9px; align-items:flex-start }
-  .note i { margin-top:3px }
+  .legend { font-size:12px; margin-top:9px; gap:4px 12px }
   .pass { grid-template-columns:auto auto; justify-content:space-between; gap:0 6px; align-items:center }
   .duration { grid-area:1 / 2; font-size:15px; margin:0; text-align:right }
   .duration strong { font-size:25px }

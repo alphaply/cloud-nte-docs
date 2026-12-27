@@ -134,7 +134,7 @@
 .region-line{gap:12px;justify-content:space-between;padding:20px 0 10px;flex-wrap:wrap}
 .regions{gap:2px;padding:4px;border-radius:12px;background:var(--vp-c-bg-soft)}.regions button{font-size:14px;font-weight:580;line-height:34px;min-width:76px;border-radius:8px;color:var(--vp-c-text-2)}
 .regions button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 5px #00103614;color:var(--vp-c-brand-1)}
-.date-short,.code-meta,.codes-desk small{color:var(--vp-c-text-2);font-size:13px;gap:6px}.bucket h2{font-size:21px;font-weight:660;margin:25px 0 13px}
+.code-meta,.codes-desk small{color:var(--vp-c-text-2);font-size:13px;gap:6px}.bucket h2{font-size:21px;font-weight:660;margin:25px 0 13px}
 .code-line{scroll-margin-top:120px;padding:20px 24px;margin:12px 0;overflow-wrap:anywhere}.code-line:target{outline:2px solid var(--vp-c-brand-1)}
 .code-main{gap:12px;flex-wrap:wrap}.code-main strong{font:650 17px/1.3 var(--vp-font-family-mono);letter-spacing:.02em}
 .code-main>span,.countdown{padding:4px 9px;border-radius:18px;font-size:12px;color:var(--vp-c-text-2);background:var(--vp-c-bg-soft)}
@@ -142,7 +142,7 @@
 .code-line p{margin:9px 0 14px;color:var(--vp-c-text-2);font-size:15px}.copy-code{gap:6px;background:var(--tint);padding:9px 13px;border-radius:9px;color:var(--vp-c-brand-1);font-size:13px;font-weight:600;margin-left:auto}
 .copy-code:hover{color:white;background:#405ad6}.copy-code.copied{background:#ddf8ed;color:#037452;animation:copied .32s ease-out}
 @keyframes copied{50%{transform:scale(1.08)}}.code-meta{flex-wrap:wrap;gap:9px 16px}.code-meta a{gap:3px}
-.history .code-main strong{color:var(--vp-c-text-2)}.no-codes{padding:10px 0;color:var(--vp-c-text-2)}
+.history .code-main strong{color:var(--vp-c-text-2)}
 .manual{font-size:13px;margin-top:10px}.manual input{padding:8px;border:1px solid var(--vp-c-divider);border-radius:6px;max-width:100%;margin-left:6px}
 .sr-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:930px){.codes-page{width:calc(100% - 48px);padding-top:23px}}
@@ -152,7 +152,7 @@
   .Layout {padding-bottom:env(safe-area-inset-bottom)}
   body:has(#nl-badge-frame) .Layout::after {content:"";display:block;flex:none;height:84px}
   .codes-page {width:calc(100% - 32px);padding:16px 0 38px}
- .regions button{min-width:57px;font-size:13px}.date-short{font-size:11px}.region-line{gap:6px;padding-top:14px}
+ .regions button{min-width:57px;font-size:13px}.region-line{gap:6px;padding-top:14px}
  .code-main{gap:7px}.code-main strong{font-size:15px}.code-main>span{font-size:11px}.codes-page h1{font-size:27px;margin-top:10px}.code-line{padding:15px}.code-line p{font-size:14px;margin-top:12px}.code-meta{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce) {

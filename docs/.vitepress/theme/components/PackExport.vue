@@ -50,7 +50,7 @@ function save(){
   link.href=URL.createObjectURL(file)
   link.download=props.pack.version+(backup.value?'-merged':'')+'.json'
   link.click()
-  result.value='已生成 '+link.download+'。回到原时段导入，核对名单后再保存。'
+  result.value='已生成 '+link.download+'。导入时核对名单再保存。'
   setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 }
 </script>
@@ -58,10 +58,10 @@ function save(){
 <template>
   <section class="pack-box" aria-label="生成 Cloud NTE 策略档案">
     <h3>导出到助手</h3>
-    <p>可在助手「系统设置 → 在线资源」点「保存并立即同步」。要保留这里指定的主输出，请下载 JSON，在目标时段导入。</p>
+    <p>想保留选好的主输出，把 JSON 导入对应时段。</p>
     <details>
-      <summary>合并已有档案（可选）</summary>
-      <p>选择从目标时段导出的完整备份，仅在本页处理。同名角色默认保留原参数。</p>
+      <summary>合并已有档案</summary>
+      <p>选该时段的完整备份。文件只在本机处理，同名角色默认保留原参数。</p>
       <label class="pick-file"><FolderOpen :size="17"/>{{backup?'重新选择备份':'选择备份 JSON'}}
         <input type="file" accept=".json,application/json" :disabled="reading" @change="openFile">
       </label>
@@ -77,7 +77,7 @@ function save(){
       <button v-if="loadError" type="button" @click="resetFile()">放弃备份</button>
     </details>
     <p v-if="merged.error" role="alert">{{merged.error}}</p>
-    <p v-if="ready">共 {{merged.pack.profiles.length}} 位 · {{backup ? `新增 ${merged.added} 位，替换 ${replace.length} 位` : "仅含所选角色的基础出招和时间参数"}}</p>
+    <p v-if="ready">共 {{merged.pack.profiles.length}} 位 · {{backup ? `新增 ${merged.added} 位，替换 ${replace.length} 位` : "仅含基础出招和时间参数"}}</p>
     <button class="save-pack" type="button" :disabled="!ready" @click="save"><Download :size="17"/>下载 Cloud NTE 策略 JSON</button>
     <p role="status" v-if="result">{{result}}</p>
   </section>

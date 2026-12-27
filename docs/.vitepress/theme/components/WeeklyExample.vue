@@ -2,21 +2,22 @@
 import { Calendar } from '@lucide/vue'
 import AmbientHero from './AmbientHero.vue'
 
-const check = ['云游戏检查', '领免费时长']
-const mail = ['领取邮件', '收取附件']
-const shop = ['一咖舍领钱', '店铺收益']
-const courier = ['物流派遣', '收取并派出']
-const furniture = ['异象家具收菜', '家具收益']
-const gifts = ['羁遇赠礼', '优先送给指定角色']
-const rewards = ['活跃度奖励', '领取今日奖励']
+const check = '领免费时长'
+const mail = '收邮件'
+const shop = '领一咖舍收益'
+const courier = '收发物流'
+const furniture = '收异象家具收益'
+const gifts = '给指定角色送礼'
+const rewards = '领活跃度奖励'
+const showcase = '收展柜收益'
 const days = [
-  ['一', '08:30', '早间日常', [check, mail, shop, courier, ['清体力', '保留 60 体力']]],
+  ['一', '08:30', '早间日常', [check, mail, shop, courier, '清体力，留 60 点']],
   ['二', '08:30', '日常与赠礼', [check, mail, shop, courier, gifts]],
-  ['三', '12:30', '午间收菜', [check, shop, furniture, ['即刻落槌收益', '收展览柜收益']]],
-  ['四', '08:30', '日常与材料', [check, mail, shop, courier, ['清体力', '刷硬币记']]],
-  ['五', '18:30', '晚间补给', [check, mail, ['自动领兑换码', '兑换可用礼包'], courier, rewards]],
-  ['六', '08:00', '周末全清', [['周本', '审判官'], furniture, ['锄大地', '警车版'], gifts]],
-  ['日', '20:00', '专项挂机', [['即刻落槌收益', '收展览柜收益'], ['即刻落槌竞价', '小吱 · 藏品优先'], rewards]]
+  ['三', '12:30', '午间收菜', [check, shop, furniture, showcase]],
+  ['四', '08:30', '日常与材料', [check, mail, shop, courier, '刷硬币记']],
+  ['五', '18:30', '晚间补给', [check, mail, '领兑换码礼包', courier, rewards]],
+  ['六', '08:00', '周末全清', ['打周本「审判官」', furniture, '开警车锄大地', gifts]],
+  ['日', '20:00', '专项挂机', [showcase, '即刻落槌竞价（小吱 · 藏品优先）', rewards]]
 ]
 </script>
 
@@ -26,7 +27,7 @@ const days = [
     <section class="schedule-example" aria-label="每周计划示例">
       <header>
         <Calendar :size="20" aria-hidden="true"/>
-        <h2>每周计划</h2><span>示例排班</span>
+        <h2>每周计划示例</h2>
       </header>
       <div class="week" role="radiogroup" aria-label="选择星期">
         <template v-for="([day, time, title, tasks], index) in days" :key="day">
@@ -36,10 +37,10 @@ const days = [
           <div :id="'plan-' + index" class="day-plan">
             <div class="slot">
               <time :datetime="time">{{ time }}</time>
-              <strong>{{ title }}</strong><span>周{{ day }}定时</span>
+              <strong>{{ title }}</strong>
             </div>
             <ol>
-              <li v-for="[task, detail] in tasks" :key="task">{{ task }}<small>{{ detail }}</small></li>
+              <li v-for="task in tasks" :key="task">{{ task }}</li>
             </ol>
           </div>
         </template>
@@ -59,7 +60,6 @@ const days = [
   --from: 255 255 255;
   --to: 247 250 255;
   --rule: #526eaa33;
-  --muted: #485875;
   position: relative;
   padding: 25px 28px 20px;
   border: 1px solid var(--rule);
@@ -71,7 +71,6 @@ const days = [
 .dark .schedule-example {
   --from: 45 64 108;
   --to: 23 36 69;
-  --muted: #c7d5ed;
   --rule: #b1caf137;
   color: #f4f7ff;
   box-shadow: inset 0 1px 0 #ffffff30, 0 22px 55px #07102840;
@@ -102,7 +101,6 @@ const days = [
   .schedule-example {
     background: var(--paper);
     color: var(--vp-c-text-1);
-    --muted: var(--vp-c-text-2);
     --rule: var(--vp-c-divider);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -111,12 +109,11 @@ const days = [
   .schedule-example::before { display: none }
 }
 header,.slot,li { display:flex; align-items:center; gap:10px }
-header svg,.slot span:last-child,li::before { color: var(--action) }
+header svg,li::before { color: var(--action) }
 header h2 { font-size:19px; font-weight:680 }
-header span,.week label { border:1px solid var(--rule); border-radius:10px }
-header span { margin-left:auto; padding:3px 10px; font-size:13px; color:var(--muted) }
 .week { position:relative; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); column-gap:7px; margin-top:20px }
 .week label {
+  border:1px solid var(--rule); border-radius:10px;
   display:grid; place-items:center; grid-row:1; min-height:42px; font-size:15px;
   cursor:pointer; user-select:none; transition:background .15s, color .15s, border-color .15s;
 }
@@ -135,11 +132,9 @@ input:checked + label + .day-plan { display:block; animation:show-plan .18s ease
 .slot { padding:16px 0; border-block:1px solid var(--rule); gap:14px }
 time { font-size:29px; letter-spacing:-.045em; line-height:1.1; font-weight:700 }
 .slot strong { font-size:15px; font-weight:650 }
-.slot span:last-child,small { margin-left:auto; font-size:13px }
 ol { display:grid; grid-auto-rows:1fr; min-height:180px; padding:10px 0 0; counter-reset:task }
 li { font-size:14px; min-height:34px; counter-increment:task }
 li::before { content:counter(task,decimal-leading-zero); font:500 13px var(--vp-font-family-mono) }
-small { color:var(--muted) }
 @media(max-width:959px) {
   .schedule-example { padding:18px 18px 15px; border-radius:20px }
   .week,.day-plan { margin-top:14px }

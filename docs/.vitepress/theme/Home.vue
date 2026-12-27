@@ -2,8 +2,6 @@
 import { onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { ArrowRight, CalendarDays, Download, Monitor, Server } from '@lucide/vue'
-import { desktopVersion } from '../../../lib/desktop.mjs'
-import pinned from '../../../data/desktop.json'
 import { version } from '../../../data/calendar.json'
 import WeeklyExample from './components/WeeklyExample.vue'
 import DesktopDownload from './components/DesktopDownload.vue'
@@ -31,25 +29,21 @@ async function copyLink() {
         <div class="hero-copy">
           <p class="edition">异环<span>国服云游戏助手</span></p>
           <h1 id="hero-title">收菜、清体力，<br><span>到点自动跑。</span></h1>
-          <p class="benefit">早上领邮件、派物流，周末打周本。<br>在电脑或 NAS 上排好一周就行。</p>
+          <p class="benefit">在电脑或 NAS 上排好一周的日常。</p>
           <div class="hero-actions">
             <a class="primary desktop-action" href="#download"><Download :size="19" aria-hidden="true"/>下载桌面版</a>
             <button v-if="client" class="primary phone-action" type="button" @click="copyLink">复制电脑下载页链接</button>
             <a v-else class="primary phone-action" :href="withBase('/guide/desktop.html')">电脑下载页链接</a>
             <a class="nas-link" :href="withBase('/guide/docker.html#start')">NAS 部署指南<ArrowRight :size="19" aria-hidden="true"/></a>
           </div>
-          <div class="hero-meta">
-            <p class="desktop-meta">{{ desktopVersion(pinned) }}　·　Windows / macOS / Linux</p>
-            <div class="phone-meta" role="status">
-              <template v-if="copyState === 'manual'">
-                <label>手动复制链接，或<a :href="withBase('/guide/desktop.html')">打开下载页</a>
-                  <input readonly :value="desktopPage" aria-label="电脑下载页链接" @focus="$event.target.select()">
-                </label>
-              </template>
-              <template v-else-if="copyState === 'copied'">链接已复制，发到电脑上就能下载。</template>
-              <template v-else-if="client">电脑装好后，手机也能管日常。</template>
-              <template v-else>长按复制链接，发到电脑上下载。</template>
-            </div>
+          <div class="phone-meta" role="status">
+            <template v-if="copyState === 'manual'">
+              <label>手动复制链接，或<a :href="withBase('/guide/desktop.html')">打开下载页</a>
+                <input readonly :value="desktopPage" aria-label="电脑下载页链接" @focus="$event.target.select()">
+              </label>
+            </template>
+            <template v-else-if="copyState === 'copied'">已复制，发到电脑上下载。</template>
+            <template v-else-if="!client">长按复制链接，发到电脑上下载。</template>
           </div>
           <div class="home-tools">
             <a :href="withBase('/presets/')">日常方案</a>
@@ -69,13 +63,13 @@ async function copyLink() {
       <a class="device surface lift" :href="withBase('/guide/desktop.html#tray')">
         <Monitor aria-hidden="true"/>
         <h2>在电脑上跑</h2>
-        <p>关窗口后留在托盘，电脑休眠时暂停。</p>
+        <p>关窗后留在托盘，电脑休眠时暂停。</p>
         <strong>设置开机自启 <ArrowRight :size="17" aria-hidden="true"/></strong>
       </a>
       <a class="device surface lift" :href="withBase('/guide/docker.html#start')">
         <Server aria-hidden="true"/>
-        <h2>交给常开的 NAS</h2>
-        <p>电脑关机也能按时跑，用手机就能改排班。</p>
+        <h2>在 NAS 上跑</h2>
+        <p>电脑关机也能跑，手机可在局域网改排班。</p>
         <strong>复制 Compose 配置 <ArrowRight :size="17" aria-hidden="true"/></strong>
       </a>
     </section>
@@ -108,7 +102,7 @@ async function copyLink() {
   letter-spacing:-.025em;
 }
 .hero-copy h1 span { color:var(--action) }
-.benefit,.hero-meta,.device p { color:var(--vp-c-text-2) }
+.benefit,.phone-meta,.device p { color:var(--vp-c-text-2) }
 .benefit { font-size:17px; line-height:1.95 }
 .hero-actions { display:flex; flex-wrap:wrap; gap:16px; margin-top:30px }
 .hero-actions a,.hero-actions button {
@@ -127,8 +121,7 @@ async function copyLink() {
 .hero-actions .primary { color:var(--on-action); background:var(--action) }
 .hero-actions .nas-link { border-color:var(--vp-c-divider) }
 .hero-actions :active { transform:scale(.985); transition-duration:80ms }
-.hero-meta { margin-top:22px; font-size:14px; line-height:1.9 }
-.home-tools { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:12px; font-size:14px; color:var(--action) }
+.home-tools { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:20px; font-size:14px; color:var(--action) }
 .home-tools a { display:flex; align-items:center; gap:6px; font-weight:600; min-height:32px }
 .home-tools a:hover { text-decoration:underline; text-underline-offset:4px }
 .hero-actions .phone-action,.phone-meta { display:none }
@@ -156,14 +149,15 @@ async function copyLink() {
   .benefit { font-size:15px }
   .hero-actions { gap:10px; margin-top:22px }
   .hero-actions a,.hero-actions button { font-size:14px; gap:6px; min-height:46px; padding:9px 13px }
-  .hero-meta { font-size:13px; margin-top:15px }
   .device { padding:22px }
   .home-section { margin-top:60px }
 }
 @media(max-width:680px), (hover:none) and (pointer:coarse) {
-  .hero-actions .desktop-action,.desktop-meta { display:none }
+  .hero-actions .desktop-action { display:none }
   .hero-actions .phone-action { display:flex; flex:1 }
-  .phone-meta { display:block }
+  .phone-meta { display:block; font-size:13px; line-height:1.9 }
+  .phone-meta:not(:empty) { margin-top:12px }
+  .home-tools { margin-top:14px }
   .phone-meta input { display:block; padding:8px; background:var(--paper); border:1px solid var(--vp-c-divider); border-radius:8px; font-size:16px; width:100%; color:var(--vp-c-text-1) }
 }
 @media(max-width:680px) {

@@ -12,8 +12,10 @@ const rows = Object.entries(timings).map(([kind,t]) => ({
 
 <template>
   <section aria-labelledby="timings">
-    <h2 id="timings">模块耗时与频率 <small>单位为分钟</small></h2>
-    <p>家用 PC 为 balanced 档估算，NAS 为 80 条 low_cpu 运行记录的中位数。官网检查约 2.4 秒，计费时长为 0。</p>
+    <header>
+      <h2 id="timings">模块耗时（分钟）</h2>
+      <a :href="withBase('/guide/login.html#trial')">用临时清单试跑 →</a>
+    </header>
     <div class="surface">
       <table>
         <thead>
@@ -45,18 +47,14 @@ const rows = Object.entries(timings).map(([kind,t]) => ({
         </tbody>
       </table>
     </div>
-    <p>普通本优先双倍，预算上限 180 体，实际常用 160–180 体。周本 3 次合计约多 3 分钟。家具含周常玛门，锄大地 v2 按警车版一圈算。</p>
-    <p>赠礼会消耗库存，呗果会公开发帖。首次用<a :href="withBase('/guide/login.html#trial')">临时清单试跑</a>，再按实际耗时和活跃度调整。</p>
   </section>
 </template>
 
 <style scoped>
-section { margin-top:24px }
+section { margin-top:26px }
+header { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
 h2 { font-size:19px; font-weight:670 }
-small,p { font-size:13px; color:var(--vp-c-text-2); line-height:1.75; font-weight:400 }
-small { margin-left:7px }
-p { margin-top:5px }
-a { color:var(--vp-c-brand-1); font-weight:600 }
+a { font-size:14px; color:var(--vp-c-brand-1); font-weight:600 }
 a:hover { text-decoration:underline }
 .surface { padding:4px 22px 6px; margin:12px 0 10px }
 table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:13px; text-align:left }
@@ -82,7 +80,7 @@ tbody th { font-size:14px; font-weight:550; padding:7px 0 }
 @media(max-width:680px) {
   section { margin-top:18px }
   h2 { font-size:18px }
-  small,p { font-size:12px }
+  a { font-size:12px }
   .surface { padding:2px 10px 4px; margin:9px 0 }
   .wide,.time div { display:none }
   .narrow { display:revert }
