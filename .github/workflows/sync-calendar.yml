@@ -1,0 +1,48 @@
+name: 同步国服活动日历
+on:
+  schedule:
+    - cron: '0 1,13 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-calendar-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CATALOG_EXTENDED: '0'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm run calendar:sync
+      - name: 单测、校验数据及双站生产构建
+        run: |
+          npm run build
+          npm run build:pages
+          diff -r dist/nas/downloads dist/pages/downloads
+          git diff --check
+      - name: 仅提交日历变更并通知 Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/calendar.json; then exit 0; fi
+          git add -- data/calendar.json docs/public/downloads/calendar.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore: 同步国服活动日历'
+          gh auth setup-git
+          git push origin HEAD:main
+          # GITHUB_TOKEN pushes reach Netlify's Git integration but do not start push workflows.
+          gh workflow run pages.yml --ref main

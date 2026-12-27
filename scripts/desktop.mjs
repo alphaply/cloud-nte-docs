@@ -4,6 +4,7 @@ import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { downloadRoot, findDesktopRelease, releasesApi, validDesktopPin } from '../lib/desktop.mjs'
 import pinned from '../data/desktop.json' with { type: 'json' }
+import current from '../data/release.json' with { type: 'json' }
 
 const indexName = 'desktop-latest.json'
 const sumsName = 'desktop-SHA256SUMS.txt'
@@ -56,15 +57,16 @@ if (fileURLToPath(import.meta.url) === process.argv[1]) {
   const response = await fetch(releasesApi, { redirect: 'error', signal: AbortSignal.timeout(15000) })
   if (!response.ok) throw Error('GitHub Release 查询失败 ' + response.status)
   const rows = await response.json()
-  const candidate = findDesktopRelease(rows, pinned)
+  const candidate = findDesktopRelease(rows.filter(r => r.tag_name === current.version), pinned)
   if (candidate) {
     const row = rows.find(r => r.tag_name === candidate.tag)
     const root = downloadRoot(candidate.tag)
     const [index, sums] = await Promise.all([readMetadata(root, indexName), readMetadata(root, sumsName)])
     const release = pinDesktopRelease(row, index, sums)
+    assert.equal(release.commit,current.sha,'正式版提交与下载清单不符')
     writeFileSync(new URL('../data/desktop.json', import.meta.url), JSON.stringify(release, null, 2) + '\n')
     console.log(release.tag, release.commit, release.files.length, '个安装包，直链和 SHA-256 已核对并保存')
   } else {
-    console.log('最近十个版本没有合适的桌面包，保留原记录。')
+    console.log('未找到指定正式版的完整桌面包，保留原记录。')
   }
 }

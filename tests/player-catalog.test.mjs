@@ -31,7 +31,7 @@ test('legacy is the explicit default, switching mode changes the batch and never
   const versions = new Set()
   for (const extended of [false, true]) {
     const output = extended ? snapshot({ extended }) : snapshot()
-    assert.equal(output.size, 7)
+    assert.equal(output.size, 10)
     assert.equal([...output.keys()].at(-1), 'downloads/manifest.json')
     const manifest = verify(file => output.get(file), { extended })
     assert.throws(() => verify(file => output.get(file), { extended: !extended }))

@@ -29,7 +29,7 @@ test('public downloads are self-contained and return to four keys after a previe
 
 test('schema 1 stays separate from the full roster; check final UTF-8 bytes and detect changed and truncated payloads', () => {
   const files = snapshot()
-  assert.equal(files.size,7)
+  assert.equal(files.size,10)
   verify(file => files.get(file))
   const data = JSON.parse(files.get('downloads/profiles-v2.json'))
   assert.equal(data.profiles.length,profiles.length)
@@ -47,8 +47,8 @@ test('select by attribute, role and rarity together; both advanced reactions use
   assert.deepEqual(profiles.filter(p => matches(p,{element:'光',rarity:'A',role:'sustain'})).map(p => p.character),['埃德嘉'])
   const result = compose(team('明音凛','异能者·零','曳尔沐','伊洛伊'))
   assert.deepEqual(result.reactions.map(r => r.name),['创生','延滞','盈蓄'])
-  assert.deepEqual(result.timeline.map(p => p.character),['伊洛伊','曳尔沐','异能者·零','明音凛'])
-  assert.deepEqual(result.timeline.map(p => [p.start,p.end]),[[0,4],[4,8.5],[8.5,12.5],[12.5,20.5]])
+  assert.deepEqual(result.timeline.map(p => p.character),['曳尔沐','伊洛伊','异能者·零','明音凛'])
+  assert.deepEqual(result.timeline.map(p => [p.start,p.end]),[[0,5],[5,9],[9,13],[13,21]])
   assert.equal(result.pack.profiles[0].role,'support')
   assert(!('burst_macro' in result.pack.profiles[0]))
   assert.deepEqual(compose(team('阿德勒','黑羽','早雾','安魂曲')).reactions.map(r => r.name),['浊燃','黯星','失谐'])

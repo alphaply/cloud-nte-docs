@@ -2,7 +2,7 @@
 
 [官网与使用手册（Netlify）](https://cloudnte.netlify.app/) · [配队模拟器](https://cloudnte.netlify.app/strategies/builder.html) · [助手仓库](https://github.com/alphaply/cloud-nte-script) · [远端清单](https://cloudnte.netlify.app/downloads/manifest.json) · [备用站（GitHub Pages）](https://alphaply.github.io/cloud-nte-docs/)
 
-非官方静态指南。个人电脑看[桌面安装](docs/guide/desktop.md)，常开设备看 [NAS / Docker](docs/guide/docker.md)。站点维护 27 位角色、六系环合、分服兑换码、旧版队伍方案、推荐预设和公告。配队和备份合并均在浏览器本地完成。实机标记只对应原基础参数，社区策略、主副输出变体和时间轴不是实测伤害排名。
+非官方静态指南。个人电脑看[桌面安装](docs/guide/desktop.md)，常开设备看 [NAS / Docker](docs/guide/docker.md)。站点维护 [27 位角色的 0+1 自动轴](docs/strategies/index.md)、六系环合、[活动日历](docs/calendar/index.md)、分服兑换码、旧版队伍方案、推荐预设和公告。配队和备份合并均在浏览器本地完成。实机标记只对应原基础参数，分段窗口需要实战复核。
 
 ## 本地维护
 
@@ -11,9 +11,10 @@
 | 命令 | 用途 |
 | --- | --- |
 | `npm test` 或 `npm run check` | 单测、桌面附件、角色与别名、反应、兑换码、预设和公告校验 |
-| `npm run build` | 构建 `dist/nas`，导出七份目录 JSON，检查页面、站内链接和安装包禁入规则 |
+| `npm run build` | 构建 `dist/nas`，导出十份 JSON，检查页面、站内链接和安装包禁入规则 |
 | `npm run build:pages` | 构建 `dist/pages`，默认前缀 `/cloud-nte-docs/`，可设 `DOCS_BASE` |
-| `npm run catalog:public` | 从 `data/` 重新生成并校验 `docs/public/downloads/` 下六份内容与清单。开发、构建命令都会先运行 |
+| `npm run catalog:public` | 生成并校验 `docs/public/downloads/` 下六份目录内容、三份独立数据与清单。开发、构建命令都会先运行 |
+| `npm run calendar:sync -- --dry-run` | 联网检查日历。去掉 `--dry-run` 后仅在校验通过且内容改变时更新源文件 |
 | `npm run catalog:verify` | 重读对应构建目录，验证版本、时间、条数、UTF-8 长度与 SHA-256 |
 | `npm run profiles:check -- ../cloud-nte-script` | 用含 `PresetsCatalog` 和 `NoticesCatalog` 的助手源码和虚拟环境复核。可追加 `dist/pages` 或设置 `PYTHON` |
 | `npm run profiles:check -- ../cloud-nte-script-v0.1.5.9 dist/nas --legacy-nas` | 再用旧版源码核对默认四键清单、下载代理与模拟器导出。旧版缺少预设和公告模型，仍需执行上一行的新版检查 |
@@ -24,11 +25,26 @@
 
 1. 对照技能页面，补 [图鉴](data/characters.json) 与 [调优](data/profiles.json)。`slug` 用小写 ASCII，页面按 `[slug].paths.js` 自动生成。主输出需有 `as_sub_dps`。新角色使用 `community`，新动作必须等助手支持后再用。`legacy_roles` 和 `version` 只描述旧版内置队伍，不限制 v2 名单。
 2. 维护[环合](data/synergies.json)、[分服兑换码](data/codes.json)和[旧方案](data/teams.json)。保留原始大小写、HTTPS 出处、查阅日期与带时区的截止时间，未知填 `null`。`checked` 仅表示公开资料已核对，账号领取状态不进仓库。
-3. 修改[推荐预设](data/presets.json)或[公告](data/notices.json)后，一并更新 [release.json](data/release.json) 的 `updated_at`。助手换版时核对正式标签、提交、日期和公开 Compose。跑两种构建并提交默认模式生成的整批七份公开 JSON。CI 不抓取助手仓库，本地可用新版助手工作树做契约验证。
+3. 修改[推荐预设](data/presets.json)或[公告](data/notices.json)后，一并更新 [release.json](data/release.json) 的 `updated_at`。助手换版时核对正式标签、提交、日期和公开 Compose。跑两种构建并提交默认模式生成的公开 JSON。CI 不抓取助手仓库，本地可用新版助手工作树做契约验证。
+
+### 0+1 角色建档
+
+按[建档规范](docs/strategies/authoring.md)核对首发日期、基础调优、自动出招和参考队伍。参考[本期复核记录](design/combat-kits-audit.md)。在 [combat-kits.json](data/combat-kits.json) 编排主副轴，基础时间与定位来自 [profiles.json](data/profiles.json)。[Schema](schemas/combat-kits.schema.json) 用于合并后的引擎记录。只接受按键、间隔、窗口与通常的就绪判定，不允许技能取色。
+
+V2 客户端使用严格的额外字段校验。构建器将每步动作和毫秒参数投影到旧协议允许的标签，并反向解码逐项比对。独立的 `downloads/kits/profiles-v2.json` 提供完整对象，`downloads/combat-kits.json` 可直接作为引擎离线资源。固定路径的 `downloads/profiles-v2.json` 仍能用原版模型解析。新版客户端接入独立文件时应校验批次和数据模型，失败沿用本地档案。使用 `profiles:check` 可比较 1 至 4 人的模拟器导出、开场顺序及环合。
+
+### 国服活动日历
+
+[定时任务](.github/workflows/sync-calendar.yml) 每天北京时间 09:00、21:00 运行，也支持在 main 手动触发。[采集器](lib/calendar-sync.mjs) 用[国服图鉴](https://nte-codex.cloud.run/api/codex)定位版本公告，再从[官网](https://yh.wanmei.com/main.html)的公告列表读取当期维护、活动和前瞻正文。以官网活动段落为准，和图鉴核对版本与 S 级卡池。更新后的开服时间采用预计维护结束时刻，延迟开服以游戏为准。
+
+- [手工配置](data/calendar-manual.json) 维护同名活动的模块绑定、周期锚点与高优先级完整事件。相同 `kind` 和 `name` 的手工事件最后合并。每周一 05:00 重置周本，轨外之境按已知赛期每 14 天推算，未知赛期不借用上一期名称。
+- [日历](data/calendar.json) 使用带时区的北京时间。公告截止分钟包括在内。用 `lib/calendar.mjs` 根据当前时间计算状态与剩余时间，避免倒计时引发无意义的定时提交。只在内容改变时刷新 `updated_at`。导出到 `downloads/calendar.json`，不改变战斗与兑换码批次。
+- 对明确标注「兑换码」或「礼包码」的完整字母数字串去重，排除已收录的国服码。新线索仅保存在 `code_candidates`。人工核对区服、来源和期限后再写入 `data/codes.json`。
+- 上游失败、空数据、[Schema](schemas/calendar.schema.json) 不符、时间倒置、卡池冲突或丢失未到期活动时，任务报错退出，原文件保持不变。只有单测、双站构建和目录比对全部通过，工作流才提交日历源与导出文件。Netlify 由 Git 集成构建。因 [GitHub 的令牌触发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)，推送后显式触发 Pages 工作流。仓库需允许 Actions 写入 main 并触发工作流。
 
 ### 四键兼容与六键灰度
 
-**默认 `CATALOG_EXTENDED=0`。共享站点和旧 NAS 继续使用四键清单。** `v0.1.5.9` 及更早版本会在读取最低版本之前拒绝未知键，不能靠调高 `min_app_version` 解决。站点总是生成六份内容，最后生成 `downloads/manifest.json`。`downloads/updater/mirrors.json` 使用独立协议，不在七份文件中。
+**默认 `CATALOG_EXTENDED=0`。共享站点和旧 NAS 继续使用四键清单。** `v0.1.5.9` 及更早版本会在读取最低版本之前拒绝未知键，不能靠调高 `min_app_version` 解决。站点生成六份目录内容与三份独立数据，最后生成 `downloads/manifest.json`。更新器代理 `downloads/updater/mirrors.json` 另行维护。
 
 | 清单模式 | `files` 键 | 客户端行为 |
 | --- | --- | --- |
@@ -80,7 +96,7 @@ diff -r dist/nas/downloads dist/pages/downloads
 
 安装包仅托管于助手的 [GitHub Releases](https://github.com/alphaply/cloud-nte-script/releases)。**不要把安装包放进本仓库、Netlify 或静态站。** 正式发包后运行 `npm run desktop:sync`，复核并提交 [desktop.json](data/desktop.json)。这样即使 GitHub API 在国内不可用，下载页也能用站内元数据拼出直链和[国内镜像](docs/public/downloads/updater/mirrors.json)地址。开关 `CATALOG_EXTENDED` 不影响下载。
 
-脚本标签和桌面版本独立。优先正式 `v*`，其次仅接受与包版本一致的 `desktop-vX.Y.Z-preview.N` 桌面预发布。下载区展示安装包版本（如 `v1.0.0`），下载和更多格式的链接保留完整的原始发布标签。同步时要求 Windows EXE、中英文 MSI、两种 Mac 架构的 DMG 和应用 ZIP、Linux AppImage 和 DEB 齐全。若发布格式改变，先更新 `lib/desktop.mjs` 和测试。校验失败保留原记录。
+桌面入口固定到 [v1.0.0 正式版](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.0)。`desktop:sync` 只接收 `data/release.json` 指定的标签和提交。Windows EXE、中英文 MSI、两种 Mac 架构的 DMG 和应用 ZIP、Linux AppImage 和 DEB 必须齐全。`release.json` 另存预构建 ZIP 的直链、长度与 SHA-256。校验失败保留原记录。
 
 下载区直接使用已核对的附件，不在浏览器里查询发布列表。国内加速使用[公开代理清单](docs/public/downloads/updater/mirrors.json)的第一项，GitHub 直连始终保留。更新器使用同一份清单。变更节点时请核对发布附件、校验清单和脚本更新元数据。
 

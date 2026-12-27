@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "region", "updated_at", "version", "events", "cycles", "code_candidates"],
+  "properties": {
+    "schema": { "const": 1 },
+    "region": { "const": "cn" },
+    "updated_at": { "$ref": "#/definitions/time" },
+    "version": {
+      "type": "object", "additionalProperties": false,
+      "required": ["number", "name", "start_at", "end_at", "source"],
+      "properties": {
+        "number": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+        "name": { "$ref": "#/definitions/name" },
+        "start_at": { "$ref": "#/definitions/time" },
+        "end_at": { "$ref": "#/definitions/time" },
+        "source": { "$ref": "#/definitions/announcement" }
+      }
+    },
+    "events": {
+      "type": "array", "minItems": 1, "maxItems": 200,
+      "items": { "$ref": "#/definitions/event" }
+    },
+    "cycles": {
+      "type": "array", "minItems": 1, "maxItems": 20,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "anchor", "period_days", "module", "source"],
+        "properties": {
+          "name": { "$ref": "#/definitions/name" },
+          "anchor": { "$ref": "#/definitions/time" },
+          "period_days": { "type": "integer", "minimum": 1, "maximum": 90 },
+          "first_name": { "$ref": "#/definitions/name" },
+          "first_season": { "type": "integer", "minimum": 1 },
+          "module": { "$ref": "#/definitions/module" },
+          "source": { "type": "string", "pattern": "^https://(www\\.ntestation\\.com|ntegame\\.net)/[^\\s]+$" }
+        }
+      }
+    },
+    "code_candidates": {
+      "type": "array", "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["code", "source"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{6,24}$" },
+          "source": { "$ref": "#/definitions/announcement" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "announcement": { "type": "string", "pattern": "^https://yh\\.wanmei\\.com/news/(gamebroad|gameevent)/[0-9]{8}/[0-9]+\\.html$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[^<>\\s][^<>\\r\\n]*$" },
+    "time": { "type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\+08:00$" },
+    "module": { "enum": ["anomaly_chess", "trackless_realm", "stamina", "volleyball", "bagel", "city_vitality", null] },
+    "event": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "kind", "start_at", "end_at", "source", "module"],
+      "properties": {
+        "name": { "$ref": "#/definitions/name" },
+        "kind": { "enum": ["event", "character", "weapon"] },
+        "rerun": { "type": "boolean" },
+        "start_at": { "$ref": "#/definitions/time" },
+        "end_at": { "$ref": "#/definitions/time" },
+        "module": { "$ref": "#/definitions/module" },
+        "source": { "$ref": "#/definitions/announcement" }
+      }
+    }
+  }
+}

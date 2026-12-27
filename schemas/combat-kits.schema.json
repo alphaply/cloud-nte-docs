@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array", "minItems": 1, "maxItems": 100,
+  "items": {
+    "type": "object", "additionalProperties": false,
+    "required": ["character", "codex_id", "element", "role", "priority", "field_seconds", "mechanism", "moves"],
+    "properties": {
+      "character": { "type": "string", "minLength": 1, "maxLength": 40 },
+      "codex_id": { "type": "string", "pattern": "^[a-z-]+$" },
+      "element": { "enum": ["光", "灵", "咒", "暗", "魂", "相"] },
+      "role": { "enum": ["sustain", "buffer", "support", "sub_dps", "main_dps", "balanced"] },
+      "priority": { "type": "integer", "minimum": 0, "maximum": 100 },
+      "field_seconds": { "type": "number", "minimum": 0.5, "maximum": 30 },
+      "mechanism": { "type": "string", "minLength": 1, "maxLength": 150 },
+      "e_hold_seconds": { "type": "number", "minimum": 0.01, "maximum": 2 },
+      "q_hold_seconds": { "type": "number", "minimum": 0.01, "maximum": 2 },
+      "e_settle_seconds": { "type": "number", "minimum": 0.1, "maximum": 5 },
+      "q_settle_seconds": { "type": "number", "minimum": 0.1, "maximum": 8 },
+      "ultimate_lock_seconds": { "type": "number", "minimum": 0.5, "maximum": 60 },
+      "cooldown_recheck_seconds": { "type": "number", "minimum": 1, "maximum": 30 },
+      "quick_swap_after_skills": { "type": "boolean" },
+      "setup": { "type": "boolean" },
+      "skill_order": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "enum": ["e", "q"] } },
+      "moves": { "$ref": "#/definitions/sequence" },
+      "sub_moves": { "$ref": "#/definitions/sequence" }
+    }
+  },
+  "definitions": {
+    "sequence": {
+      "type": "array", "minItems": 1, "maxItems": 32,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["action", "label"],
+        "properties": {
+          "action": { "enum": ["a", "heavy", "e", "q", "follow_q"] },
+          "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "count": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "hold_ms": { "type": "integer", "minimum": 10, "maximum": 2000 },
+          "minimum": { "type": "number", "minimum": 0, "maximum": 16 },
+          "timeout": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+          "protect": { "type": "number", "minimum": 0, "maximum": 25 },
+          "stance": { "type": "number", "minimum": 0, "maximum": 20 },
+          "q_min": { "type": "number", "minimum": 0, "maximum": 20 },
+          "q_max": { "type": "number", "exclusiveMinimum": 0, "maximum": 25 },
+          "from_e": { "const": true },
+          "after_q": { "const": true },
+          "required": { "const": true },
+          "when_q_dark": { "const": true }
+        }
+      }
+    }
+  }
+}

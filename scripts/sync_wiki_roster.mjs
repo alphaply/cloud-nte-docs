@@ -30,12 +30,13 @@ for (const card of cards) {
   drafts.set(name, {
     source: `${base}/${encodeURIComponent(card.link)}`, position,
     skills: Array.from(source.matchAll(/^===(变轨技能|极轨终结)[：:]([^=\n]+)===/gm), m => m[2]),
-    character: { name, slug:'', rarity:card.rare, element:card.class, arc:card.arc, tip:'', detail:'', check:'' },
+    character: { name, slug:'', rarity:card.rare, element:card.class, arc:card.arc, tip:'', detail:'', check:'', partners:[] },
+    kit: { character:name, element:card.class, codex_id:'', mechanism:'', moves:[] },
     profile: { character:name, role, verified:'community', tags:[], aliases:[], ocr_fixes:[], is_protagonist:name === '异能者·零',
       skill_order:['e','q'], field_seconds:4, priority:10, burst_seconds:0, ultimate_lock_seconds:3, cooldown_recheck_seconds:4,
       enhanced_e_after_q:false, repeat_e_during_burst:false, e_settle_seconds:.35, q_settle_seconds:.7,
-      e_hold_seconds:.06, q_hold_seconds:.06, mechanics:{}, e_mode:'tap', q_mode:'tap', heavy_attack:null, jump_attack:false,
-      quick_swap_after_skills:false, prefer_reaction_entry:false, burst_macro:[],
+      e_hold_seconds:.06, q_hold_seconds:.06, mechanics:{}, e_mode:'tap', q_mode:'tap', jump_attack:false,
+      quick_swap_after_skills:false, prefer_reaction_entry:false,
       role_variants:role === 'main_dps' ? {as_sub_dps:{field_seconds:3,quick_swap_after_skills:true}} : {} }
   })
 }

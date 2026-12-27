@@ -17,10 +17,13 @@
     "wiki:sync": "node scripts/sync_wiki_roster.mjs",
     "desktop:sync": "node scripts/desktop.mjs",
     "catalog:public": "node scripts/catalog.mjs --public",
-    "catalog:verify": "node scripts/catalog.mjs --verify"
+    "catalog:verify": "node scripts/catalog.mjs --verify",
+    "calendar:sync": "node scripts/calendar.mjs"
   },
   "devDependencies": {
     "@lucide/vue": "1.91.0",
+    "ajv": "8.17.1",
+    "parse5": "7.3.0",
     "postcss": "8.5.35",
     "vitepress": "1.6.4",
     "vue": "3.5.26"

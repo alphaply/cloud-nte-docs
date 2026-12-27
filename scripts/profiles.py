@@ -16,11 +16,17 @@ from cloud_nte.core.catalog_schema import (
     SynergiesCatalog, to_combat_profile,
 )
 from cloud_nte.planning.combat_profiles import ProfilePack, RoleTuning, builtin_profiles
-from cloud_nte.updater.mirrors import _parse_mirrors_doc
 
-mirrors = json.loads((site / 'downloads/updater/mirrors.json').read_bytes())
-assert mirrors['mirrors'] and _parse_mirrors_doc(mirrors) == mirrors['mirrors']
-print('mirrors.json', *mirrors['mirrors'], 'OK')
+# The v0.1.5.8 client predates the independent updater manifest.
+if (args.repo / 'src/cloud_nte/updater/mirrors.py').is_file():
+    from cloud_nte.updater.mirrors import _parse_mirrors_doc
+
+    mirrors = json.loads((site / 'downloads/updater/mirrors.json').read_bytes())
+    assert mirrors['mirrors'] and _parse_mirrors_doc(mirrors) == mirrors['mirrors']
+    print('mirrors.json', *mirrors['mirrors'], 'OK')
+else:
+    assert args.legacy_nas, 'Missing updater mirror parser'
+    print('No updater mirror parser in this legacy client')
 manifest = RemoteManifest.model_validate_json((site / 'downloads/manifest.json').read_bytes())
 print('manifest.json', manifest.version, 'minimum', manifest.min_app_version)
 models = {
@@ -72,6 +78,38 @@ for key in sorted(models.keys() - manifest.files.keys()):
     assert data.version == manifest.version and data.updated_at == manifest.updated_at
     print(key, len(getattr(data, field)), len(raw), 'unlisted OK')
 examples = json.load(sys.stdin)
-for pack in examples:
-    ProfilePack.model_validate(pack, strict=True)
+for example in examples:
+    ProfilePack.model_validate(example['pack'], strict=True)
 print(len(examples), 'simulator exports verified by ProfilePack')
+
+if (args.repo / 'src/cloud_nte/planning/combat_kits.py').is_file():
+    from cloud_nte.planning.auto_rotation import AutoTeamScheduler
+    from cloud_nte.planning.combat_kits import CombatKit
+
+    raw_kits = json.loads((site / 'downloads/combat-kits.json').read_bytes())
+    extended = json.loads((site / 'downloads/kits/profiles-v2.json').read_bytes())
+    assert extended['baseline'] == '0+1' and extended['version'] == manifest.version
+    by_name = {k['character']: k for k in raw_kits}
+    assert len(raw_kits) == len(extended['profiles']) == manifest.files['profiles_v2'].count
+    for profile in extended['profiles']:
+        name = profile['character']
+        assert profile['combat_kit'] == by_name[name]
+        original = base[name].model_dump() if name in base else {}
+        kit = CombatKit.model_validate({**original, **by_name[name]})
+        assert kit.element == profile['element'] and kit.role == profile['role']
+        assert set(kit.skill_order) <= set(profile['skill_order'])
+    print(len(raw_kits), '0+1 kits verified by CombatKit')
+    synced = ProfilesV2Pack.model_validate_json((site / 'downloads/profiles-v2.json').read_bytes())
+    rules = SynergiesCatalog.model_validate_json((site / 'downloads/synergies.json').read_bytes())
+    for example in examples:
+        names = example['names']
+        plan = AutoTeamScheduler.plan_team(
+            names, v2_profiles=synced, synergies=rules, preferred_main_dps=example.get('primary')
+        )
+        assert all(p.source == 'remote' for p in plan.slot_plans)
+        expected = [p['character'] for p in example['pack']['profiles']]
+        assert [names[slot - 1] for slot in plan.opening_order] == expected, names
+        assert plan.active_reactions == example['reactions'], names
+    unknown = AutoTeamScheduler.plan_team(['未建档角色'], v2_profiles=synced, synergies=rules)
+    assert unknown.slot_plans[0].source == 'generic'
+    print(len(examples), 'opening orders, reactions and generic fallback verified by AutoTeamScheduler')

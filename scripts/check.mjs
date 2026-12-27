@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { isTime, validateCodes } from '../lib/codes.mjs'
 import { repository, validDesktopPin } from '../lib/desktop.mjs'
 import { prepareTeam, toLegacy, tuningFields, validatePack } from '../lib/pack.mjs'
-import { builtin, profiles, roleName } from '../lib/roster.mjs'
+import { builtin, compose, profiles, roleName } from '../lib/roster.mjs'
 import { catalogOptions, snapshot, verify } from './catalog.mjs'
 import people from '../data/characters.json' with { type: 'json' }
 import avatars from '../data/character-avatars.json' with { type: 'json' }
@@ -15,6 +15,8 @@ import mirrors from '../docs/public/downloads/updater/mirrors.json' with { type:
 import codes from '../data/codes.json' with { type: 'json' }
 import teams from '../data/teams.json' with { type: 'json' }
 import rules from '../data/synergies.json' with { type: 'json' }
+import calendar from '../data/calendar.json' with { type: 'json' }
+import manual from '../data/calendar-manual.json' with { type: 'json' }
 
 const text = (value,max) => typeof value === 'string' && value.trim() && [...value].length <= max
 const exactKeys = (object, keys) => assert.deepEqual(Object.keys(object).sort(), keys.toSorted())
@@ -26,6 +28,13 @@ assert.match(release.sha,/^[0-9a-f]{40}$/)
 assert(isTime(release.updated_at))
 assert.equal(release.repo, repository)
 assert(validDesktopPin(desktop), '桌面安装包、直链或校验值不完整')
+assert.equal(release.version, 'v1.0.0')
+assert.equal(desktop.tag, release.version)
+assert.equal(desktop.commit, release.sha)
+assert.equal(release.prebuilt.name, 'cloud-nte-script-' + release.version + '-prebuilt.zip')
+assert.equal(release.prebuilt.url, repository + '/releases/download/' + release.version + '/' + release.prebuilt.name)
+assert(Number.isSafeInteger(release.prebuilt.size) && release.prebuilt.size > 0)
+assert.match(release.prebuilt.sha256,/^[a-f0-9]{64}$/)
 assert.equal(mirrors.schema_version, 1)
 assert(isTime(mirrors.updated_at))
 assert(Array.isArray(mirrors.mirrors) && mirrors.mirrors.length > 0)
@@ -36,6 +45,13 @@ for (const prefix of mirrors.mirrors) {
   assert(url.protocol === 'https:' && prefix === url.origin + '/', '镜像须为 HTTPS 站点根地址')
 }
 validateCodes(codes)
+assert.deepEqual(calendar.cycles, manual.cycles, '周期节点与人工配置不符，请重跑 calendar:sync')
+for (const item of manual.events) assert.deepEqual(calendar.events.find(e => e.kind === item.kind && e.name === item.name), item)
+for (const event of calendar.events) {
+  if (event.kind === 'event' && !manual.events.some(e => e.kind === event.kind && e.name === event.name)) {
+    assert.equal(event.module,manual.bindings[event.name] ?? null,'活动模块绑定不符 ' + event.name)
+  }
+}
 exactKeys(rules,['element_ring','element_color_map','reactions','team_rules'])
 assert.deepEqual(rules.element_ring,[...'光灵咒暗魂相'])
 assert.deepEqual(rules.element_color_map,{光:'白',灵:'绿',咒:'红',暗:'紫',魂:'蓝',相:'黄'})
@@ -107,7 +123,10 @@ assert.equal(profiles.filter(p => p.is_protagonist).length,1)
 const names = new Map()
 for (const c of people) {
   assert(c.detail.trim() && c.check.trim() && c.tip.trim())
-  assert(!['index','settings','builder'].includes(c.slug))
+  assert(!['index','settings','builder','authoring'].includes(c.slug))
+  assert.equal(c.partners.length,3)
+  const party = [c.slug, ...c.partners].map(id => profiles.find(p => p.id === id))
+  assert(party.every(Boolean) && compose(party).reactions.length, '检查参考队伍 ' + c.name)
 }
 for (const p of profiles) {
   exactKeys(p,[...fields,'character','id','rarity','element','arc','tags','aliases','ocr_fixes','verified','is_protagonist','summary','guide_path','role_variants'])

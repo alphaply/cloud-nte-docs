@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "version": "d959bd73bd1949eacf1c4109dfea69b7cf0526c07021e6f15a9fa2dca31b5352",
-  "updated_at": "2026-12-26T06:03:00Z",
+  "version": "7bfaca44a2cb11016e81957adabc7219a47a270001d0c619553a01c0ad22b39b",
+  "updated_at": "2026-12-27T03:23:32Z",
   "profiles": [
     {
       "id": "yiluoyi",
@@ -34,18 +34,18 @@
       "tags": [
         "heal",
         "team_buff",
-        "summon"
+        "summon",
+        "kit_0_1",
+        "km1_e_p4000",
+        "km2_q_t1800_p3800",
+        "km3_heavy_h710_u2500_q",
+        "km4_a_n1_q"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q"
-      ],
       "role_variants": {
         "as_buffer": {
           "priority": 82,
@@ -55,10 +55,17 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "q",
+        "heavy",
+        "attack"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "灵",
       "arc": "液态",
-      "summary": "点按 E 抬全队血量，再把场地让给输出。",
+      "summary": "点按 E 先治疗全队，Q 开梦境后衔接下落重击。",
       "guide_path": "strategies/yiluoyi.html"
     },
     {
@@ -91,23 +98,17 @@
       ],
       "tags": [
         "damage_share",
-        "heal"
+        "heal",
+        "kit_0_1",
+        "km1_e_p2000",
+        "km2_q_t1250_p5000",
+        "km3_a_n5_m2450_q"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
-      "quick_swap_after_skills": false,
+      "quick_swap_after_skills": true,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q",
-        "attack",
-        "attack",
-        "attack",
-        "attack",
-        "attack"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 6,
@@ -115,10 +116,16 @@
           "priority": 68
         }
       },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "魂",
       "arc": "聚合",
-      "summary": "用 E 标记敌人，Q 回血后跟普攻。",
+      "summary": "E 标记目标，Q 回血后连续普攻追击。",
       "guide_path": "strategies/fadiya.html"
     },
     {
@@ -130,7 +137,7 @@
         "q"
       ],
       "priority": 83,
-      "field_seconds": 4.5,
+      "field_seconds": 5,
       "burst_seconds": 0,
       "ultimate_lock_seconds": 10,
       "cooldown_recheck_seconds": 9,
@@ -153,19 +160,19 @@
       "tags": [
         "instant_cycle",
         "team_buff",
-        "burst"
+        "burst",
+        "kit_0_1",
+        "km1_e_p6000",
+        "km2_e_t1450",
+        "km3_a_n3_m1150",
+        "km4_e_m350_t1250",
+        "km5_q_t1250"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "e",
-        "e",
-        "q"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 6,
@@ -181,10 +188,18 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "e",
+        "attack",
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "光",
       "arc": "固态",
-      "summary": "接续两次 E 加强信号，再用 Q 给全队增益。",
+      "summary": "两次 E 提升信号，接错频普攻和第三次 E，再开 Q。",
       "guide_path": "strategies/yeermu.html"
     },
     {
@@ -192,8 +207,8 @@
       "character": "浔",
       "role": "buffer",
       "skill_order": [
-        "e",
-        "q"
+        "q",
+        "e"
       ],
       "priority": 82,
       "field_seconds": 3,
@@ -217,17 +232,17 @@
       ],
       "tags": [
         "burst",
-        "team_buff"
+        "team_buff",
+        "kit_0_1",
+        "km1_q_p7000",
+        "km2_a_n10_m3200_q",
+        "km3_e_p1000_d"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "skill_order": [
@@ -245,10 +260,16 @@
           ]
         }
       },
+      "burst_macro": [
+        "q",
+        "attack",
+        "e"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "光",
       "arc": "固态",
-      "summary": "先开 E 记录队友招式，时计蓄满再开 Q。",
+      "summary": "Q 可用时先回放，否则尝试 E 记录队友技能。",
       "guide_path": "strategies/xun.html"
     },
     {
@@ -256,8 +277,8 @@
       "character": "早雾",
       "role": "buffer",
       "skill_order": [
-        "e",
-        "q"
+        "q",
+        "e"
       ],
       "priority": 81,
       "field_seconds": 4,
@@ -268,7 +289,7 @@
       "repeat_e_during_burst": false,
       "e_settle_seconds": 0.8,
       "q_settle_seconds": 1.6,
-      "e_hold_seconds": 0.7,
+      "e_hold_seconds": 0.06,
       "q_hold_seconds": 0.06,
       "mechanics": {},
       "is_protagonist": false,
@@ -281,18 +302,16 @@
       ],
       "tags": [
         "control",
-        "team_buff"
+        "team_buff",
+        "kit_0_1",
+        "km1_q_p3000",
+        "km2_e_h60_t2200"
       ],
-      "e_mode": "hold",
+      "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q"
-      ],
       "role_variants": {
         "as_support": {
           "field_seconds": 3,
@@ -301,10 +320,15 @@
           "priority": 84
         }
       },
+      "burst_macro": [
+        "q",
+        "e"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "咒",
       "arc": "气态",
-      "summary": "长按 E 聚怪，再用 Q 压制并提高队友攻击。",
+      "summary": "优先 Q 给队友加攻，短按 E 聚怪后交接。",
       "guide_path": "strategies/zaowu.html"
     },
     {
@@ -322,7 +346,7 @@
       "cooldown_recheck_seconds": 6,
       "enhanced_e_after_q": false,
       "repeat_e_during_burst": false,
-      "e_settle_seconds": 1.1,
+      "e_settle_seconds": 1.15,
       "q_settle_seconds": 1.6,
       "e_hold_seconds": 0.06,
       "q_hold_seconds": 0.06,
@@ -340,18 +364,16 @@
       ],
       "tags": [
         "instant_cycle",
-        "burst"
+        "burst",
+        "kit_0_1",
+        "km1_e_p2800",
+        "km2_q_m1150_t2500"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "e",
-        "q"
-      ],
       "role_variants": {
         "as_main_dps": {
           "priority": 48,
@@ -365,10 +387,15 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "光",
       "arc": "固态",
-      "summary": "接环合入场，E 打完异能炮再用 Q。",
+      "summary": "E 连斩接异能炮，等炮击收尾后再放 Q。",
       "guide_path": "strategies/zero.html"
     },
     {
@@ -401,23 +428,18 @@
       ],
       "tags": [
         "burst",
-        "control"
+        "control",
+        "kit_0_1",
+        "km1_e_p4000",
+        "km2_a_n1",
+        "km3_heavy_h850",
+        "km4_q_t650"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": {
-        "after_attacks": 1,
-        "hold_seconds": 0.85
-      },
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "e",
-        "attack",
-        "heavy",
-        "q"
-      ],
       "role_variants": {
         "as_main_dps": {
           "priority": 46,
@@ -429,10 +451,20 @@
           }
         }
       },
+      "burst_macro": [
+        "e",
+        "attack",
+        "heavy",
+        "q"
+      ],
+      "heavy_attack": {
+        "after_attacks": 1,
+        "hold_seconds": 0.85
+      },
       "rarity": "S",
       "element": "灵",
       "arc": "固态",
-      "summary": "先用 E 拉近敌人，长按普攻连续射击。",
+      "summary": "E 聚怪并补子弹，长按连射后用 Q 清算。",
       "guide_path": "strategies/jiuyuan.html"
     },
     {
@@ -464,19 +496,20 @@
         "哈索尓"
       ],
       "tags": [
-        "burst"
+        "burst",
+        "kit_0_1",
+        "km1_e_p2000",
+        "km2_q_t1600_p5000",
+        "km3_e_t2000_q",
+        "km4_e_t1050_q",
+        "km5_e_t1050_q",
+        "km6_e_t1050_q"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
-      "quick_swap_after_skills": false,
+      "quick_swap_after_skills": true,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "e",
-        "q",
-        "e"
-      ],
       "role_variants": {
         "as_main_dps": {
           "priority": 48,
@@ -489,10 +522,19 @@
           }
         }
       },
+      "burst_macro": [
+        "e",
+        "q",
+        "e",
+        "e",
+        "e",
+        "e"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "相",
       "arc": "等离子",
-      "summary": "E 攒闪送之力，Q 俯冲后再看强化 E。",
+      "summary": "E 攒闪送之力，Q 后连续检查轮转打击。",
       "guide_path": "strategies/hasuoer.html"
     },
     {
@@ -505,7 +547,7 @@
       "priority": 69,
       "field_seconds": 6,
       "burst_seconds": 5,
-      "ultimate_lock_seconds": 15,
+      "ultimate_lock_seconds": 16,
       "cooldown_recheck_seconds": 6,
       "enhanced_e_after_q": false,
       "repeat_e_during_burst": true,
@@ -524,20 +566,17 @@
       ],
       "tags": [
         "burst",
-        "followup"
+        "followup",
+        "kit_0_1",
+        "km1_q_p4000",
+        "km2_a_n5_m2000",
+        "km3_heavy_h510"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "q",
-        "e",
-        "e",
-        "e"
-      ],
       "role_variants": {
         "as_main_dps": {
           "field_seconds": 8,
@@ -548,10 +587,19 @@
           }
         }
       },
+      "burst_macro": [
+        "q",
+        "attack",
+        "heavy"
+      ],
+      "heavy_attack": {
+        "after_attacks": 5,
+        "hold_seconds": 0.51
+      },
       "rarity": "S",
       "element": "灵",
       "arc": "等离子",
-      "summary": "先开 Q 展开共鸣领域，点 E 呼唤队友合击。",
+      "summary": "只用 Q 和普攻积谐频，长按派生掌击。",
       "guide_path": "strategies/lingke.html"
     },
     {
@@ -585,18 +633,17 @@
       ],
       "tags": [
         "burst",
-        "break"
+        "break",
+        "kit_0_1",
+        "km1_heavy_h630_p3600_d",
+        "km2_q_t1100_p2800",
+        "km3_e_t2500"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "q",
-        "e"
-      ],
       "role_variants": {
         "as_main_dps": {
           "priority": 49,
@@ -609,10 +656,16 @@
           }
         }
       },
+      "burst_macro": [
+        "heavy",
+        "q",
+        "e"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "暗",
       "arc": "液态",
-      "summary": "等队友援护叠层，再用 Q 和强化 E 打倾陷。",
+      "summary": "Q 缺能先重击，植入洞察后用 E 接同振。",
       "guide_path": "strategies/dafudier.html"
     },
     {
@@ -645,21 +698,18 @@
         "明音凜"
       ],
       "tags": [
-        "burst"
+        "burst",
+        "kit_0_1",
+        "km1_q_p12000",
+        "km2_e_t2300",
+        "km3_e_m3200_t8500_q",
+        "km4_follow_q_m650_t3100_l4000_u20000"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "q",
-        "e",
-        "attack",
-        "attack",
-        "e"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4,
@@ -674,10 +724,17 @@
           ]
         }
       },
+      "burst_macro": [
+        "q",
+        "e",
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "相",
       "arc": "液态",
-      "summary": "Q 开华彩连段，爆发期反复检查 E。",
+      "summary": "Q 开华彩，先点 E 起势，再接共振和第二段 Q。",
       "guide_path": "strategies/mingyinlin.html"
     },
     {
@@ -710,19 +767,24 @@
       ],
       "tags": [
         "instant_cycle",
-        "team_buff"
+        "team_buff",
+        "kit_0_1",
+        "km1_e_p2000",
+        "km2_q_t1450_p15800",
+        "km3_e_m3000_t5500_q",
+        "km4_e_m1900_t3700_q",
+        "km5_e_m1900_t3700_q",
+        "km6_follow_q_m1250_l4300_u16000",
+        "ks1_e_p2000",
+        "ks2_q_t1450_p15800",
+        "ks3_e_m3000_t5500_q",
+        "ks4_follow_q_m1250_l4300_u16000"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "e",
-        "q",
-        "e"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 6,
@@ -732,14 +794,25 @@
           "burst_macro": [
             "e",
             "q",
-            "e"
-          ]
+            "e",
+            "q"
+          ],
+          "heavy_attack": null
         }
       },
+      "burst_macro": [
+        "e",
+        "q",
+        "e",
+        "e",
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "魂",
       "arc": "气态",
-      "summary": "E 挂失乐羽，Q 变身后检查一次强化 E。",
+      "summary": "先挂失乐羽，再开魔女形态。主输出最多打三轮强化 E。",
       "guide_path": "strategies/heiyu.html"
     },
     {
@@ -771,19 +844,21 @@
         "安魂典"
       ],
       "tags": [
-        "dot"
+        "dot",
+        "kit_0_1",
+        "km1_q_p3800",
+        "km2_e_t3300",
+        "km3_a_n5_m1900",
+        "km4_e_t900",
+        "ks1_q_p3800",
+        "ks2_e_t3300",
+        "ks3_a_n1"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "q",
-        "e",
-        "attack"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4,
@@ -791,17 +866,25 @@
           "burst_seconds": 0,
           "repeat_e_during_burst": false,
           "quick_swap_after_skills": true,
-          "heavy_attack": null,
           "burst_macro": [
             "q",
-            "e"
-          ]
+            "e",
+            "attack"
+          ],
+          "heavy_attack": null
         }
       },
+      "burst_macro": [
+        "q",
+        "e",
+        "attack",
+        "e"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "暗",
       "arc": "液态",
-      "summary": "Q 优先，接 E 挂噩梦后继续普攻。",
+      "summary": "先 Q 后短 E，主输出用五次普攻衔接额外 E。",
       "guide_path": "strategies/anhunqu.html"
     },
     {
@@ -812,15 +895,15 @@
         "e",
         "q"
       ],
-      "priority": 47,
-      "field_seconds": 9,
+      "priority": 54,
+      "field_seconds": 10,
       "burst_seconds": 4,
-      "ultimate_lock_seconds": 10,
+      "ultimate_lock_seconds": 15,
       "cooldown_recheck_seconds": 6,
       "enhanced_e_after_q": false,
       "repeat_e_during_burst": false,
       "e_settle_seconds": 0.5,
-      "q_settle_seconds": 1.6,
+      "q_settle_seconds": 1.25,
       "e_hold_seconds": 0.06,
       "q_hold_seconds": 0.06,
       "mechanics": {},
@@ -834,24 +917,21 @@
       ],
       "tags": [
         "dot",
-        "followup"
+        "followup",
+        "kit_0_1",
+        "km1_a_n1_p3000",
+        "km2_heavy_h590",
+        "km3_e_m500_t2400_p13000_r",
+        "km4_a_n3",
+        "km5_e_m5400_t7900_e_r",
+        "km6_q_t2750_p5500_r",
+        "km7_follow_q_l950_u5500"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": {
-        "after_attacks": 2,
-        "hold_seconds": 0.55
-      },
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "e",
-        "attack",
-        "attack",
-        "heavy",
-        "q"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4.5,
@@ -866,10 +946,23 @@
           ]
         }
       },
+      "burst_macro": [
+        "attack",
+        "heavy",
+        "e",
+        "attack",
+        "e",
+        "q",
+        "q"
+      ],
+      "heavy_attack": {
+        "after_attacks": 1,
+        "hold_seconds": 0.59
+      },
       "rarity": "S",
       "element": "咒",
       "arc": "气态",
-      "summary": "用 E 进入幻境，普攻接长按叠蚀心。",
+      "summary": "普攻接重击入幻境，等「灭」完成后再接双 Q。",
       "guide_path": "strategies/canhong.html"
     },
     {
@@ -901,25 +994,21 @@
         "白蔵"
       ],
       "tags": [
-        "dot"
+        "dot",
+        "kit_0_1",
+        "km1_q_p7000",
+        "km2_a_n3_m1100",
+        "km3_heavy_h600",
+        "km4_e_t1100",
+        "km5_a_n2_m800",
+        "km6_heavy_h600",
+        "km7_e_t900"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": {
-        "after_attacks": 3,
-        "hold_seconds": 0.6
-      },
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "q",
-        "attack",
-        "attack",
-        "attack",
-        "heavy",
-        "e"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4,
@@ -934,10 +1023,23 @@
           ]
         }
       },
+      "burst_macro": [
+        "q",
+        "attack",
+        "heavy",
+        "e",
+        "attack",
+        "heavy",
+        "e"
+      ],
+      "heavy_attack": {
+        "after_attacks": 3,
+        "hold_seconds": 0.6
+      },
       "rarity": "S",
       "element": "咒",
       "arc": "聚合",
-      "summary": "Q 开领域持续伤敌，三段普攻后长按接 E。",
+      "summary": "Q 开领域，三次普攻接纵向咒令，再补横向咒令。",
       "guide_path": "strategies/baizang.html"
     },
     {
@@ -952,7 +1054,7 @@
       "field_seconds": 9,
       "burst_seconds": 7,
       "ultimate_lock_seconds": 10,
-      "cooldown_recheck_seconds": 6,
+      "cooldown_recheck_seconds": 12,
       "enhanced_e_after_q": false,
       "repeat_e_during_burst": false,
       "e_settle_seconds": 0.5,
@@ -969,25 +1071,22 @@
         "娜娜利"
       ],
       "tags": [
-        "followup"
+        "followup",
+        "kit_0_1",
+        "km1_e_s12000",
+        "km2_q_t1550",
+        "km3_a_n3_m1250",
+        "km4_heavy_h760",
+        "km5_a_n3_m1250",
+        "km6_heavy_h760",
+        "km7_a_n3_m1250",
+        "km8_heavy_h760"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": {
-        "after_attacks": 3,
-        "hold_seconds": 0.7
-      },
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "e",
-        "q",
-        "attack",
-        "attack",
-        "attack",
-        "heavy"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4.5,
@@ -1002,10 +1101,24 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "heavy",
+        "attack",
+        "heavy",
+        "attack",
+        "heavy"
+      ],
+      "heavy_attack": {
+        "after_attacks": 3,
+        "hold_seconds": 0.76
+      },
       "rarity": "S",
       "element": "灵",
       "arc": "等离子",
-      "summary": "E 进入权柄状态，Q 召唤副手协战。",
+      "summary": "E 开权柄，Q 召副手，再交替普攻和重拳。",
       "guide_path": "strategies/nanali.html"
     },
     {
@@ -1037,21 +1150,21 @@
         "小枝"
       ],
       "tags": [
-        "burst"
+        "burst",
+        "kit_0_1",
+        "km1_q_p7000",
+        "km2_a_n1",
+        "km3_e_h60_t1300",
+        "km4_e_h60_t1300",
+        "km5_e_h60_t1300",
+        "km6_a_n2",
+        "km7_heavy_h560"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "q",
-        "e",
-        "e",
-        "e",
-        "attack"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4,
@@ -1067,10 +1180,23 @@
           ]
         }
       },
+      "burst_macro": [
+        "q",
+        "attack",
+        "e",
+        "e",
+        "e",
+        "attack",
+        "heavy"
+      ],
+      "heavy_attack": {
+        "after_attacks": 2,
+        "hold_seconds": 0.56
+      },
       "rarity": "S",
       "element": "光",
       "arc": "气态",
-      "summary": "开 Q 进入金谷市场，按剩余次数点 E。",
+      "summary": "Q 开金谷市场，按剩余充能逐次点 E。",
       "guide_path": "strategies/xiaozhi.html"
     },
     {
@@ -1081,15 +1207,15 @@
         "e",
         "q"
       ],
-      "priority": 47,
+      "priority": 53,
       "field_seconds": 9,
       "burst_seconds": 8,
-      "ultimate_lock_seconds": 6,
+      "ultimate_lock_seconds": 20,
       "cooldown_recheck_seconds": 6,
       "enhanced_e_after_q": false,
       "repeat_e_during_burst": true,
       "e_settle_seconds": 0.5,
-      "q_settle_seconds": 1.6,
+      "q_settle_seconds": 1.15,
       "e_hold_seconds": 0.06,
       "q_hold_seconds": 0.06,
       "mechanics": {},
@@ -1102,26 +1228,25 @@
         "真紅"
       ],
       "tags": [
-        "burst"
+        "burst",
+        "kit_0_1",
+        "km1_e",
+        "km2_q_t2400_p16000",
+        "km3_e_m1800_t3100_u11200_q",
+        "km4_e_m1300_t2150_u11200_q",
+        "km5_e_m1300_t2150_u11200_q",
+        "km6_e_m1300_t2150_u11200_q",
+        "km7_e_m1300_t2150_u11200_q",
+        "km8_follow_q_m420_l10000_u14200",
+        "km9_follow_q_m420_l10000_u14200",
+        "km10_follow_q_m420_l10000_u14200",
+        "km11_follow_q_m420_l11500_u16000"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": {
-        "after_attacks": 3,
-        "hold_seconds": 0.55
-      },
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q",
-        "attack",
-        "attack",
-        "attack",
-        "heavy",
-        "e"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4,
@@ -1136,10 +1261,24 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "q",
+        "e",
+        "e",
+        "e",
+        "e",
+        "e",
+        "q",
+        "q",
+        "q",
+        "q"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "光",
       "arc": "聚合",
-      "summary": "E 攒斗志后开 Q，普攻三段接长按。",
+      "summary": "攒斗志开升腾，穿插普攻与赤锋，再接处决和龙炎。",
       "guide_path": "strategies/zhenhong.html"
     },
     {
@@ -1150,10 +1289,10 @@
         "e",
         "q"
       ],
-      "priority": 49,
-      "field_seconds": 9,
+      "priority": 55,
+      "field_seconds": 11,
       "burst_seconds": 0,
-      "ultimate_lock_seconds": 10,
+      "ultimate_lock_seconds": 20,
       "cooldown_recheck_seconds": 5,
       "enhanced_e_after_q": false,
       "repeat_e_during_burst": false,
@@ -1171,26 +1310,23 @@
         "妮霞"
       ],
       "tags": [
-        "burst"
+        "burst",
+        "kit_0_1",
+        "km1_e_t3500_p14000_r",
+        "km2_a_n5_m2200",
+        "km3_e_t4800_r",
+        "km4_e_m750_t3500_p6500_r",
+        "km5_e_t1650_r",
+        "km6_e_t1650_r",
+        "km7_e_t1650_r",
+        "km8_heavy_h750",
+        "km9_q_m450_t2100"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": {
-        "after_attacks": 2,
-        "hold_seconds": 0.65
-      },
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "e",
-        "e",
-        "attack",
-        "attack",
-        "heavy",
-        "q"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4.5,
@@ -1206,10 +1342,22 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "attack",
+        "e",
+        "e",
+        "e",
+        "e",
+        "e",
+        "heavy",
+        "q"
+      ],
+      "heavy_attack": null,
       "rarity": "S",
       "element": "魂",
       "arc": "固态",
-      "summary": "用 E 积攒思绪，超共感后长按普攻。",
+      "summary": "先积思绪，再连放三段惧形。将军结算后才尝试 Q。",
       "guide_path": "strategies/nixia.html"
     },
     {
@@ -1242,25 +1390,24 @@
         "E×e"
       ],
       "tags": [
-        "summon"
+        "summon",
+        "kit_0_1",
+        "km1_q_p13000",
+        "km2_a_n4_m1480",
+        "km3_heavy_h560",
+        "km4_e_t900",
+        "km5_a_n4_m1480",
+        "km6_heavy_h560",
+        "km7_e_t900",
+        "km8_a_n4_m1480",
+        "km9_heavy_h560",
+        "km10_e_t900"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": {
-        "after_attacks": 3,
-        "hold_seconds": 0.55
-      },
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "q",
-        "e",
-        "attack",
-        "attack",
-        "attack",
-        "heavy"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4.5,
@@ -1275,10 +1422,26 @@
           ]
         }
       },
+      "burst_macro": [
+        "q",
+        "attack",
+        "heavy",
+        "e",
+        "attack",
+        "heavy",
+        "e",
+        "attack",
+        "heavy",
+        "e"
+      ],
+      "heavy_attack": {
+        "after_attacks": 4,
+        "hold_seconds": 0.56
+      },
       "rarity": "S",
       "element": "暗",
       "arc": "等离子",
-      "summary": "Q 开方程构建，配合 E 和普攻导出数字残像。",
+      "summary": "Q 开方程构建，每四次普攻接长按和 E 导出残像。",
       "guide_path": "strategies/exe.html"
     },
     {
@@ -1310,26 +1473,21 @@
         "卡厄斩"
       ],
       "tags": [
-        "burst"
+        "burst",
+        "kit_0_1",
+        "km1_e",
+        "km2_q_t1500_p9000",
+        "km3_a_n2_m800",
+        "km4_heavy_h700",
+        "km5_a_n5_m2250",
+        "km6_heavy_h700",
+        "km7_e_t600"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": {
-        "after_attacks": 4,
-        "hold_seconds": 0.7
-      },
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q",
-        "attack",
-        "attack",
-        "attack",
-        "attack",
-        "heavy"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4,
@@ -1344,10 +1502,23 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "heavy",
+        "attack",
+        "heavy",
+        "e"
+      ],
+      "heavy_attack": {
+        "after_attacks": 2,
+        "hold_seconds": 0.7
+      },
       "rarity": "S",
       "element": "相",
       "arc": "聚合",
-      "summary": "先用 E 挂追缉许可，Q 加速积攒罪状。",
+      "summary": "E 挂追缉，Q 后两组普攻接裁断，再检查 E。",
       "guide_path": "strategies/kaesi.html"
     },
     {
@@ -1379,18 +1550,16 @@
         "埃德佳"
       ],
       "tags": [
-        "heal"
+        "heal",
+        "kit_0_1",
+        "km1_e_h1250_p2400",
+        "km2_q_t1400"
       ],
       "e_mode": "hold",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q"
-      ],
       "role_variants": {
         "as_support": {
           "priority": 85,
@@ -1398,6 +1567,11 @@
           "e_hold_seconds": 0.75
         }
       },
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
       "rarity": "A",
       "element": "光",
       "arc": "液态",
@@ -1435,18 +1609,16 @@
       "tags": [
         "shield",
         "dot",
-        "summon"
+        "summon",
+        "kit_0_1",
+        "km1_e_p2000",
+        "km2_q_t1300"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "priority": 66,
@@ -1461,10 +1633,15 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
       "rarity": "A",
       "element": "咒",
       "arc": "聚合",
-      "summary": "先放 E 给前场护盾，再用 Q 召唤空若。",
+      "summary": "E 先给前场套盾，再用 Q 召唤空若。",
       "guide_path": "strategies/adele.html"
     },
     {
@@ -1472,8 +1649,8 @@
       "character": "哈尼娅",
       "role": "buffer",
       "skill_order": [
-        "e",
-        "q"
+        "q",
+        "e"
       ],
       "priority": 80,
       "field_seconds": 4,
@@ -1497,18 +1674,16 @@
       ],
       "tags": [
         "team_buff",
-        "summon"
+        "summon",
+        "kit_0_1",
+        "km1_q_p3000",
+        "km2_e_t2000"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": true,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "priority": 67,
@@ -1526,10 +1701,15 @@
           ]
         }
       },
+      "burst_macro": [
+        "q",
+        "e"
+      ],
+      "heavy_attack": null,
       "rarity": "A",
       "element": "魂",
       "arc": "固态",
-      "summary": "E 先放咕咕子，再用 Q 开强化领域。",
+      "summary": "Q 强化合奏，E 放出咕咕子，随后让队友接场。",
       "guide_path": "strategies/haniya.html"
     },
     {
@@ -1561,22 +1741,18 @@
         "海玥"
       ],
       "tags": [
-        "control"
+        "control",
+        "kit_0_1",
+        "km1_e_p6000",
+        "km2_q_t1500",
+        "km3_a_n4_m1650",
+        "km4_a_n4_m1650"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": true,
-      "burst_macro": [
-        "e",
-        "q",
-        "attack",
-        "attack",
-        "attack",
-        "attack"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4,
@@ -1591,10 +1767,17 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "attack"
+      ],
+      "heavy_attack": null,
       "rarity": "A",
       "element": "魂",
       "arc": "等离子",
-      "summary": "E 进入华彩，Q 聚拢敌人再接普攻。",
+      "summary": "先 E 开华彩，Q 聚敌后接两轮连音。",
       "guide_path": "strategies/haiyue.html"
     },
     {
@@ -1626,21 +1809,18 @@
         "翳羽"
       ],
       "tags": [
-        "control"
+        "control",
+        "kit_0_1",
+        "km1_e_p4000",
+        "km2_a_n1",
+        "km3_q_t1400",
+        "km4_a_n5_m2200"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": null,
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q",
-        "attack",
-        "attack",
-        "attack"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 4,
@@ -1655,10 +1835,17 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "attack",
+        "q",
+        "attack"
+      ],
+      "heavy_attack": null,
       "rarity": "A",
       "element": "相",
       "arc": "气态",
-      "summary": "E 唤出兽牙影刺，Q 强化追击。",
+      "summary": "E 入潜影，普攻脱离后开 Q 强化影刺。",
       "guide_path": "strategies/yi.html"
     },
     {
@@ -1690,24 +1877,19 @@
         "薄何"
       ],
       "tags": [
-        "heavy"
+        "heavy",
+        "kit_0_1",
+        "km1_e_p3000",
+        "km2_q_t1600",
+        "km3_a_n2",
+        "km4_heavy_h950",
+        "km5_a_n5_m2000"
       ],
       "e_mode": "tap",
       "q_mode": "tap",
-      "heavy_attack": {
-        "after_attacks": 2,
-        "hold_seconds": 1.05
-      },
       "jump_attack": false,
       "quick_swap_after_skills": false,
       "prefer_reaction_entry": false,
-      "burst_macro": [
-        "e",
-        "q",
-        "attack",
-        "attack",
-        "heavy"
-      ],
       "role_variants": {
         "as_sub_dps": {
           "field_seconds": 3.5,
@@ -1722,10 +1904,21 @@
           ]
         }
       },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "heavy",
+        "attack"
+      ],
+      "heavy_attack": {
+        "after_attacks": 2,
+        "hold_seconds": 0.95
+      },
       "rarity": "A",
       "element": "灵",
       "arc": "液态",
-      "summary": "E 掠过敌人，Q 后长按普攻卷起旋风。",
+      "summary": "E 折返接 Q，普攻后短暂长按旋风。",
       "guide_path": "strategies/bohe.html"
     }
   ]

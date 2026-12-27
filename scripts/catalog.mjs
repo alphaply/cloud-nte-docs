@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { siteBase } from '../lib/base.mjs'
 import { isAppVersion, validatePlayerCatalog } from '../lib/player-catalog.mjs'
@@ -12,6 +12,10 @@ import codes from '../data/codes.json' with { type: 'json' }
 import synergies from '../data/synergies.json' with { type: 'json' }
 import presets from '../data/presets.json' with { type: 'json' }
 import notices from '../data/notices.json' with { type: 'json' }
+import calendar from '../data/calendar.json' with { type: 'json' }
+import { kitFor, kits } from '../lib/kits.mjs'
+import { validateCalendar } from '../lib/calendar-sync.mjs'
+import { validateKits } from '../lib/validate-kits.mjs'
 
 const specs = {
   profiles_v2: ['profiles-v2.json', 'profiles', 512, { profiles }],
@@ -45,7 +49,9 @@ export function snapshot({ extended = false } = {}) {
   assert.equal(typeof extended, 'boolean')
   assert(isAppVersion(min_app_version))
   // Changing the manifest alone must invalidate clients' cached batch.
-  const version = sha(encode({ specs, updated_at, min_app_version, extended }))
+  validateKits(kits, profiles)
+  validateCalendar(calendar)
+  const version = sha(encode({ specs, kits, updated_at, min_app_version, extended }))
   const header = { schema: 2, version, updated_at }
   const files = {}, output = new Map()
   for (const [key, [name, field, , payload]] of Object.entries(specs)) {
@@ -55,6 +61,13 @@ export function snapshot({ extended = false } = {}) {
     if (!extended && optional.has(key)) continue
     files[key] = { path, sha256: sha(raw), bytes: raw.length, count: payload[field].length, updated_at }
   }
+  // These optional resources are never manifest keys. Calendar updates must
+  // not invalidate the client's cached strategy batch.
+  output.set('downloads/calendar.json', encode(calendar))
+  output.set('downloads/combat-kits.json', encode(kits))
+  output.set('downloads/kits/profiles-v2.json', encode({
+    ...header, baseline: '0+1', profiles: profiles.map(p => ({ ...p, combat_kit: kitFor(p.character) }))
+  }))
   const manifest = encode({ ...header, min_app_version, files })
   assert(manifest.length <= 32 * 1024)
   output.set('downloads/manifest.json', manifest)
@@ -66,6 +79,10 @@ export function verify(read, options) {
   const rawManifest = read('downloads/manifest.json')
   assert.deepEqual(rawManifest, expected.get('downloads/manifest.json'), '目录清单与源数据或灰度开关不符')
   const manifest = JSON.parse(rawManifest)
+  for (const name of ['calendar.json','combat-kits.json','kits/profiles-v2.json']) {
+    const path = 'downloads/' + name
+    assert.deepEqual(read(path), expected.get(path), path + ' 与源数据不一致')
+  }
   // Even unlisted files must be ready for promotion and match the source.
   for (const [key, [name, field, , payload]] of Object.entries(specs)) {
     const path = 'downloads/' + name
@@ -93,7 +110,10 @@ if (fileURLToPath(import.meta.url) === process.argv[1]) {
   const publicOnly = process.argv.includes('--public')
   const root = publicOnly ? 'docs/public' : siteBase() === '/' ? 'dist/nas' : 'dist/pages'
   if (!process.argv.includes('--verify')) {
-    for (const [file, bytes] of snapshot(options)) writeFileSync(join(root, file), bytes)
+    for (const [file, bytes] of snapshot(options)) {
+      mkdirSync(dirname(join(root,file)), { recursive:true })
+      writeFileSync(join(root, file), bytes)
+    }
   }
   const manifest = verify(file => readFileSync(join(root, file)), options)
   if (!publicOnly) {
@@ -103,5 +123,5 @@ if (fileURLToPath(import.meta.url) === process.argv[1]) {
       assert(existsSync(join(root, path)), guide_path)
     }
   }
-  console.log(root, '7 JSON files verified,', Object.keys(manifest.files).length, 'manifest keys,', manifest.version.slice(0,12))
+  console.log(root, '10 JSON files verified,', Object.keys(manifest.files).length, 'manifest keys,', manifest.version.slice(0,12))
 }

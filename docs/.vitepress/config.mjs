@@ -51,10 +51,10 @@ const guides = [
     link('清体力与周本','/guide/stamina'),link('运行结果与诊断台','/guide/logs'),
     link('常见问题','/guide/faq')
   ]},
-  { text:'队伍与档案',items:[link('角色策略库','/strategies/'),link('四人配队模拟器','/strategies/builder'),link('在线同步与备份','/strategies/settings'),link('兑换码','/codes/')] }
+  { text:'队伍与档案',items:[link('角色策略库','/strategies/'),link('配队模拟器','/strategies/builder'),link('在线同步与备份','/strategies/settings'),link('活动日历','/calendar/'),link('兑换码','/codes/')] }
 ]
 const strategies = [
-  {text:'角色策略',items:[link('角色策略库','/strategies/'),link('四人配队模拟器','/strategies/builder'),link('在线同步与备份','/strategies/settings')]},
+  {text:'角色策略',items:[link('角色策略库','/strategies/'),link('配队模拟器','/strategies/builder'),link('在线同步与备份','/strategies/settings'),link('0+1 建档规范','/strategies/authoring')]},
   ...[...byVersion].map(([version, batches], index) => ({
     text:'版本 ' + version, collapsed:index > 1,
     items:batches.flatMap(batch => batch.ids).map(id => link(bySlug.get(id).name, '/strategies/' + id))
@@ -83,7 +83,7 @@ export default defineConfig({
   themeConfig:{
     logo:'/mark.svg',
     siteTitle:'云异环助手',
-    nav:[link('下载','/#download'),link('使用指南','/guide/'),link('配队与策略','/strategies/'),link('兑换码','/codes/'),link('常见问题','/guide/faq')],
+    nav:[link('下载','/#download'),link('使用指南','/guide/'),link('配队与策略','/strategies/'),link('活动日历','/calendar/'),link('兑换码','/codes/'),link('常见问题','/guide/faq')],
     sidebar:{'/guide/':guides,'/strategies/':strategies},
     socialLinks:[{icon:'github',link:release.repo,ariaLabel:'助手源码'}],
     outline:{level:[2,3],label:'本页目录'}, docFooter:{prev:'上一篇',next:'下一篇'},

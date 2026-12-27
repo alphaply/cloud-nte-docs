@@ -2,9 +2,9 @@
 aside: false
 ---
 
-# 四人配队模拟器
+# 配队模拟器
 
-选满四位，查看开场顺序、环合和驻场时间。先选的主输出默认留场，选齐后可以换。所有计算和文件合并都在本页完成。
+选择 1 至 4 人，查看 **0+1** 自动轴与环合。先选的主输出默认留场，可以手动切换。A 为普攻，Z 为长按，E 为变轨，Q 为终结。时间轴只估算普通驻场，实际操作会检查就绪状态。
 
 <script setup>
 import TeamComposer from '../.vitepress/theme/components/TeamComposer.vue'

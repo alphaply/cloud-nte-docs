@@ -5,6 +5,7 @@ import postcss from 'postcss'
 import { siteBase } from '../lib/base.mjs'
 import desktop from '../data/desktop.json' with { type: 'json' }
 import characters from '../data/characters.json' with { type: 'json' }
+import calendar from '../data/calendar.json' with { type: 'json' }
 import debuts from '../data/character-releases.json' with { type: 'json' }
 import { downloadLinks, platforms, releasesPage } from '../lib/desktop.mjs'
 
@@ -69,6 +70,11 @@ for (const value of ['id="download"','href="#download"','id="devices"','下载�
   assert(home.includes(value), 'Incomplete home SSR: '+value)
 }
 const visibleText = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, '')
+const calendarPage = html.get('calendar/index.html')
+assert(home.includes('href="' + base + 'calendar/"') && calendarPage, '活动日历入口缺失')
+for (const label of [calendar.version.name, ...calendar.events.map(e => e.name), ...calendar.cycles.map(c => c.name), '国服兑换码']) {
+  assert(visibleText(calendarPage).includes(label), '日历缺少 ' + label)
+}
 assert.doesNotMatch(visibleText(home), /工作日极速收菜|3 GiB|校验安装包|检查新版|预览版|preview|SHA-256/i)
 assert(html.get('guide/desktop.html').includes('3 GiB'), 'First launch requirements belong in the guide')
 assert.equal(home.match(/name="weekday"/g)?.length, 7)
@@ -102,7 +108,10 @@ for (const [file, source] of html) {
 }
 for (const c of characters) {
   const path = 'images/characters/' + c.slug + '.webp'
-  assert.deepEqual(portraits(html.get('strategies/' + c.slug + '.html')), [base + path], c.name)
+  const profile = html.get('strategies/' + c.slug + '.html')
+  assert.deepEqual(portraits(profile), [base + path], c.name)
+  assert(visibleText(profile).includes('0+1 自动连招') && profile.includes('class="combo"'), c.name + ' 缺少自动轴')
+  assert(visibleText(profile).includes('配队与环合') && profile.includes('builder.html?team='), c.name + ' 缺少参考队伍')
   assert(readFileSync(join(root,path)).equals(readFileSync(join('docs/public',path))), 'Changed portrait ' + path)
 }
 const docker = html.get('guide/docker.html')

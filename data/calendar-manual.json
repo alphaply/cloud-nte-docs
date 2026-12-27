@@ -1,0 +1,24 @@
+{
+  "bindings": {
+    "异象竞逐": "anomaly_chess"
+  },
+  "events": [],
+  "cycles": [
+    {
+      "name": "周本刷新",
+      "anchor": "2026-12-21T05:00:00+08:00",
+      "period_days": 7,
+      "module": "stamina",
+      "source": "https://ntegame.net/zh-cn/guides/boss-bestiary/"
+    },
+    {
+      "name": "轨外之境",
+      "anchor": "2026-12-25T05:00:00+08:00",
+      "period_days": 14,
+      "module": "trackless_realm",
+      "source": "https://www.ntestation.com/轨外之境/往期环线/16-20期特别环线",
+      "first_season": 17,
+      "first_name": "缄默环线"
+    }
+  ]
+}

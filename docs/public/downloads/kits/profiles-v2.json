@@ -1,0 +1,3335 @@
+{
+  "schema": 2,
+  "version": "7bfaca44a2cb11016e81957adabc7219a47a270001d0c619553a01c0ad22b39b",
+  "updated_at": "2026-12-27T03:23:32Z",
+  "baseline": "0+1",
+  "profiles": [
+    {
+      "id": "yiluoyi",
+      "character": "伊洛伊",
+      "role": "sustain",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 80,
+      "field_seconds": 4,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 3,
+      "cooldown_recheck_seconds": 12,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.8,
+      "q_settle_seconds": 2.5,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "live",
+      "aliases": [
+        "Iroi"
+      ],
+      "ocr_fixes": [
+        "伊洛依"
+      ],
+      "tags": [
+        "heal",
+        "team_buff",
+        "summon",
+        "kit_0_1",
+        "km1_e_p4000",
+        "km2_q_t1800_p3800",
+        "km3_heavy_h710_u2500_q",
+        "km4_a_n1_q"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_buffer": {
+          "priority": 82,
+          "field_seconds": 3.5,
+          "skill_order": [
+            "e"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q",
+        "heavy",
+        "attack"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "灵",
+      "arc": "液态",
+      "summary": "点按 E 先治疗全队，Q 开梦境后衔接下落重击。",
+      "guide_path": "strategies/yiluoyi.html",
+      "combat_kit": {
+        "character": "伊洛伊",
+        "codex_id": "iroi",
+        "element": "灵",
+        "mechanism": "短 E 治疗加攻，梦境内蓄力不耗臆想。Q 后下落时长按再点按尝试浮游炮，离场交给输出。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "短 E · 治疗",
+            "protect": 4
+          },
+          {
+            "action": "q",
+            "label": "Q · 梦境",
+            "timeout": 1.8,
+            "protect": 3.8
+          },
+          {
+            "action": "heavy",
+            "label": "下落长按普攻",
+            "hold_ms": 710,
+            "after_q": true,
+            "q_max": 2.5
+          },
+          {
+            "action": "a",
+            "label": "弹起点按",
+            "count": 1,
+            "after_q": true
+          }
+        ],
+        "role": "sustain",
+        "priority": 80,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 4,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.8,
+        "q_settle_seconds": 2.5,
+        "ultimate_lock_seconds": 3,
+        "cooldown_recheck_seconds": 12,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "fadiya",
+      "character": "法帝娅",
+      "role": "sustain",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 90,
+      "field_seconds": 5,
+      "burst_seconds": 4,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 8,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Fadia"
+      ],
+      "ocr_fixes": [
+        "法帝亚"
+      ],
+      "tags": [
+        "damage_share",
+        "heal",
+        "kit_0_1",
+        "km1_e_p2000",
+        "km2_q_t1250_p5000",
+        "km3_a_n5_m2450_q"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 6,
+          "burst_seconds": 5,
+          "priority": 68
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "魂",
+      "arc": "聚合",
+      "summary": "E 标记目标，Q 回血后连续普攻追击。",
+      "guide_path": "strategies/fadiya.html",
+      "combat_kit": {
+        "character": "法帝娅",
+        "codex_id": "fadia",
+        "element": "魂",
+        "mechanism": "E 标记生命上限最高目标，敌神者回复生命后可追击五段。切人或其他技能会终止追击。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 破灭体验",
+            "protect": 2
+          },
+          {
+            "action": "q",
+            "label": "Q · 敌神者",
+            "timeout": 1.25,
+            "protect": 5
+          },
+          {
+            "action": "a",
+            "label": "追击",
+            "count": 5,
+            "minimum": 2.45,
+            "after_q": true
+          }
+        ],
+        "role": "sustain",
+        "priority": 90,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 5,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 8,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "yeermu",
+      "character": "曳尔沐",
+      "role": "buffer",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 83,
+      "field_seconds": 5,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 9,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Elyms"
+      ],
+      "ocr_fixes": [
+        "拽尔沐",
+        "曳尔沭"
+      ],
+      "tags": [
+        "instant_cycle",
+        "team_buff",
+        "burst",
+        "kit_0_1",
+        "km1_e_p6000",
+        "km2_e_t1450",
+        "km3_a_n3_m1150",
+        "km4_e_m350_t1250",
+        "km5_q_t1250"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 6,
+          "priority": 70,
+          "quick_swap_after_skills": false,
+          "burst_macro": [
+            "e",
+            "e",
+            "attack",
+            "attack",
+            "attack",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "e",
+        "attack",
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "光",
+      "arc": "固态",
+      "summary": "两次 E 提升信号，接错频普攻和第三次 E，再开 Q。",
+      "guide_path": "strategies/yeermu.html",
+      "combat_kit": {
+        "character": "曳尔沐",
+        "codex_id": "elyms",
+        "element": "光",
+        "mechanism": "弱信号连 E 升中等，错频末段再接 E 升强。Q 重置信号，为全队加攻和追加伤害，后台触发追忆。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 离去的人们",
+            "protect": 6
+          },
+          {
+            "action": "e",
+            "label": "E · 不连续的存在",
+            "timeout": 1.45
+          },
+          {
+            "action": "a",
+            "label": "错频故障",
+            "count": 3,
+            "minimum": 1.15
+          },
+          {
+            "action": "e",
+            "label": "强化 E · 对你说再见",
+            "timeout": 1.25,
+            "minimum": 0.35
+          },
+          {
+            "action": "q",
+            "label": "Q · 昨日光景",
+            "timeout": 1.25
+          }
+        ],
+        "role": "buffer",
+        "priority": 83,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 5,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 9,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "xun",
+      "character": "浔",
+      "role": "buffer",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 82,
+      "field_seconds": 3,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 7,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Hotori"
+      ],
+      "ocr_fixes": [
+        "潯"
+      ],
+      "tags": [
+        "burst",
+        "team_buff",
+        "kit_0_1",
+        "km1_q_p7000",
+        "km2_a_n10_m3200_q",
+        "km3_e_p1000_d"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "skill_order": [
+            "q",
+            "e"
+          ],
+          "field_seconds": 6,
+          "burst_seconds": 5,
+          "quick_swap_after_skills": false,
+          "burst_macro": [
+            "q",
+            "attack",
+            "attack",
+            "attack"
+          ]
+        }
+      },
+      "burst_macro": [
+        "q",
+        "attack",
+        "e"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "光",
+      "arc": "固态",
+      "summary": "Q 可用时先回放，否则尝试 E 记录队友技能。",
+      "guide_path": "strategies/xun.html",
+      "combat_kit": {
+        "character": "浔",
+        "codex_id": "hotori",
+        "element": "光",
+        "mechanism": "时计超过 60 可用 E 记录接下来 5 秒内队友技能，最多三人。蓄满 120 后 Q 回放，时停内打太刀至十段。",
+        "moves": [
+          {
+            "action": "q",
+            "label": "满时计 Q · 回放",
+            "protect": 7
+          },
+          {
+            "action": "a",
+            "label": "时停太刀",
+            "count": 10,
+            "minimum": 3.2,
+            "after_q": true
+          },
+          {
+            "action": "e",
+            "label": "非满时计 E · 记录",
+            "when_q_dark": true,
+            "protect": 1
+          }
+        ],
+        "role": "buffer",
+        "priority": 82,
+        "skill_order": [
+          "q",
+          "e"
+        ],
+        "field_seconds": 3,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 7,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "zaowu",
+      "character": "早雾",
+      "role": "buffer",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 81,
+      "field_seconds": 4,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 10,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.8,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Sakiri"
+      ],
+      "ocr_fixes": [
+        "早霧"
+      ],
+      "tags": [
+        "control",
+        "team_buff",
+        "kit_0_1",
+        "km1_q_p3000",
+        "km2_e_h60_t2200"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_support": {
+          "field_seconds": 3,
+          "e_mode": "tap",
+          "e_hold_seconds": 0.06,
+          "priority": 84
+        }
+      },
+      "burst_macro": [
+        "q",
+        "e"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "咒",
+      "arc": "气态",
+      "summary": "优先 Q 给队友加攻，短按 E 聚怪后交接。",
+      "guide_path": "strategies/zaowu.html",
+      "combat_kit": {
+        "character": "早雾",
+        "codex_id": "sakiri",
+        "element": "咒",
+        "mechanism": "Q 给队友加攻，再短 E 聚怪。浮空与压制对首领无效，不预设减防成功。",
+        "moves": [
+          {
+            "action": "q",
+            "label": "Q · 全队加攻",
+            "protect": 3
+          },
+          {
+            "action": "e",
+            "label": "短 E · 打嗝",
+            "hold_ms": 60,
+            "timeout": 2.2
+          }
+        ],
+        "role": "buffer",
+        "priority": 81,
+        "skill_order": [
+          "q",
+          "e"
+        ],
+        "field_seconds": 4,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.8,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 10,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "zero",
+      "character": "异能者·零",
+      "role": "sub_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 73,
+      "field_seconds": 4,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 1.15,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": true,
+      "verified": "community",
+      "aliases": [
+        "零",
+        "Esper Zero",
+        "主角"
+      ],
+      "ocr_fixes": [
+        "异能者零",
+        "異能者·零"
+      ],
+      "tags": [
+        "instant_cycle",
+        "burst",
+        "kit_0_1",
+        "km1_e_p2800",
+        "km2_q_m1150_t2500"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_main_dps": {
+          "priority": 48,
+          "field_seconds": 7,
+          "quick_swap_after_skills": false,
+          "burst_macro": [
+            "e",
+            "attack",
+            "attack",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "光",
+      "arc": "固态",
+      "summary": "E 连斩接异能炮，等炮击收尾后再放 Q。",
+      "guide_path": "strategies/zero.html",
+      "combat_kit": {
+        "character": "异能者·零",
+        "codex_id": "zero",
+        "element": "光",
+        "mechanism": "E 在连斩后跃起发炮，接环合交给队友。盈蓄期间驻场角色获能时回血。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 连斩接异能炮",
+            "protect": 2.8
+          },
+          {
+            "action": "q",
+            "label": "Q · 奇零除尽",
+            "minimum": 1.15,
+            "timeout": 2.5
+          }
+        ],
+        "setup": true,
+        "role": "sub_dps",
+        "priority": 73,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 4,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 1.15,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "jiuyuan",
+      "character": "九原",
+      "role": "sub_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 68,
+      "field_seconds": 5,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Jiuyuan"
+      ],
+      "ocr_fixes": [
+        "九源"
+      ],
+      "tags": [
+        "burst",
+        "control",
+        "kit_0_1",
+        "km1_e_p4000",
+        "km2_a_n1",
+        "km3_heavy_h850",
+        "km4_q_t650"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_main_dps": {
+          "priority": 46,
+          "field_seconds": 8,
+          "quick_swap_after_skills": false,
+          "heavy_attack": {
+            "after_attacks": 2,
+            "hold_seconds": 1.2
+          }
+        }
+      },
+      "burst_macro": [
+        "e",
+        "attack",
+        "heavy",
+        "q"
+      ],
+      "heavy_attack": {
+        "after_attacks": 1,
+        "hold_seconds": 0.85
+      },
+      "rarity": "S",
+      "element": "灵",
+      "arc": "固态",
+      "summary": "E 聚怪并补子弹，长按连射后用 Q 清算。",
+      "guide_path": "strategies/jiuyuan.html",
+      "combat_kit": {
+        "character": "九原",
+        "codex_id": "jiuyuan",
+        "element": "灵",
+        "mechanism": "E 聚怪、缔约并得四颗玫约子弹。长按持续射击，Q 统一清算，创生花能补缔约与清算。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 情报猎手",
+            "protect": 4
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 1
+          },
+          {
+            "action": "heavy",
+            "label": "长按连射",
+            "hold_ms": 850
+          },
+          {
+            "action": "q",
+            "label": "Q · 终局清账",
+            "timeout": 0.65
+          }
+        ],
+        "role": "sub_dps",
+        "priority": 68,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 5,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "hasuoer",
+      "character": "哈索尔",
+      "role": "sub_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 67,
+      "field_seconds": 5,
+      "burst_seconds": 3,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": true,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.75,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Hathor"
+      ],
+      "ocr_fixes": [
+        "哈索尓"
+      ],
+      "tags": [
+        "burst",
+        "kit_0_1",
+        "km1_e_p2000",
+        "km2_q_t1600_p5000",
+        "km3_e_t2000_q",
+        "km4_e_t1050_q",
+        "km5_e_t1050_q",
+        "km6_e_t1050_q"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_main_dps": {
+          "priority": 48,
+          "field_seconds": 8,
+          "burst_seconds": 5,
+          "quick_swap_after_skills": false,
+          "heavy_attack": {
+            "after_attacks": 2,
+            "hold_seconds": 0.6
+          }
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q",
+        "e",
+        "e",
+        "e",
+        "e"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "相",
+      "arc": "等离子",
+      "summary": "E 攒闪送之力，Q 后连续检查轮转打击。",
+      "guide_path": "strategies/hasuoer.html",
+      "combat_kit": {
+        "character": "哈索尔",
+        "codex_id": "hathor",
+        "element": "相",
+        "mechanism": "E 获取两层闪送之力。紧急派送中不再获取，切人即解除，按亮起的轮转打击消耗。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 空中指令",
+            "protect": 2
+          },
+          {
+            "action": "q",
+            "label": "Q · 铁骑速递",
+            "timeout": 1.6,
+            "protect": 5
+          },
+          {
+            "action": "e",
+            "label": "强化 E · 轮转 1",
+            "after_q": true,
+            "timeout": 2
+          },
+          {
+            "action": "e",
+            "label": "强化 E · 轮转 2",
+            "after_q": true,
+            "timeout": 1.05
+          },
+          {
+            "action": "e",
+            "label": "强化 E · 轮转 3",
+            "after_q": true,
+            "timeout": 1.05
+          },
+          {
+            "action": "e",
+            "label": "强化 E · 轮转 4",
+            "after_q": true,
+            "timeout": 1.05
+          }
+        ],
+        "role": "sub_dps",
+        "priority": 67,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 5,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.75,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "lingke",
+      "character": "灵可",
+      "role": "sub_dps",
+      "skill_order": [
+        "q"
+      ],
+      "priority": 69,
+      "field_seconds": 6,
+      "burst_seconds": 5,
+      "ultimate_lock_seconds": 16,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": true,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Linko"
+      ],
+      "ocr_fixes": [
+        "灵柯"
+      ],
+      "tags": [
+        "burst",
+        "followup",
+        "kit_0_1",
+        "km1_q_p4000",
+        "km2_a_n5_m2000",
+        "km3_heavy_h510"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_main_dps": {
+          "field_seconds": 8,
+          "priority": 48,
+          "heavy_attack": {
+            "after_attacks": 2,
+            "hold_seconds": 0.5
+          }
+        }
+      },
+      "burst_macro": [
+        "q",
+        "attack",
+        "heavy"
+      ],
+      "heavy_attack": {
+        "after_attacks": 5,
+        "hold_seconds": 0.51
+      },
+      "rarity": "S",
+      "element": "灵",
+      "arc": "等离子",
+      "summary": "只用 Q 和普攻积谐频，长按派生掌击。",
+      "guide_path": "strategies/lingke.html",
+      "combat_kit": {
+        "character": "灵可",
+        "codex_id": "linko",
+        "element": "灵",
+        "mechanism": "过载可合击三次。E 轮盘需游戏内自动释放设置或实测适配器。当前只开 Q 和普攻积谐频，不盲选队友。",
+        "moves": [
+          {
+            "action": "q",
+            "label": "Q · 超负荷共鸣",
+            "protect": 4
+          },
+          {
+            "action": "a",
+            "label": "普攻积谐频",
+            "count": 5,
+            "minimum": 2
+          },
+          {
+            "action": "heavy",
+            "label": "长按 · 大巴掌",
+            "hold_ms": 510
+          }
+        ],
+        "role": "sub_dps",
+        "priority": 69,
+        "skill_order": [
+          "q"
+        ],
+        "field_seconds": 6,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 16,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "dafudier",
+      "character": "达芙蒂尔",
+      "role": "sub_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 66,
+      "field_seconds": 4.5,
+      "burst_seconds": 2.5,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Daffodill"
+      ],
+      "ocr_fixes": [
+        "达芙蒂尓",
+        "达芙缇尔"
+      ],
+      "tags": [
+        "burst",
+        "break",
+        "kit_0_1",
+        "km1_heavy_h630_p3600_d",
+        "km2_q_t1100_p2800",
+        "km3_e_t2500"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_main_dps": {
+          "priority": 49,
+          "field_seconds": 7,
+          "burst_seconds": 6,
+          "quick_swap_after_skills": false,
+          "heavy_attack": {
+            "after_attacks": 2,
+            "hold_seconds": 0.5
+          }
+        }
+      },
+      "burst_macro": [
+        "heavy",
+        "q",
+        "e"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "暗",
+      "arc": "液态",
+      "summary": "Q 缺能先重击，植入洞察后用 E 接同振。",
+      "guide_path": "strategies/dafudier.html",
+      "combat_kit": {
+        "character": "达芙蒂尔",
+        "codex_id": "daffodill",
+        "element": "暗",
+        "mechanism": "Q 未充满时重击补能，开 Q 植入洞察。队友援护叠同振，满两层换如响斯应。",
+        "moves": [
+          {
+            "action": "heavy",
+            "label": "缺能重击",
+            "hold_ms": 630,
+            "when_q_dark": true,
+            "protect": 3.6
+          },
+          {
+            "action": "q",
+            "label": "Q · 洞察",
+            "timeout": 1.1,
+            "protect": 2.8
+          },
+          {
+            "action": "e",
+            "label": "E · 同振或如响斯应",
+            "timeout": 2.5
+          }
+        ],
+        "role": "sub_dps",
+        "priority": 66,
+        "skill_order": [
+          "q",
+          "e"
+        ],
+        "field_seconds": 4.5,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "mingyinlin",
+      "character": "明音凛",
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 50,
+      "field_seconds": 8,
+      "burst_seconds": 12,
+      "ultimate_lock_seconds": 20,
+      "cooldown_recheck_seconds": 4,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": true,
+      "e_settle_seconds": 0.35,
+      "q_settle_seconds": 1.5,
+      "e_hold_seconds": 0.01,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "live",
+      "aliases": [
+        "明音",
+        "Akane Rin"
+      ],
+      "ocr_fixes": [
+        "明音凜"
+      ],
+      "tags": [
+        "burst",
+        "kit_0_1",
+        "km1_q_p12000",
+        "km2_e_t2300",
+        "km3_e_m3200_t8500_q",
+        "km4_follow_q_m650_t3100_l4000_u20000"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "q",
+            "e"
+          ]
+        }
+      },
+      "burst_macro": [
+        "q",
+        "e",
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "相",
+      "arc": "液态",
+      "summary": "Q 开华彩，先点 E 起势，再接共振和第二段 Q。",
+      "guide_path": "strategies/mingyinlin.html",
+      "combat_kit": {
+        "character": "明音凛",
+        "codex_id": "akane-rin",
+        "element": "相",
+        "mechanism": "点按 E 对单，长按对群。已有泛音列或音域且弦能达到 30 才能共振。华彩 4 秒后至 20 秒内手动收尾。",
+        "moves": [
+          {
+            "action": "q",
+            "label": "Q1 · 华彩",
+            "protect": 12
+          },
+          {
+            "action": "e",
+            "label": "E · 建立泛音列或音域",
+            "timeout": 2.3
+          },
+          {
+            "action": "e",
+            "label": "普攻攒弦能，强化 E · 同调共振",
+            "after_q": true,
+            "minimum": 3.2,
+            "timeout": 8.5
+          },
+          {
+            "action": "follow_q",
+            "label": "Q2 · 音障爆鸣",
+            "q_min": 4,
+            "q_max": 20,
+            "minimum": 0.65,
+            "timeout": 3.1
+          }
+        ],
+        "role": "main_dps",
+        "priority": 50,
+        "skill_order": [
+          "q",
+          "e"
+        ],
+        "field_seconds": 8,
+        "e_hold_seconds": 0.01,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.35,
+        "q_settle_seconds": 1.5,
+        "ultimate_lock_seconds": 20,
+        "cooldown_recheck_seconds": 4,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "heiyu",
+      "character": "黑羽",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 70,
+      "field_seconds": 6,
+      "burst_seconds": 3.5,
+      "ultimate_lock_seconds": 15,
+      "cooldown_recheck_seconds": 10,
+      "enhanced_e_after_q": true,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.35,
+      "q_settle_seconds": 2.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "live",
+      "aliases": [
+        "Blackbird"
+      ],
+      "ocr_fixes": [
+        "黑习"
+      ],
+      "tags": [
+        "instant_cycle",
+        "team_buff",
+        "kit_0_1",
+        "km1_e_p2000",
+        "km2_q_t1450_p15800",
+        "km3_e_m3000_t5500_q",
+        "km4_e_m1900_t3700_q",
+        "km5_e_m1900_t3700_q",
+        "km6_follow_q_m1250_l4300_u16000",
+        "ks1_e_p2000",
+        "ks2_q_t1450_p15800",
+        "ks3_e_m3000_t5500_q",
+        "ks4_follow_q_m1250_l4300_u16000"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 6,
+          "priority": 70,
+          "burst_seconds": 3.5,
+          "quick_swap_after_skills": false,
+          "burst_macro": [
+            "e",
+            "q",
+            "e",
+            "q"
+          ],
+          "heavy_attack": null
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q",
+        "e",
+        "e",
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "魂",
+      "arc": "气态",
+      "summary": "先挂失乐羽，再开魔女形态。主输出最多打三轮强化 E。",
+      "guide_path": "strategies/heiyu.html",
+      "combat_kit": {
+        "character": "黑羽",
+        "codex_id": "blackbird",
+        "element": "魂",
+        "mechanism": "常态积恶意并挂失乐羽，魔女态消耗恶意。祭火五段或无悲激活强化 E，等伤害落下再以第二段 Q 退出。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 失乐羽",
+            "protect": 2
+          },
+          {
+            "action": "q",
+            "label": "Q1 · 魔女",
+            "timeout": 1.45,
+            "protect": 15.8
+          },
+          {
+            "action": "e",
+            "label": "普攻至祭火五段，强化 E · 渡世死焰",
+            "after_q": true,
+            "minimum": 3,
+            "timeout": 5.5
+          },
+          {
+            "action": "e",
+            "label": "普攻至祭火五段，强化 E · 渡世死焰",
+            "after_q": true,
+            "minimum": 1.9,
+            "timeout": 3.7
+          },
+          {
+            "action": "e",
+            "label": "普攻至祭火五段，强化 E · 渡世死焰",
+            "after_q": true,
+            "minimum": 1.9,
+            "timeout": 3.7
+          },
+          {
+            "action": "follow_q",
+            "label": "Q2 · 万火归一",
+            "q_min": 4.3,
+            "q_max": 16,
+            "minimum": 1.25
+          }
+        ],
+        "setup": true,
+        "sub_moves": [
+          {
+            "action": "e",
+            "label": "E · 失乐羽",
+            "protect": 2
+          },
+          {
+            "action": "q",
+            "label": "Q1 · 魔女",
+            "timeout": 1.45,
+            "protect": 15.8
+          },
+          {
+            "action": "e",
+            "label": "普攻至祭火五段，强化 E · 渡世死焰",
+            "after_q": true,
+            "minimum": 3,
+            "timeout": 5.5
+          },
+          {
+            "action": "follow_q",
+            "label": "Q2 · 万火归一",
+            "q_min": 4.3,
+            "q_max": 16,
+            "minimum": 1.25
+          }
+        ],
+        "role": "main_dps",
+        "priority": 70,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 6,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.35,
+        "q_settle_seconds": 2.6,
+        "ultimate_lock_seconds": 15,
+        "cooldown_recheck_seconds": 10,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "anhunqu",
+      "character": "安魂曲",
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 40,
+      "field_seconds": 8,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 3,
+      "cooldown_recheck_seconds": 4,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.35,
+      "q_settle_seconds": 2.5,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "live",
+      "aliases": [
+        "Lacrimosa"
+      ],
+      "ocr_fixes": [
+        "安魂典"
+      ],
+      "tags": [
+        "dot",
+        "kit_0_1",
+        "km1_q_p3800",
+        "km2_e_t3300",
+        "km3_a_n5_m1900",
+        "km4_e_t900",
+        "ks1_q_p3800",
+        "ks2_e_t3300",
+        "ks3_a_n1"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "burst_macro": [
+            "q",
+            "e",
+            "attack"
+          ],
+          "heavy_attack": null
+        }
+      },
+      "burst_macro": [
+        "q",
+        "e",
+        "attack",
+        "e"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "暗",
+      "arc": "液态",
+      "summary": "先 Q 后短 E，主输出用五次普攻衔接额外 E。",
+      "guide_path": "strategies/anhunqu.html",
+      "combat_kit": {
+        "character": "安魂曲",
+        "codex_id": "lacrimosa",
+        "element": "暗",
+        "mechanism": "噩梦上限 10 层。短 E 沿用当前复制技或原技能，原技能可衔接第五段。冷却中五次普攻可追加一次原技能。",
+        "moves": [
+          {
+            "action": "q",
+            "label": "Q · 最终审判",
+            "protect": 3.8
+          },
+          {
+            "action": "e",
+            "label": "短 E · 原技或复制技",
+            "timeout": 3.3
+          },
+          {
+            "action": "a",
+            "label": "普攻叠噩梦",
+            "count": 5,
+            "minimum": 1.9
+          },
+          {
+            "action": "e",
+            "label": "复查额外 E",
+            "timeout": 0.9
+          }
+        ],
+        "sub_moves": [
+          {
+            "action": "q",
+            "label": "Q · 最终审判",
+            "protect": 3.8
+          },
+          {
+            "action": "e",
+            "label": "短 E · 原技或复制技",
+            "timeout": 3.3
+          },
+          {
+            "action": "a",
+            "label": "衔接普攻",
+            "count": 1
+          }
+        ],
+        "role": "main_dps",
+        "priority": 40,
+        "skill_order": [
+          "q",
+          "e"
+        ],
+        "field_seconds": 8,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.35,
+        "q_settle_seconds": 2.5,
+        "ultimate_lock_seconds": 3,
+        "cooldown_recheck_seconds": 4,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "canhong",
+      "character": "残虹",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 54,
+      "field_seconds": 10,
+      "burst_seconds": 4,
+      "ultimate_lock_seconds": 15,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.25,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Zankou"
+      ],
+      "ocr_fixes": [
+        "残红"
+      ],
+      "tags": [
+        "dot",
+        "followup",
+        "kit_0_1",
+        "km1_a_n1_p3000",
+        "km2_heavy_h590",
+        "km3_e_m500_t2400_p13000_r",
+        "km4_a_n3",
+        "km5_e_m5400_t7900_e_r",
+        "km6_q_t2750_p5500_r",
+        "km7_follow_q_l950_u5500"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "attack",
+        "heavy",
+        "e",
+        "attack",
+        "e",
+        "q",
+        "q"
+      ],
+      "heavy_attack": {
+        "after_attacks": 1,
+        "hold_seconds": 0.59
+      },
+      "rarity": "S",
+      "element": "咒",
+      "arc": "气态",
+      "summary": "普攻接重击入幻境，等「灭」完成后再接双 Q。",
+      "guide_path": "strategies/canhong.html",
+      "combat_kit": {
+        "character": "残虹",
+        "codex_id": "zankou",
+        "element": "咒",
+        "mechanism": "现实首两段可派生绰影。幻境普攻叠蚀心，临近结束用灭激活血宴，再接免费强化焚天。离场会解除幻境。",
+        "moves": [
+          {
+            "action": "a",
+            "label": "普攻起手",
+            "count": 1,
+            "protect": 3
+          },
+          {
+            "action": "heavy",
+            "label": "重击 · 绰影",
+            "hold_ms": 590
+          },
+          {
+            "action": "e",
+            "label": "E · 乱",
+            "timeout": 2.4,
+            "required": true,
+            "protect": 13,
+            "minimum": 0.5
+          },
+          {
+            "action": "a",
+            "label": "幻境普攻 · 魇舞",
+            "count": 3
+          },
+          {
+            "action": "e",
+            "label": "E · 灭",
+            "from_e": true,
+            "timeout": 7.9,
+            "required": true,
+            "minimum": 5.4
+          },
+          {
+            "action": "q",
+            "label": "Q1 · 血宴",
+            "timeout": 2.75,
+            "required": true,
+            "protect": 5.5
+          },
+          {
+            "action": "follow_q",
+            "label": "Q2 · 焚天",
+            "q_min": 0.95,
+            "q_max": 5.5
+          }
+        ],
+        "role": "main_dps",
+        "priority": 54,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 10,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.25,
+        "ultimate_lock_seconds": 15,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "baizang",
+      "character": "白藏",
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 46,
+      "field_seconds": 8,
+      "burst_seconds": 7,
+      "ultimate_lock_seconds": 14,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Baicang"
+      ],
+      "ocr_fixes": [
+        "白蔵"
+      ],
+      "tags": [
+        "dot",
+        "kit_0_1",
+        "km1_q_p7000",
+        "km2_a_n3_m1100",
+        "km3_heavy_h600",
+        "km4_e_t1100",
+        "km5_a_n2_m800",
+        "km6_heavy_h600",
+        "km7_e_t900"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "q",
+            "e"
+          ]
+        }
+      },
+      "burst_macro": [
+        "q",
+        "attack",
+        "heavy",
+        "e",
+        "attack",
+        "heavy",
+        "e"
+      ],
+      "heavy_attack": {
+        "after_attacks": 3,
+        "hold_seconds": 0.6
+      },
+      "rarity": "S",
+      "element": "咒",
+      "arc": "聚合",
+      "summary": "Q 开领域，三次普攻接纵向咒令，再补横向咒令。",
+      "guide_path": "strategies/baizang.html",
+      "combat_kit": {
+        "character": "白藏",
+        "codex_id": "baicang",
+        "element": "咒",
+        "mechanism": "普攻命中三次生祝。第一、二段后长按出横向咒令，第三段后出纵向咒令，重击后 E 生詈字。",
+        "moves": [
+          {
+            "action": "q",
+            "label": "Q · 言灵领域",
+            "protect": 7
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 3,
+            "minimum": 1.1
+          },
+          {
+            "action": "heavy",
+            "label": "纵向咒令",
+            "hold_ms": 600
+          },
+          {
+            "action": "e",
+            "label": "E · 如此罪状",
+            "timeout": 1.1
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 2,
+            "minimum": 0.8
+          },
+          {
+            "action": "heavy",
+            "label": "横向咒令",
+            "hold_ms": 600
+          },
+          {
+            "action": "e",
+            "label": "复查派生 E",
+            "timeout": 0.9
+          }
+        ],
+        "role": "main_dps",
+        "priority": 46,
+        "skill_order": [
+          "q",
+          "e"
+        ],
+        "field_seconds": 8,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 14,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "nanali",
+      "character": "娜娜莉",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 49,
+      "field_seconds": 9,
+      "burst_seconds": 7,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 12,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Nanally"
+      ],
+      "ocr_fixes": [
+        "娜娜利"
+      ],
+      "tags": [
+        "followup",
+        "kit_0_1",
+        "km1_e_s12000",
+        "km2_q_t1550",
+        "km3_a_n3_m1250",
+        "km4_heavy_h760",
+        "km5_a_n3_m1250",
+        "km6_heavy_h760",
+        "km7_a_n3_m1250",
+        "km8_heavy_h760"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "heavy",
+        "attack",
+        "heavy",
+        "attack",
+        "heavy"
+      ],
+      "heavy_attack": {
+        "after_attacks": 3,
+        "hold_seconds": 0.76
+      },
+      "rarity": "S",
+      "element": "灵",
+      "arc": "等离子",
+      "summary": "E 开权柄，Q 召副手，再交替普攻和重拳。",
+      "guide_path": "strategies/nanali.html",
+      "combat_kit": {
+        "character": "娜娜莉",
+        "codex_id": "nanally",
+        "element": "灵",
+        "mechanism": "权柄至多 12 秒，换人或重复 E 会解除。Q 召副手，普攻一、二、三、五段与闪反可派生重拳。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 权柄",
+            "stance": 12
+          },
+          {
+            "action": "q",
+            "label": "Q · 副手",
+            "timeout": 1.55
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 3,
+            "minimum": 1.25
+          },
+          {
+            "action": "heavy",
+            "label": "长按 · 重拳",
+            "hold_ms": 760
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 3,
+            "minimum": 1.25
+          },
+          {
+            "action": "heavy",
+            "label": "长按 · 重拳",
+            "hold_ms": 760
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 3,
+            "minimum": 1.25
+          },
+          {
+            "action": "heavy",
+            "label": "长按 · 重拳",
+            "hold_ms": 760
+          }
+        ],
+        "role": "main_dps",
+        "priority": 49,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 9,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 12,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "xiaozhi",
+      "character": "小吱",
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 48,
+      "field_seconds": 8,
+      "burst_seconds": 7,
+      "ultimate_lock_seconds": 12,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": true,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Chiz"
+      ],
+      "ocr_fixes": [
+        "小枝"
+      ],
+      "tags": [
+        "burst",
+        "kit_0_1",
+        "km1_q_p7000",
+        "km2_a_n1",
+        "km3_e_h60_t1300",
+        "km4_e_h60_t1300",
+        "km5_e_h60_t1300",
+        "km6_a_n2",
+        "km7_heavy_h560"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "q",
+            "e",
+            "e"
+          ]
+        }
+      },
+      "burst_macro": [
+        "q",
+        "attack",
+        "e",
+        "e",
+        "e",
+        "attack",
+        "heavy"
+      ],
+      "heavy_attack": {
+        "after_attacks": 2,
+        "hold_seconds": 0.56
+      },
+      "rarity": "S",
+      "element": "光",
+      "arc": "气态",
+      "summary": "Q 开金谷市场，按剩余充能逐次点 E。",
+      "guide_path": "strategies/xiaozhi.html",
+      "combat_kit": {
+        "character": "小吱",
+        "codex_id": "chiz",
+        "element": "光",
+        "mechanism": "金谷市场持续 7 秒。只点按有充能的 E，空仓、半仓、满仓至多三次。普攻与荒谷补金谷。",
+        "moves": [
+          {
+            "action": "q",
+            "label": "Q · 金谷市场",
+            "protect": 7
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 1
+          },
+          {
+            "action": "e",
+            "label": "点 E · 空仓",
+            "timeout": 1.3,
+            "hold_ms": 60
+          },
+          {
+            "action": "e",
+            "label": "点 E · 半仓",
+            "timeout": 1.3,
+            "hold_ms": 60
+          },
+          {
+            "action": "e",
+            "label": "点 E · 满仓",
+            "timeout": 1.3,
+            "hold_ms": 60
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 2
+          },
+          {
+            "action": "heavy",
+            "label": "长按 · 荒谷",
+            "hold_ms": 560
+          }
+        ],
+        "role": "main_dps",
+        "priority": 48,
+        "skill_order": [
+          "q",
+          "e"
+        ],
+        "field_seconds": 8,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 12,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "zhenhong",
+      "character": "真红",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 53,
+      "field_seconds": 9,
+      "burst_seconds": 8,
+      "ultimate_lock_seconds": 20,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": true,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.15,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Shinku"
+      ],
+      "ocr_fixes": [
+        "真紅"
+      ],
+      "tags": [
+        "burst",
+        "kit_0_1",
+        "km1_e",
+        "km2_q_t2400_p16000",
+        "km3_e_m1800_t3100_u11200_q",
+        "km4_e_m1300_t2150_u11200_q",
+        "km5_e_m1300_t2150_u11200_q",
+        "km6_e_m1300_t2150_u11200_q",
+        "km7_e_m1300_t2150_u11200_q",
+        "km8_follow_q_m420_l10000_u14200",
+        "km9_follow_q_m420_l10000_u14200",
+        "km10_follow_q_m420_l10000_u14200",
+        "km11_follow_q_m420_l11500_u16000"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q",
+        "e",
+        "e",
+        "e",
+        "e",
+        "e",
+        "q",
+        "q",
+        "q",
+        "q"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "光",
+      "arc": "聚合",
+      "summary": "攒斗志开升腾，穿插普攻与赤锋，再接处决和龙炎。",
+      "guide_path": "strategies/zhenhong.html",
+      "combat_kit": {
+        "character": "真红",
+        "codex_id": "shinku",
+        "element": "光",
+        "mechanism": "Q 后升腾之赤持续 13 秒，换人会结束。清醒边缘换至多五次赤锋，末段跟进至多三次处决和龙炎。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 高速突破"
+          },
+          {
+            "action": "q",
+            "label": "Q1 · 沸血赤红",
+            "timeout": 2.4,
+            "protect": 16
+          },
+          {
+            "action": "e",
+            "label": "普攻蓄力，强化 E · 赤锋 1",
+            "after_q": true,
+            "minimum": 1.8,
+            "timeout": 3.1,
+            "q_max": 11.2
+          },
+          {
+            "action": "e",
+            "label": "普攻蓄力，强化 E · 赤锋 2",
+            "after_q": true,
+            "minimum": 1.3,
+            "timeout": 2.15,
+            "q_max": 11.2
+          },
+          {
+            "action": "e",
+            "label": "普攻蓄力，强化 E · 赤锋 3",
+            "after_q": true,
+            "minimum": 1.3,
+            "timeout": 2.15,
+            "q_max": 11.2
+          },
+          {
+            "action": "e",
+            "label": "普攻蓄力，强化 E · 赤锋 4",
+            "after_q": true,
+            "minimum": 1.3,
+            "timeout": 2.15,
+            "q_max": 11.2
+          },
+          {
+            "action": "e",
+            "label": "普攻蓄力，强化 E · 赤锋 5",
+            "after_q": true,
+            "minimum": 1.3,
+            "timeout": 2.15,
+            "q_max": 11.2
+          },
+          {
+            "action": "follow_q",
+            "label": "处决 Q 1",
+            "q_min": 10,
+            "q_max": 14.2,
+            "minimum": 0.42
+          },
+          {
+            "action": "follow_q",
+            "label": "处决 Q 2",
+            "q_min": 10,
+            "q_max": 14.2,
+            "minimum": 0.42
+          },
+          {
+            "action": "follow_q",
+            "label": "处决 Q 3",
+            "q_min": 10,
+            "q_max": 14.2,
+            "minimum": 0.42
+          },
+          {
+            "action": "follow_q",
+            "label": "Q · 龙炎",
+            "q_min": 11.5,
+            "q_max": 16,
+            "minimum": 0.42
+          }
+        ],
+        "role": "main_dps",
+        "priority": 53,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 9,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.15,
+        "ultimate_lock_seconds": 20,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "nixia",
+      "character": "妮夏",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 55,
+      "field_seconds": 11,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 20,
+      "cooldown_recheck_seconds": 5,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Nitsa"
+      ],
+      "ocr_fixes": [
+        "妮霞"
+      ],
+      "tags": [
+        "burst",
+        "kit_0_1",
+        "km1_e_t3500_p14000_r",
+        "km2_a_n5_m2200",
+        "km3_e_t4800_r",
+        "km4_e_m750_t3500_p6500_r",
+        "km5_e_t1650_r",
+        "km6_e_t1650_r",
+        "km7_e_t1650_r",
+        "km8_heavy_h750",
+        "km9_q_m450_t2100"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "e",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "attack",
+        "e",
+        "e",
+        "e",
+        "e",
+        "e",
+        "heavy",
+        "q"
+      ],
+      "heavy_attack": null,
+      "rarity": "S",
+      "element": "魂",
+      "arc": "固态",
+      "summary": "先积思绪，再连放三段惧形。将军结算后才尝试 Q。",
+      "guide_path": "strategies/nixia.html",
+      "combat_kit": {
+        "character": "妮夏",
+        "codex_id": "nitsa",
+        "element": "魂",
+        "mechanism": "普攻与闪反回思绪、减 E 冷却。100 思绪进超共感，三段惧形后长按将军转决心，强化 Q。暗队友可配合黯星。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 诱发恐惧",
+            "timeout": 3.5,
+            "required": true,
+            "protect": 14
+          },
+          {
+            "action": "a",
+            "label": "普攻减冷却",
+            "count": 5,
+            "minimum": 2.2
+          },
+          {
+            "action": "e",
+            "label": "E · 补思绪",
+            "timeout": 4.8,
+            "required": true
+          },
+          {
+            "action": "e",
+            "label": "E · 超共感",
+            "timeout": 3.5,
+            "required": true,
+            "protect": 6.5,
+            "minimum": 0.75
+          },
+          {
+            "action": "e",
+            "label": "E · 惧形一",
+            "timeout": 1.65,
+            "required": true
+          },
+          {
+            "action": "e",
+            "label": "E · 惧形二",
+            "timeout": 1.65,
+            "required": true
+          },
+          {
+            "action": "e",
+            "label": "E · 惧形三",
+            "timeout": 1.65,
+            "required": true
+          },
+          {
+            "action": "heavy",
+            "label": "三标重击 · 将军",
+            "hold_ms": 750
+          },
+          {
+            "action": "q",
+            "label": "Q · 心渊的囚兽",
+            "minimum": 0.45,
+            "timeout": 2.1
+          }
+        ],
+        "role": "main_dps",
+        "priority": 55,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 11,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 20,
+        "cooldown_recheck_seconds": 5,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "exe",
+      "character": "Exe",
+      "role": "main_dps",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 48,
+      "field_seconds": 10,
+      "burst_seconds": 10,
+      "ultimate_lock_seconds": 15,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "EXE"
+      ],
+      "ocr_fixes": [
+        "Exé",
+        "E×e"
+      ],
+      "tags": [
+        "summon",
+        "kit_0_1",
+        "km1_q_p13000",
+        "km2_a_n4_m1480",
+        "km3_heavy_h560",
+        "km4_e_t900",
+        "km5_a_n4_m1480",
+        "km6_heavy_h560",
+        "km7_e_t900",
+        "km8_a_n4_m1480",
+        "km9_heavy_h560",
+        "km10_e_t900"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "q",
+            "e"
+          ]
+        }
+      },
+      "burst_macro": [
+        "q",
+        "attack",
+        "heavy",
+        "e",
+        "attack",
+        "heavy",
+        "e",
+        "attack",
+        "heavy",
+        "e"
+      ],
+      "heavy_attack": {
+        "after_attacks": 4,
+        "hold_seconds": 0.56
+      },
+      "rarity": "S",
+      "element": "暗",
+      "arc": "等离子",
+      "summary": "Q 开方程构建，每四次普攻接长按和 E 导出残像。",
+      "guide_path": "strategies/exe.html",
+      "combat_kit": {
+        "character": "Exe",
+        "codex_id": "exe",
+        "element": "暗",
+        "mechanism": "黯星可把低评分抬到 SS。方程构建 15 秒，E 导出上限从五升到十，残像命中缩短 E 冷却。",
+        "moves": [
+          {
+            "action": "q",
+            "label": "Q · 方程构建",
+            "protect": 13
+          },
+          {
+            "action": "a",
+            "label": "普攻攒帧",
+            "count": 4,
+            "minimum": 1.48
+          },
+          {
+            "action": "heavy",
+            "label": "第四段长按 · 纵深侵入",
+            "hold_ms": 560
+          },
+          {
+            "action": "e",
+            "label": "E · 导出残像",
+            "timeout": 0.9
+          },
+          {
+            "action": "a",
+            "label": "普攻攒帧",
+            "count": 4,
+            "minimum": 1.48
+          },
+          {
+            "action": "heavy",
+            "label": "第四段长按 · 纵深侵入",
+            "hold_ms": 560
+          },
+          {
+            "action": "e",
+            "label": "E · 导出残像",
+            "timeout": 0.9
+          },
+          {
+            "action": "a",
+            "label": "普攻攒帧",
+            "count": 4,
+            "minimum": 1.48
+          },
+          {
+            "action": "heavy",
+            "label": "第四段长按 · 纵深侵入",
+            "hold_ms": 560
+          },
+          {
+            "action": "e",
+            "label": "E · 导出残像",
+            "timeout": 0.9
+          }
+        ],
+        "role": "main_dps",
+        "priority": 48,
+        "skill_order": [
+          "q",
+          "e"
+        ],
+        "field_seconds": 10,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 15,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "kaesi",
+      "character": "卡厄斯",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 46,
+      "field_seconds": 9,
+      "burst_seconds": 8,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Chaos"
+      ],
+      "ocr_fixes": [
+        "卡厄斩"
+      ],
+      "tags": [
+        "burst",
+        "kit_0_1",
+        "km1_e",
+        "km2_q_t1500_p9000",
+        "km3_a_n2_m800",
+        "km4_heavy_h700",
+        "km5_a_n5_m2250",
+        "km6_heavy_h700",
+        "km7_e_t600"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "heavy",
+        "attack",
+        "heavy",
+        "e"
+      ],
+      "heavy_attack": {
+        "after_attacks": 2,
+        "hold_seconds": 0.7
+      },
+      "rarity": "S",
+      "element": "相",
+      "arc": "聚合",
+      "summary": "E 挂追缉，Q 后两组普攻接裁断，再检查 E。",
+      "guide_path": "strategies/kaesi.html",
+      "combat_kit": {
+        "character": "卡厄斯",
+        "codex_id": "chaos",
+        "element": "相",
+        "mechanism": "E 施加追缉许可，恶名往复在场加速积累罪状。满 1000 才会追加第二段裁断。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 追缉"
+          },
+          {
+            "action": "q",
+            "label": "Q · 恶名往复",
+            "timeout": 1.5,
+            "protect": 9
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 2,
+            "minimum": 0.8
+          },
+          {
+            "action": "heavy",
+            "label": "裁断",
+            "hold_ms": 700
+          },
+          {
+            "action": "a",
+            "label": "普攻攒罪状",
+            "count": 5,
+            "minimum": 2.25
+          },
+          {
+            "action": "heavy",
+            "label": "裁断",
+            "hold_ms": 700
+          },
+          {
+            "action": "e",
+            "label": "复查追缉 E",
+            "timeout": 0.6
+          }
+        ],
+        "role": "main_dps",
+        "priority": 46,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 9,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "aidejia",
+      "character": "埃德嘉",
+      "role": "sustain",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 91,
+      "field_seconds": 4.5,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 9,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 1.25,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Edgar"
+      ],
+      "ocr_fixes": [
+        "埃德佳"
+      ],
+      "tags": [
+        "heal",
+        "kit_0_1",
+        "km1_e_h1250_p2400",
+        "km2_q_t1400"
+      ],
+      "e_mode": "hold",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_support": {
+          "priority": 85,
+          "field_seconds": 3.5,
+          "e_hold_seconds": 0.75
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
+      "rarity": "A",
+      "element": "光",
+      "arc": "液态",
+      "summary": "长按 E 照顾低血量队友，Q 铺治疗领域。",
+      "guide_path": "strategies/aidejia.html",
+      "combat_kit": {
+        "character": "埃德嘉",
+        "codex_id": "edgar",
+        "element": "光",
+        "mechanism": "狂流持续治疗最低血量队友，按得越久冷却越长。E 或援护得钥匙，至多给治疗领域延长 3 秒。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "长 E · 狂流",
+            "protect": 2.4,
+            "hold_ms": 1250
+          },
+          {
+            "action": "q",
+            "label": "Q · 治疗领域",
+            "timeout": 1.4
+          }
+        ],
+        "role": "sustain",
+        "priority": 91,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 4.5,
+        "e_hold_seconds": 1.25,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 9,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "adele",
+      "character": "阿德勒",
+      "role": "sustain",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 89,
+      "field_seconds": 4,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 9,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Adler"
+      ],
+      "ocr_fixes": [
+        "阿德勤"
+      ],
+      "tags": [
+        "shield",
+        "dot",
+        "summon",
+        "kit_0_1",
+        "km1_e_p2000",
+        "km2_q_t1300"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "priority": 66,
+          "field_seconds": 5,
+          "skill_order": [
+            "q",
+            "e"
+          ],
+          "burst_macro": [
+            "q",
+            "e"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q"
+      ],
+      "heavy_attack": null,
+      "rarity": "A",
+      "element": "咒",
+      "arc": "聚合",
+      "summary": "E 先给前场套盾，再用 Q 召唤空若。",
+      "guide_path": "strategies/adele.html",
+      "combat_kit": {
+        "character": "阿德勒",
+        "codex_id": "adler",
+        "element": "咒",
+        "mechanism": "普攻积业至多 20 层，E 消耗业给前场盾并挂持续伤害，Q 对单可二次冲击。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 明悟之慧佑",
+            "protect": 2
+          },
+          {
+            "action": "q",
+            "label": "Q · 召唤空若",
+            "timeout": 1.3
+          }
+        ],
+        "role": "sustain",
+        "priority": 89,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 4,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 9,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "haniya",
+      "character": "哈尼娅",
+      "role": "buffer",
+      "skill_order": [
+        "q",
+        "e"
+      ],
+      "priority": 80,
+      "field_seconds": 4,
+      "burst_seconds": 0,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 9,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Haniel"
+      ],
+      "ocr_fixes": [
+        "哈尼亚"
+      ],
+      "tags": [
+        "team_buff",
+        "summon",
+        "kit_0_1",
+        "km1_q_p3000",
+        "km2_e_t2000"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": true,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "priority": 67,
+          "field_seconds": 5.5,
+          "quick_swap_after_skills": false,
+          "heavy_attack": {
+            "after_attacks": 1,
+            "hold_seconds": 0.6
+          },
+          "burst_macro": [
+            "e",
+            "q",
+            "attack",
+            "heavy"
+          ]
+        }
+      },
+      "burst_macro": [
+        "q",
+        "e"
+      ],
+      "heavy_attack": null,
+      "rarity": "A",
+      "element": "魂",
+      "arc": "固态",
+      "summary": "Q 强化合奏，E 放出咕咕子，随后让队友接场。",
+      "guide_path": "strategies/haniya.html",
+      "combat_kit": {
+        "character": "哈尼娅",
+        "codex_id": "haniel",
+        "element": "魂",
+        "mechanism": "咕咕子留场，四层和声触发合奏。Q 强化合奏并暂停音箱计时，普攻首段可派生蓄力炮。",
+        "moves": [
+          {
+            "action": "q",
+            "label": "Q · 强化领域",
+            "protect": 3
+          },
+          {
+            "action": "e",
+            "label": "E · 咕咕子",
+            "timeout": 2
+          }
+        ],
+        "role": "buffer",
+        "priority": 80,
+        "skill_order": [
+          "q",
+          "e"
+        ],
+        "field_seconds": 4,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 9,
+        "quick_swap_after_skills": true
+      }
+    },
+    {
+      "id": "haiyue",
+      "character": "海月",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 44,
+      "field_seconds": 8,
+      "burst_seconds": 5,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Mitsuki"
+      ],
+      "ocr_fixes": [
+        "海玥"
+      ],
+      "tags": [
+        "control",
+        "kit_0_1",
+        "km1_e_p6000",
+        "km2_q_t1500",
+        "km3_a_n4_m1650",
+        "km4_a_n4_m1650"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": true,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "attack"
+      ],
+      "heavy_attack": null,
+      "rarity": "A",
+      "element": "魂",
+      "arc": "等离子",
+      "summary": "先 E 开华彩，Q 聚敌后接两轮连音。",
+      "guide_path": "strategies/haiyue.html",
+      "combat_kit": {
+        "character": "海月",
+        "codex_id": "aurelia",
+        "element": "魂",
+        "mechanism": "E 华彩持续 12 秒，Q 聚敌。水母弹命中可叠加攻击增益，至多十层。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 华彩",
+            "protect": 6
+          },
+          {
+            "action": "q",
+            "label": "Q · 众声轮唱",
+            "timeout": 1.5
+          },
+          {
+            "action": "a",
+            "label": "连音",
+            "count": 4,
+            "minimum": 1.65
+          },
+          {
+            "action": "a",
+            "label": "连音",
+            "count": 4,
+            "minimum": 1.65
+          }
+        ],
+        "role": "main_dps",
+        "priority": 44,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 8,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "yi",
+      "character": "翳",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 45,
+      "field_seconds": 8,
+      "burst_seconds": 6,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Skia"
+      ],
+      "ocr_fixes": [
+        "翳羽"
+      ],
+      "tags": [
+        "control",
+        "kit_0_1",
+        "km1_e_p4000",
+        "km2_a_n1",
+        "km3_q_t1400",
+        "km4_a_n5_m2200"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 4,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "attack",
+        "q",
+        "attack"
+      ],
+      "heavy_attack": null,
+      "rarity": "A",
+      "element": "相",
+      "arc": "气态",
+      "summary": "E 入潜影，普攻脱离后开 Q 强化影刺。",
+      "guide_path": "strategies/yi.html",
+      "combat_kit": {
+        "character": "翳",
+        "codex_id": "skia",
+        "element": "相",
+        "mechanism": "每目标至多三枚影刺。E 潜影后点普攻脱离，Q 强化影刺，延滞目标可续延滞。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 尾追",
+            "protect": 4
+          },
+          {
+            "action": "a",
+            "label": "普攻出影",
+            "count": 1
+          },
+          {
+            "action": "q",
+            "label": "Q · 群犬吠形",
+            "timeout": 1.4
+          },
+          {
+            "action": "a",
+            "label": "普攻附影刺",
+            "count": 5,
+            "minimum": 2.2
+          }
+        ],
+        "role": "main_dps",
+        "priority": 45,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 8,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    },
+    {
+      "id": "bohe",
+      "character": "薄荷",
+      "role": "main_dps",
+      "skill_order": [
+        "e",
+        "q"
+      ],
+      "priority": 43,
+      "field_seconds": 7,
+      "burst_seconds": 3,
+      "ultimate_lock_seconds": 10,
+      "cooldown_recheck_seconds": 6,
+      "enhanced_e_after_q": false,
+      "repeat_e_during_burst": false,
+      "e_settle_seconds": 0.5,
+      "q_settle_seconds": 1.6,
+      "e_hold_seconds": 0.06,
+      "q_hold_seconds": 0.06,
+      "mechanics": {},
+      "is_protagonist": false,
+      "verified": "community",
+      "aliases": [
+        "Mint"
+      ],
+      "ocr_fixes": [
+        "薄何"
+      ],
+      "tags": [
+        "heavy",
+        "kit_0_1",
+        "km1_e_p3000",
+        "km2_q_t1600",
+        "km3_a_n2",
+        "km4_heavy_h950",
+        "km5_a_n5_m2000"
+      ],
+      "e_mode": "tap",
+      "q_mode": "tap",
+      "jump_attack": false,
+      "quick_swap_after_skills": false,
+      "prefer_reaction_entry": false,
+      "role_variants": {
+        "as_sub_dps": {
+          "field_seconds": 3.5,
+          "priority": 65,
+          "burst_seconds": 0,
+          "repeat_e_during_burst": false,
+          "quick_swap_after_skills": true,
+          "heavy_attack": null,
+          "burst_macro": [
+            "e",
+            "q"
+          ]
+        }
+      },
+      "burst_macro": [
+        "e",
+        "q",
+        "attack",
+        "heavy",
+        "attack"
+      ],
+      "heavy_attack": {
+        "after_attacks": 2,
+        "hold_seconds": 0.95
+      },
+      "rarity": "A",
+      "element": "灵",
+      "arc": "液态",
+      "summary": "E 折返接 Q，普攻后短暂长按旋风。",
+      "guide_path": "strategies/bohe.html",
+      "combat_kit": {
+        "character": "薄荷",
+        "codex_id": "mint",
+        "element": "灵",
+        "mechanism": "E 突进返回，Q 风刃收束。长按普攻转旋风持续耗耐，限制单次时长便于闪避。",
+        "moves": [
+          {
+            "action": "e",
+            "label": "E · 连风爪",
+            "protect": 3
+          },
+          {
+            "action": "q",
+            "label": "Q · 疾风斩",
+            "timeout": 1.6
+          },
+          {
+            "action": "a",
+            "label": "普攻",
+            "count": 2
+          },
+          {
+            "action": "heavy",
+            "label": "旋风",
+            "hold_ms": 950
+          },
+          {
+            "action": "a",
+            "label": "满分收容术",
+            "count": 5,
+            "minimum": 2
+          }
+        ],
+        "role": "main_dps",
+        "priority": 43,
+        "skill_order": [
+          "e",
+          "q"
+        ],
+        "field_seconds": 7,
+        "e_hold_seconds": 0.06,
+        "q_hold_seconds": 0.06,
+        "e_settle_seconds": 0.5,
+        "q_settle_seconds": 1.6,
+        "ultimate_lock_seconds": 10,
+        "cooldown_recheck_seconds": 6,
+        "quick_swap_after_skills": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "region": "cn",
+  "updated_at": "2026-12-27T13:42:14+08:00",
+  "version": {
+    "number": "1.6",
+    "name": "绯愿的终幕曲",
+    "start_at": "2026-12-17T11:00:00+08:00",
+    "end_at": "2027-01-28T05:59:00+08:00",
+    "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html"
+  },
+  "events": [
+    {
+      "name": "活力焕能",
+      "kind": "event",
+      "start_at": "2026-12-21T05:00:00+08:00",
+      "end_at": "2027-01-04T04:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "伊洛伊",
+      "kind": "character",
+      "rerun": true,
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-07T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "妮夏",
+      "kind": "character",
+      "rerun": false,
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-07T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "e8=Q#",
+      "kind": "weapon",
+      "rerun": false,
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-07T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "错误的门",
+      "kind": "weapon",
+      "rerun": true,
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-07T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "环期赏令",
+      "kind": "event",
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-27T23:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "异象竞逐",
+      "kind": "event",
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-28T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": "anomaly_chess"
+    },
+    {
+      "name": "昔日旧影",
+      "kind": "event",
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-28T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "潮玩特供",
+      "kind": "event",
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-28T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "环期赠礼",
+      "kind": "event",
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-28T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "露营环游记",
+      "kind": "event",
+      "start_at": "2026-12-17T11:00:00+08:00",
+      "end_at": "2027-01-28T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    },
+    {
+      "name": "零度同行",
+      "kind": "event",
+      "start_at": "2026-12-25T10:00:00+08:00",
+      "end_at": "2027-01-28T05:59:00+08:00",
+      "source": "https://yh.wanmei.com/news/gamebroad/20261216/265608.html",
+      "module": null
+    }
+  ],
+  "cycles": [
+    {
+      "name": "周本刷新",
+      "anchor": "2026-12-21T05:00:00+08:00",
+      "period_days": 7,
+      "module": "stamina",
+      "source": "https://ntegame.net/zh-cn/guides/boss-bestiary/"
+    },
+    {
+      "name": "轨外之境",
+      "anchor": "2026-12-25T05:00:00+08:00",
+      "period_days": 14,
+      "module": "trackless_realm",
+      "source": "https://www.ntestation.com/轨外之境/往期环线/16-20期特别环线",
+      "first_season": 17,
+      "first_name": "缄默环线"
+    }
+  ],
+  "code_candidates": []
+}

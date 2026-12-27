@@ -1,0 +1,365 @@
+[
+  {
+    "character": "妮夏",
+    "codex_id": "nitsa",
+    "element": "魂",
+    "mechanism": "普攻与闪反回思绪、减 E 冷却。100 思绪进超共感，三段惧形后长按将军转决心，强化 Q。暗队友可配合黯星。",
+    "moves": [
+      {"action": "e", "label": "E · 诱发恐惧", "timeout": 3.5, "required": true, "protect": 14},
+      {"action": "a", "label": "普攻减冷却", "count": 5, "minimum": 2.2},
+      {"action": "e", "label": "E · 补思绪", "timeout": 4.8, "required": true},
+      {"action": "e", "label": "E · 超共感", "timeout": 3.5, "required": true, "protect": 6.5, "minimum": 0.75},
+      {"action": "e", "label": "E · 惧形一", "timeout": 1.65, "required": true},
+      {"action": "e", "label": "E · 惧形二", "timeout": 1.65, "required": true},
+      {"action": "e", "label": "E · 惧形三", "timeout": 1.65, "required": true},
+      {"action": "heavy", "label": "三标重击 · 将军", "hold_ms": 750},
+      {"action": "q", "label": "Q · 心渊的囚兽", "minimum": 0.45, "timeout": 2.1}
+    ]
+  },
+  {
+    "character": "残虹",
+    "codex_id": "zankou",
+    "element": "咒",
+    "mechanism": "现实首两段可派生绰影。幻境普攻叠蚀心，临近结束用灭激活血宴，再接免费强化焚天。离场会解除幻境。",
+    "moves": [
+      {"action": "a", "label": "普攻起手", "count": 1, "protect": 3},
+      {"action": "heavy", "label": "重击 · 绰影", "hold_ms": 590},
+      {"action": "e", "label": "E · 乱", "timeout": 2.4, "required": true, "protect": 13, "minimum": 0.5},
+      {"action": "a", "label": "幻境普攻 · 魇舞", "count": 3},
+      {"action": "e", "label": "E · 灭", "from_e": true, "timeout": 7.9, "required": true, "minimum": 5.4},
+      {"action": "q", "label": "Q1 · 血宴", "timeout": 2.75, "required": true, "protect": 5.5},
+      {"action": "follow_q", "label": "Q2 · 焚天", "q_min": 0.95, "q_max": 5.5}
+    ]
+  },
+  {
+    "character": "黑羽",
+    "codex_id": "blackbird",
+    "element": "魂",
+    "mechanism": "常态积恶意并挂失乐羽，魔女态消耗恶意。祭火五段或无悲激活强化 E，等伤害落下再以第二段 Q 退出。",
+    "moves": [
+      {"action": "e", "label": "E · 失乐羽", "protect": 2},
+      {"action": "q", "label": "Q1 · 魔女", "timeout": 1.45, "protect": 15.8},
+      {"action": "e", "label": "普攻至祭火五段，强化 E · 渡世死焰", "after_q": true, "minimum": 3, "timeout": 5.5},
+      {"action": "e", "label": "普攻至祭火五段，强化 E · 渡世死焰", "after_q": true, "minimum": 1.9, "timeout": 3.7},
+      {"action": "e", "label": "普攻至祭火五段，强化 E · 渡世死焰", "after_q": true, "minimum": 1.9, "timeout": 3.7},
+      {"action": "follow_q", "label": "Q2 · 万火归一", "q_min": 4.3, "q_max": 16, "minimum": 1.25}
+    ],
+    "setup": true,
+    "sub_moves": [
+      {"action": "e", "label": "E · 失乐羽", "protect": 2},
+      {"action": "q", "label": "Q1 · 魔女", "timeout": 1.45, "protect": 15.8},
+      {"action": "e", "label": "普攻至祭火五段，强化 E · 渡世死焰", "after_q": true, "minimum": 3, "timeout": 5.5},
+      {"action": "follow_q", "label": "Q2 · 万火归一", "q_min": 4.3, "q_max": 16, "minimum": 1.25}
+    ]
+  },
+  {
+    "character": "真红",
+    "codex_id": "shinku",
+    "element": "光",
+    "mechanism": "Q 后升腾之赤持续 13 秒，换人会结束。清醒边缘换至多五次赤锋，末段跟进至多三次处决和龙炎。",
+    "moves": [
+      {"action": "e", "label": "E · 高速突破"},
+      {"action": "q", "label": "Q1 · 沸血赤红", "timeout": 2.4, "protect": 16},
+      {"action": "e", "label": "普攻蓄力，强化 E · 赤锋 1", "after_q": true, "minimum": 1.8, "timeout": 3.1, "q_max": 11.2},
+      {"action": "e", "label": "普攻蓄力，强化 E · 赤锋 2", "after_q": true, "minimum": 1.3, "timeout": 2.15, "q_max": 11.2},
+      {"action": "e", "label": "普攻蓄力，强化 E · 赤锋 3", "after_q": true, "minimum": 1.3, "timeout": 2.15, "q_max": 11.2},
+      {"action": "e", "label": "普攻蓄力，强化 E · 赤锋 4", "after_q": true, "minimum": 1.3, "timeout": 2.15, "q_max": 11.2},
+      {"action": "e", "label": "普攻蓄力，强化 E · 赤锋 5", "after_q": true, "minimum": 1.3, "timeout": 2.15, "q_max": 11.2},
+      {"action": "follow_q", "label": "处决 Q 1", "q_min": 10, "q_max": 14.2, "minimum": 0.42},
+      {"action": "follow_q", "label": "处决 Q 2", "q_min": 10, "q_max": 14.2, "minimum": 0.42},
+      {"action": "follow_q", "label": "处决 Q 3", "q_min": 10, "q_max": 14.2, "minimum": 0.42},
+      {"action": "follow_q", "label": "Q · 龙炎", "q_min": 11.5, "q_max": 16, "minimum": 0.42}
+    ]
+  },
+  {
+    "character": "明音凛",
+    "codex_id": "akane-rin",
+    "element": "相",
+    "mechanism": "点按 E 对单，长按对群。已有泛音列或音域且弦能达到 30 才能共振。华彩 4 秒后至 20 秒内手动收尾。",
+    "moves": [
+      {"action": "q", "label": "Q1 · 华彩", "protect": 12},
+      {"action": "e", "label": "E · 建立泛音列或音域", "timeout": 2.3},
+      {"action": "e", "label": "普攻攒弦能，强化 E · 同调共振", "after_q": true, "minimum": 3.2, "timeout": 8.5},
+      {"action": "follow_q", "label": "Q2 · 音障爆鸣", "q_min": 4, "q_max": 20, "minimum": 0.65, "timeout": 3.1}
+    ]
+  },
+  {
+    "character": "曳尔沐",
+    "codex_id": "elyms",
+    "element": "光",
+    "mechanism": "弱信号连 E 升中等，错频末段再接 E 升强。Q 重置信号，为全队加攻和追加伤害，后台触发追忆。",
+    "moves": [
+      {"action": "e", "label": "E · 离去的人们", "protect": 6},
+      {"action": "e", "label": "E · 不连续的存在", "timeout": 1.45},
+      {"action": "a", "label": "错频故障", "count": 3, "minimum": 1.15},
+      {"action": "e", "label": "强化 E · 对你说再见", "timeout": 1.25, "minimum": 0.35},
+      {"action": "q", "label": "Q · 昨日光景", "timeout": 1.25}
+    ]
+  },
+  {
+    "character": "伊洛伊",
+    "codex_id": "iroi",
+    "element": "灵",
+    "mechanism": "短 E 治疗加攻，梦境内蓄力不耗臆想。Q 后下落时长按再点按尝试浮游炮，离场交给输出。",
+    "moves": [
+      {"action": "e", "label": "短 E · 治疗", "protect": 4},
+      {"action": "q", "label": "Q · 梦境", "timeout": 1.8, "protect": 3.8},
+      {"action": "heavy", "label": "下落长按普攻", "hold_ms": 710, "after_q": true, "q_max": 2.5},
+      {"action": "a", "label": "弹起点按", "count": 1, "after_q": true}
+    ]
+  },
+  {
+    "character": "安魂曲",
+    "codex_id": "lacrimosa",
+    "element": "暗",
+    "mechanism": "噩梦上限 10 层。短 E 沿用当前复制技或原技能，原技能可衔接第五段。冷却中五次普攻可追加一次原技能。",
+    "moves": [
+      {"action": "q", "label": "Q · 最终审判", "protect": 3.8},
+      {"action": "e", "label": "短 E · 原技或复制技", "timeout": 3.3},
+      {"action": "a", "label": "普攻叠噩梦", "count": 5, "minimum": 1.9},
+      {"action": "e", "label": "复查额外 E", "timeout": 0.9}
+    ],
+    "sub_moves": [
+      {"action": "q", "label": "Q · 最终审判", "protect": 3.8},
+      {"action": "e", "label": "短 E · 原技或复制技", "timeout": 3.3},
+      {"action": "a", "label": "衔接普攻", "count": 1}
+    ]
+  },
+  {
+    "character": "浔",
+    "codex_id": "hotori",
+    "element": "光",
+    "mechanism": "时计超过 60 可用 E 记录接下来 5 秒内队友技能，最多三人。蓄满 120 后 Q 回放，时停内打太刀至十段。",
+    "moves": [
+      {"action": "q", "label": "满时计 Q · 回放", "protect": 7},
+      {"action": "a", "label": "时停太刀", "count": 10, "minimum": 3.2, "after_q": true},
+      {"action": "e", "label": "非满时计 E · 记录", "when_q_dark": true, "protect": 1}
+    ]
+  },
+  {
+    "character": "娜娜莉",
+    "codex_id": "nanally",
+    "element": "灵",
+    "mechanism": "权柄至多 12 秒，换人或重复 E 会解除。Q 召副手，普攻一、二、三、五段与闪反可派生重拳。",
+    "moves": [
+      {"action": "e", "label": "E · 权柄", "stance": 12},
+      {"action": "q", "label": "Q · 副手", "timeout": 1.55},
+      {"action": "a", "label": "普攻", "count": 3, "minimum": 1.25},
+      {"action": "heavy", "label": "长按 · 重拳", "hold_ms": 760},
+      {"action": "a", "label": "普攻", "count": 3, "minimum": 1.25},
+      {"action": "heavy", "label": "长按 · 重拳", "hold_ms": 760},
+      {"action": "a", "label": "普攻", "count": 3, "minimum": 1.25},
+      {"action": "heavy", "label": "长按 · 重拳", "hold_ms": 760}
+    ]
+  },
+  {
+    "character": "九原",
+    "codex_id": "jiuyuan",
+    "element": "灵",
+    "mechanism": "E 聚怪、缔约并得四颗玫约子弹。长按持续射击，Q 统一清算，创生花能补缔约与清算。",
+    "moves": [
+      {"action": "e", "label": "E · 情报猎手", "protect": 4},
+      {"action": "a", "label": "普攻", "count": 1},
+      {"action": "heavy", "label": "长按连射", "hold_ms": 850},
+      {"action": "q", "label": "Q · 终局清账", "timeout": 0.65}
+    ]
+  },
+  {
+    "character": "早雾",
+    "codex_id": "sakiri",
+    "element": "咒",
+    "mechanism": "Q 给队友加攻，再短 E 聚怪。浮空与压制对首领无效，不预设减防成功。",
+    "moves": [
+      {"action": "q", "label": "Q · 全队加攻", "protect": 3},
+      {"action": "e", "label": "短 E · 打嗝", "hold_ms": 60, "timeout": 2.2}
+    ]
+  },
+  {
+    "character": "哈索尔",
+    "codex_id": "hathor",
+    "element": "相",
+    "mechanism": "E 获取两层闪送之力。紧急派送中不再获取，切人即解除，按亮起的轮转打击消耗。",
+    "moves": [
+      {"action": "e", "label": "E · 空中指令", "protect": 2},
+      {"action": "q", "label": "Q · 铁骑速递", "timeout": 1.6, "protect": 5},
+      {"action": "e", "label": "强化 E · 轮转 1", "after_q": true, "timeout": 2},
+      {"action": "e", "label": "强化 E · 轮转 2", "after_q": true, "timeout": 1.05},
+      {"action": "e", "label": "强化 E · 轮转 3", "after_q": true, "timeout": 1.05},
+      {"action": "e", "label": "强化 E · 轮转 4", "after_q": true, "timeout": 1.05}
+    ]
+  },
+  {
+    "character": "哈尼娅",
+    "codex_id": "haniel",
+    "element": "魂",
+    "mechanism": "咕咕子留场，四层和声触发合奏。Q 强化合奏并暂停音箱计时，普攻首段可派生蓄力炮。",
+    "moves": [
+      {"action": "q", "label": "Q · 强化领域", "protect": 3},
+      {"action": "e", "label": "E · 咕咕子", "timeout": 2}
+    ]
+  },
+  {
+    "character": "Exe",
+    "codex_id": "exe",
+    "element": "暗",
+    "mechanism": "黯星可把低评分抬到 SS。方程构建 15 秒，E 导出上限从五升到十，残像命中缩短 E 冷却。",
+    "moves": [
+      {"action": "q", "label": "Q · 方程构建", "protect": 13},
+      {"action": "a", "label": "普攻攒帧", "count": 4, "minimum": 1.48},
+      {"action": "heavy", "label": "第四段长按 · 纵深侵入", "hold_ms": 560},
+      {"action": "e", "label": "E · 导出残像", "timeout": 0.9},
+      {"action": "a", "label": "普攻攒帧", "count": 4, "minimum": 1.48},
+      {"action": "heavy", "label": "第四段长按 · 纵深侵入", "hold_ms": 560},
+      {"action": "e", "label": "E · 导出残像", "timeout": 0.9},
+      {"action": "a", "label": "普攻攒帧", "count": 4, "minimum": 1.48},
+      {"action": "heavy", "label": "第四段长按 · 纵深侵入", "hold_ms": 560},
+      {"action": "e", "label": "E · 导出残像", "timeout": 0.9}
+    ]
+  },
+  {
+    "character": "异能者·零",
+    "codex_id": "zero",
+    "element": "光",
+    "mechanism": "E 在连斩后跃起发炮，接环合交给队友。盈蓄期间驻场角色获能时回血。",
+    "moves": [
+      {"action": "e", "label": "E · 连斩接异能炮", "protect": 2.8},
+      {"action": "q", "label": "Q · 奇零除尽", "minimum": 1.15, "timeout": 2.5}
+    ],
+    "setup": true
+  },
+  {
+    "character": "达芙蒂尔",
+    "codex_id": "daffodill",
+    "element": "暗",
+    "mechanism": "Q 未充满时重击补能，开 Q 植入洞察。队友援护叠同振，满两层换如响斯应。",
+    "moves": [
+      {"action": "heavy", "label": "缺能重击", "hold_ms": 630, "when_q_dark": true, "protect": 3.6},
+      {"action": "q", "label": "Q · 洞察", "timeout": 1.1, "protect": 2.8},
+      {"action": "e", "label": "E · 同振或如响斯应", "timeout": 2.5}
+    ]
+  },
+  {
+    "character": "卡厄斯",
+    "codex_id": "chaos",
+    "element": "相",
+    "mechanism": "E 施加追缉许可，恶名往复在场加速积累罪状。满 1000 才会追加第二段裁断。",
+    "moves": [
+      {"action": "e", "label": "E · 追缉"},
+      {"action": "q", "label": "Q · 恶名往复", "timeout": 1.5, "protect": 9},
+      {"action": "a", "label": "普攻", "count": 2, "minimum": 0.8},
+      {"action": "heavy", "label": "裁断", "hold_ms": 700},
+      {"action": "a", "label": "普攻攒罪状", "count": 5, "minimum": 2.25},
+      {"action": "heavy", "label": "裁断", "hold_ms": 700},
+      {"action": "e", "label": "复查追缉 E", "timeout": 0.6}
+    ]
+  },
+  {
+    "character": "灵可",
+    "codex_id": "linko",
+    "element": "灵",
+    "mechanism": "过载可合击三次。E 轮盘需游戏内自动释放设置或实测适配器。当前只开 Q 和普攻积谐频，不盲选队友。",
+    "moves": [
+      {"action": "q", "label": "Q · 超负荷共鸣", "protect": 4},
+      {"action": "a", "label": "普攻积谐频", "count": 5, "minimum": 2},
+      {"action": "heavy", "label": "长按 · 大巴掌", "hold_ms": 510}
+    ]
+  },
+  {
+    "character": "法帝娅",
+    "codex_id": "fadia",
+    "element": "魂",
+    "mechanism": "E 标记生命上限最高目标，敌神者回复生命后可追击五段。切人或其他技能会终止追击。",
+    "moves": [
+      {"action": "e", "label": "E · 破灭体验", "protect": 2},
+      {"action": "q", "label": "Q · 敌神者", "timeout": 1.25, "protect": 5},
+      {"action": "a", "label": "追击", "count": 5, "minimum": 2.45, "after_q": true}
+    ]
+  },
+  {
+    "character": "白藏",
+    "codex_id": "baicang",
+    "element": "咒",
+    "mechanism": "普攻命中三次生祝。第一、二段后长按出横向咒令，第三段后出纵向咒令，重击后 E 生詈字。",
+    "moves": [
+      {"action": "q", "label": "Q · 言灵领域", "protect": 7},
+      {"action": "a", "label": "普攻", "count": 3, "minimum": 1.1},
+      {"action": "heavy", "label": "纵向咒令", "hold_ms": 600},
+      {"action": "e", "label": "E · 如此罪状", "timeout": 1.1},
+      {"action": "a", "label": "普攻", "count": 2, "minimum": 0.8},
+      {"action": "heavy", "label": "横向咒令", "hold_ms": 600},
+      {"action": "e", "label": "复查派生 E", "timeout": 0.9}
+    ]
+  },
+  {
+    "character": "小吱",
+    "codex_id": "chiz",
+    "element": "光",
+    "mechanism": "金谷市场持续 7 秒。只点按有充能的 E，空仓、半仓、满仓至多三次。普攻与荒谷补金谷。",
+    "moves": [
+      {"action": "q", "label": "Q · 金谷市场", "protect": 7},
+      {"action": "a", "label": "普攻", "count": 1},
+      {"action": "e", "label": "点 E · 空仓", "timeout": 1.3, "hold_ms": 60},
+      {"action": "e", "label": "点 E · 半仓", "timeout": 1.3, "hold_ms": 60},
+      {"action": "e", "label": "点 E · 满仓", "timeout": 1.3, "hold_ms": 60},
+      {"action": "a", "label": "普攻", "count": 2},
+      {"action": "heavy", "label": "长按 · 荒谷", "hold_ms": 560}
+    ]
+  },
+  {
+    "character": "阿德勒",
+    "codex_id": "adler",
+    "element": "咒",
+    "mechanism": "普攻积业至多 20 层，E 消耗业给前场盾并挂持续伤害，Q 对单可二次冲击。",
+    "moves": [
+      {"action": "e", "label": "E · 明悟之慧佑", "protect": 2},
+      {"action": "q", "label": "Q · 召唤空若", "timeout": 1.3}
+    ]
+  },
+  {
+    "character": "埃德嘉",
+    "codex_id": "edgar",
+    "element": "光",
+    "mechanism": "狂流持续治疗最低血量队友，按得越久冷却越长。E 或援护得钥匙，至多给治疗领域延长 3 秒。",
+    "moves": [
+      {"action": "e", "label": "长 E · 狂流", "protect": 2.4, "hold_ms": 1250},
+      {"action": "q", "label": "Q · 治疗领域", "timeout": 1.4}
+    ]
+  },
+  {
+    "character": "海月",
+    "codex_id": "aurelia",
+    "element": "魂",
+    "mechanism": "E 华彩持续 12 秒，Q 聚敌。水母弹命中可叠加攻击增益，至多十层。",
+    "moves": [
+      {"action": "e", "label": "E · 华彩", "protect": 6},
+      {"action": "q", "label": "Q · 众声轮唱", "timeout": 1.5},
+      {"action": "a", "label": "连音", "count": 4, "minimum": 1.65},
+      {"action": "a", "label": "连音", "count": 4, "minimum": 1.65}
+    ]
+  },
+  {
+    "character": "翳",
+    "codex_id": "skia",
+    "element": "相",
+    "mechanism": "每目标至多三枚影刺。E 潜影后点普攻脱离，Q 强化影刺，延滞目标可续延滞。",
+    "moves": [
+      {"action": "e", "label": "E · 尾追", "protect": 4},
+      {"action": "a", "label": "普攻出影", "count": 1},
+      {"action": "q", "label": "Q · 群犬吠形", "timeout": 1.4},
+      {"action": "a", "label": "普攻附影刺", "count": 5, "minimum": 2.2}
+    ]
+  },
+  {
+    "character": "薄荷",
+    "codex_id": "mint",
+    "element": "灵",
+    "mechanism": "E 突进返回，Q 风刃收束。长按普攻转旋风持续耗耐，限制单次时长便于闪避。",
+    "moves": [
+      {"action": "e", "label": "E · 连风爪", "protect": 3},
+      {"action": "q", "label": "Q · 疾风斩", "timeout": 1.6},
+      {"action": "a", "label": "普攻", "count": 2},
+      {"action": "heavy", "label": "旋风", "hold_ms": 950},
+      {"action": "a", "label": "满分收容术", "count": 5, "minimum": 2}
+    ]
+  }
+]

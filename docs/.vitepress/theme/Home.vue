@@ -1,9 +1,10 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { ArrowRight, Download, Monitor, Server } from '@lucide/vue'
+import { ArrowRight, CalendarDays, Download, Monitor, Server } from '@lucide/vue'
 import { desktopVersion } from '../../../lib/desktop.mjs'
 import pinned from '../../../data/desktop.json'
+import { version } from '../../../data/calendar.json'
 import WeeklyExample from './components/WeeklyExample.vue'
 import DesktopDownload from './components/DesktopDownload.vue'
 import ProductGallery from './components/ProductGallery.vue'
@@ -49,6 +50,11 @@ async function copyLink() {
               <template v-else-if="client">电脑装好后，手机也能管日常。</template>
               <template v-else>长按复制链接，发到电脑上下载。</template>
             </div>
+          </div>
+          <div class="home-tools">
+            <a :href="withBase('/calendar/')"><CalendarDays :size="16" aria-hidden="true"/>{{ version.number }} 活动日历</a>
+            <a :href="withBase('/strategies/')">0+1 自动出招</a>
+            <a :href="withBase('/codes/')">兑换码</a>
           </div>
         </div>
         <WeeklyExample/>
@@ -121,6 +127,9 @@ async function copyLink() {
 .hero-actions .nas-link { border-color:var(--vp-c-divider) }
 .hero-actions :active { transform:scale(.985); transition-duration:80ms }
 .hero-meta { margin-top:22px; font-size:14px; line-height:1.9 }
+.home-tools { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:12px; font-size:14px; color:var(--action) }
+.home-tools a { display:flex; align-items:center; gap:6px; font-weight:600; min-height:32px }
+.home-tools a:hover { text-decoration:underline; text-underline-offset:4px }
 .hero-actions .phone-action,.phone-meta { display:none }
 .home-section { margin-top:88px; scroll-margin-top:calc(var(--vp-nav-height) + 16px) }
 .gallery-top h2,.portal .desktop-download h2 { font-size:clamp(26px,2.4vw,32px); line-height:1.35; font-weight:710; letter-spacing:-.02em }
