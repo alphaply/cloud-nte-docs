@@ -52,6 +52,10 @@
   .VPNavBarSearch .DocSearch-Button-Placeholder {padding-right:0}
   .VPNavBar .VPNavBarMenuLink {padding-inline:8px}
 }
+@media(min-width:768px) and (max-width:820px) {
+  .VPNavBar .VPNavBarSearch .DocSearch-Button-Placeholder {display:none}
+  .VPNavBar .VPNavBarSearch .DocSearch-Search-Icon {margin-right:0}
+}
 @media(max-width:767px) {
   :root {--vp-nav-height:60px}
   .VPNavBarTitle .logo {width:28px;height:28px;margin-right:8px}

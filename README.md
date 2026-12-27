@@ -70,6 +70,8 @@ diff -r dist/nas/downloads dist/pages/downloads
 
 ### 日常配置与公告
 
+- [日常方案与时长规划](docs/presets/index.md)直接读取[预设源](data/presets.json)。每个方案用两套互补的星期覆盖全周，周日版或展柜版已经包含日常。排球周赛模式、店长关卡与官网兑换开关沿用本地设置。四键站点的预设文件可单独读取，助手的常规同步仍只读取清单中列出的内容。
+- [耗时和预算](lib/preset-planner.mjs)只在文档中使用。邮件和兑换码分项计时，每个时段计一次进场，官网检查不计时。周本三次共加 3 分钟，另按每天 1 分钟预留加载波动。改动模块或基准后用[预算测试](tests/preset-planner.test.mjs)复核 7 天和含 4、5 个周日的 30 天。
 - 编辑源是数组。[校验规则](lib/player-catalog.mjs)和[契约测试](tests/player-catalog.test.mjs)对应助手的 [v2 契约](https://github.com/alphaply/cloud-nte-script/blob/main/docs/contracts/remote-catalog-v2.md)。预设上限 64 KiB、1–24 套。保留同一语义的 ID，按展示顺序排列。星期为 1–7，模块不重复，`cloud_check` 只能放第一项。
 - `coffee` 只可设置 `coffee_wait_seconds`（整数 8–180）。`stamina` 只可设置布尔项 `auto_weekly_first`、`prefer_game_cultivation`、`prefer_double_claim` 和整数项 `stamina_budget`、`stamina_reserve`（0–3000）。其他模块省略 `params` 或填 `{}`。账号常用配置会继续生效，严禁下发出价、登录信息、时刻、脚本、文件路径或任意操作。
 - 公告上限 32 KiB、0–32 条。无公告时填 `[]`。版本介绍、活动提醒用 `info`，维护等重要事项用 `warning`。开始时刻包含在内，结束时刻不含。可选版本上下界按**脚本版本**数字分段比较，含上下界。不限版本可省略。`guide_path` 仅允许站内相对路径，构建会核对目标页面。正文使用单行纯文本，不要写 HTML。

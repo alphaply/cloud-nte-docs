@@ -47,7 +47,7 @@ const guides = [
     link('Docker 与 NAS','/guide/docker'), link('首次登录与运行','/guide/login')
   ]},
   { text:'设置助手', items:[
-    link('安排每周计划','/guide/week'),link('日常模块怎么选','/guide/modules'),
+    link('日常方案与时长规划','/presets/'),link('安排每周计划','/guide/week'),link('日常模块怎么选','/guide/modules'),
     link('清体力与周本','/guide/stamina'),link('运行结果与诊断台','/guide/logs'),
     link('常见问题','/guide/faq')
   ]},
@@ -83,7 +83,7 @@ export default defineConfig({
   themeConfig:{
     logo:'/mark.svg',
     siteTitle:'云异环助手',
-    nav:[link('下载','/#download'),link('使用指南','/guide/'),link('配队与策略','/strategies/'),link('活动日历','/calendar/'),link('兑换码','/codes/'),link('常见问题','/guide/faq')],
+    nav:[link('下载','/#download'),link('使用指南','/guide/'),link('日常方案','/presets/'),link('配队与策略','/strategies/'),link('活动日历','/calendar/'),link('兑换码','/codes/'),link('常见问题','/guide/faq')],
     sidebar:{'/guide/':guides,'/strategies/':strategies},
     socialLinks:[{icon:'github',link:release.repo,ariaLabel:'助手源码'}],
     outline:{level:[2,3],label:'本页目录'}, docFooter:{prev:'上一篇',next:'下一篇'},
@@ -106,6 +106,15 @@ export default defineConfig({
           options:{tokenize: text => text.match(/[a-z0-9]+|[\u3400-\u9fff]/gi) || []},
           searchOptions:{combineWith:'AND',fuzzy:false,prefix:true},
           _splitIntoSections(file){
+            if (file.replaceAll('\\','/').endsWith('/presets/index.md')) {
+              const title = '日常方案与时长规划'
+              return [
+                { titles:[title], text:'每天 15 分钟 免费云时长 零氪 家用 PC NAS 98 元 28 天畅玩卡', anchor:'' },
+                { titles:[title,'每日 100 活跃'], text:'清体力 击敌 一咖舍 家具 赠礼', anchor:'activity' },
+                { titles:[title,'自动领取'], text:'畅玩卡 自动兑换 临期礼包', anchor:'cloud' },
+                ...read('presets').map(p => ({ titles:[title,p.name], text:p.audience + ' ' + p.description, anchor:p.id }))
+              ]
+            }
             if (file.replaceAll('\\','/').endsWith('/codes/index.md')) {
               return [{titles:['兑换码速查'],text:'兑换码 礼包码 兑换入口 领取奖励',
                 anchor:''}, ...codes.map(c=>({titles:['兑换码', c.region+' · '+c.code],

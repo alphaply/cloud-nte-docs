@@ -52,6 +52,7 @@ async function copyLink() {
             </div>
           </div>
           <div class="home-tools">
+            <a :href="withBase('/presets/')">日常方案</a>
             <a :href="withBase('/calendar/')"><CalendarDays :size="16" aria-hidden="true"/>{{ version.number }} 活动日历</a>
             <a :href="withBase('/strategies/')">0+1 自动出招</a>
             <a :href="withBase('/codes/')">兑换码</a>

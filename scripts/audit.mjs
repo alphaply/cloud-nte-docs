@@ -6,6 +6,7 @@ import { siteBase } from '../lib/base.mjs'
 import desktop from '../data/desktop.json' with { type: 'json' }
 import characters from '../data/characters.json' with { type: 'json' }
 import calendar from '../data/calendar.json' with { type: 'json' }
+import presets from '../data/presets.json' with { type: 'json' }
 import debuts from '../data/character-releases.json' with { type: 'json' }
 import { downloadLinks, platforms, releasesPage } from '../lib/desktop.mjs'
 
@@ -70,6 +71,15 @@ for (const value of ['id="download"','href="#download"','id="devices"','下载�
   assert(home.includes(value), 'Incomplete home SSR: '+value)
 }
 const visibleText = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, '')
+const planner = html.get('presets/index.html')
+assert(home.includes('href="' + base + 'presets/"') && planner, '日常方案入口缺失')
+assert(planner.includes('href="' + base + 'downloads/presets.json"'), '预设下载路径不正确')
+for (const { id, name } of presets) {
+  assert(planner.includes('id="' + id + '"') && visibleText(planner).includes(name), '日常方案缺少 ' + name)
+}
+for (const text of ['105 分钟','100活跃度','领取临期礼包','28 天不限时','锄大地 v2','排球周赛']) {
+  assert(visibleText(planner).includes(text), '日常方案缺少 ' + text)
+}
 const calendarPage = html.get('calendar/index.html')
 assert(home.includes('href="' + base + 'calendar/"') && calendarPage, '活动日历入口缺失')
 for (const label of [calendar.version.name, ...calendar.events.map(e => e.name), ...calendar.cycles.map(c => c.name), '国服兑换码']) {
