@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { cnTime, nextCycle, remaining, status } from '../lib/calendar.mjs'
+import {
+  cnTime, endTime, eventGroups, nextCycle, remaining, status, timelineAxis, timelineBar, timePosition
+} from '../lib/calendar.mjs'
 import { collect, extractArticle, validateCalendar } from '../lib/calendar-sync.mjs'
 import { syncCalendar } from '../scripts/calendar.mjs'
 import calendar from '../data/calendar.json' with { type: 'json' }
@@ -92,4 +94,51 @@ test('CN deadline minutes, weekly and fortnightly boundaries do not depend on th
   assert.equal(nextCycle(season,reset).season,18)
   assert.equal(nextCycle(season,reset).title,null)
   validateCalendar(calendar)
+})
+
+test('the version axis spans precise endpoints and marks Beijing weeks across New Year', () => {
+  const axis = timelineAxis(version, [])
+  assert.equal(axis.start, Date.parse(version.start_at))
+  assert.equal(axis.end, Date.parse('2027-01-28T06:00:00+08:00'))
+  assert.deepEqual(axis.ticks.map(t => t.label), ['12/17','12/24','12/31','01/07','01/14','01/21','01/28'])
+  assert.equal(axis.ticks[3].at, timePosition(Date.parse('2027-01-07T00:00:00+08:00'), axis))
+  assert.equal(timePosition(axis.start - 1, axis), 0)
+  assert.equal(timePosition((axis.start + axis.end) / 2, axis), 50)
+  assert.equal(timePosition(axis.end + 1, axis), 100)
+  assert.deepEqual(timelineBar(version, axis, axis.start), { from:0, to:100, elapsed:0 })
+  assert.deepEqual(timelineBar(version, axis, axis.end), { from:0, to:100, elapsed:100 })
+})
+
+test('outlying events extend the axis in both directions, down to the minute', () => {
+  const period = { start_at:'2026-12-31T23:30:00+08:00', end_at:'2027-01-01T00:29:00+08:00' }
+  const before = { ...period, start_at:'2026-12-31T23:00:00+08:00' }
+  const after = { ...period, end_at:'2027-01-01T00:59:00+08:00' }
+  const axis = timelineAxis(period, [before, after])
+  assert.deepEqual(axis.ticks, [{ at:0, label:'12/31' }, { at:100, label:'01/01' }])
+  assert.deepEqual(timelineBar(period, axis, Date.parse('2027-01-01T00:00:00+08:00')),
+    { from:25, to:75, elapsed:50 })
+  assert.equal(timelineBar(period, axis, axis.start).elapsed, 0)
+  assert.equal(timelineBar(period, axis, axis.end).elapsed, 100)
+  assert.ok(timelineBar(period, axis, endTime(period) - 1).elapsed < 100)
+  assert.equal(timelineBar(period, axis, endTime(period)).elapsed, 100)
+  const lastHour = { ...before, end_at:'2026-12-31T23:59:00+08:00' }
+  assert.deepEqual(timelineAxis(lastHour, []).ticks.map(t => t.label), ['23:00', '23:59'])
+})
+
+test('filters retain both banner kinds, the original deadline order and finished events', () => {
+  const items = [{ kind:'weapon' }, { kind:'event', state:'已结束' }, { kind:'character' }, { kind:'event' }]
+  const banners = { name:'卡池', items:[items[0], items[2]] }
+  const events = { name:'限时活动', items:[items[1], items[3]] }
+  assert.deepEqual(eventGroups(items), [banners, events])
+  assert.deepEqual(eventGroups(items, '卡池'), [banners])
+  assert.deepEqual(eventGroups(items, '限时活动'), [events])
+  assert.deepEqual(eventGroups(events.items, '卡池'), [])
+  assert.deepEqual(eventGroups([]), [])
+})
+
+test('compact countdown keeps minute precision in the final day', () => {
+  assert.equal(remaining(now + 38 * 3600000, now, true), '1 天 14 时')
+  assert.equal(remaining(now + 75 * 60000, now, true), '01 时 15 分')
+  assert.equal(remaining(now + 1, now, true), '00 时 01 分')
+  assert.equal(remaining(now, now, true), '已结束')
 })
