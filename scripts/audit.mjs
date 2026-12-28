@@ -7,6 +7,7 @@ import desktop from '../data/desktop.json' with { type: 'json' }
 import characters from '../data/characters.json' with { type: 'json' }
 import calendar from '../data/calendar.json' with { type: 'json' }
 import presets from '../data/presets.json' with { type: 'json' }
+import { plans } from '../lib/preset-planner.mjs'
 import debuts from '../data/character-releases.json' with { type: 'json' }
 import { downloadLinks, platforms, releasesPage } from '../lib/desktop.mjs'
 
@@ -74,11 +75,15 @@ const visibleText = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '
 const planner = html.get('presets/index.html')
 assert(home.includes('href="' + base + 'presets/"') && planner, '日常方案入口缺失')
 assert(planner.includes('href="' + base + 'downloads/presets.json"'), '预设下载路径不正确')
-for (const { id, name } of presets) {
-  assert(planner.includes('id="' + id + '"') && visibleText(planner).includes(name), '日常方案缺少 ' + name)
+const plannerText = visibleText(planner)
+for (const { id } of presets) assert(planner.includes('id="' + id + '"'), '缺少原预设锚点 ' + id)
+for (const { id, name } of plans) {
+  assert(planner.includes('id="plan-' + id + '"') && plannerText.includes(name), '缺少整周方案 ' + name)
 }
-for (const text of ['105 分钟','100活跃度','领取临期礼包','28 天不限时','锄大地 v2','排球周赛']) {
-  assert(visibleText(planner).includes(text), '日常方案缺少 ' + text)
+assert.doesNotMatch(plannerText, /即刻落槌 · 收益与藏品|排球周赛单跑|周日再兑码/)
+for (const text of ['105 分钟','100活跃度','领取临期礼包','28 天不限时','锄大地 v2','排球周赛',
+  '都市活力 1-1','周常联赛','预留不足','检查兑换码 → 邮件与登录奖励']) {
+  assert(plannerText.includes(text), '日常方案缺少 ' + text)
 }
 const calendarPage = html.get('calendar/index.html')
 assert(home.includes('href="' + base + 'calendar/"') && calendarPage, '活动日历入口缺失')

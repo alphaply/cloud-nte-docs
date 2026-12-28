@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { siteBase } from '../../lib/base.mjs'
+import { byId, plans } from '../../lib/preset-planner.mjs'
 const read = name => JSON.parse(readFileSync(new URL('../../data/' + name + '.json',import.meta.url)))
 const release = read('release'), characters = read('characters'), codes = read('codes')
 // Only the display order goes to the picker. Keep source URLs out of the
@@ -108,11 +109,14 @@ export default defineConfig({
           _splitIntoSections(file){
             if (file.replaceAll('\\','/').endsWith('/presets/index.md')) {
               const title = '日常方案与时长规划'
+              const city = byId['city-vitality-fast']
               return [
                 { titles:[title], text:'每天 15 分钟 免费云时长 零氪 家用 PC NAS 98 元 28 天畅玩卡', anchor:'' },
                 { titles:[title,'每日 100 活跃'], text:'清体力 击敌 一咖舍 家具 赠礼', anchor:'activity' },
                 { titles:[title,'自动领取'], text:'畅玩卡 自动兑换 临期礼包', anchor:'cloud' },
-                ...read('presets').map(p => ({ titles:[title,p.name], text:p.audience + ' ' + p.description, anchor:p.id }))
+                ...plans.map(p => ({ titles:[title,p.name], anchor:'plan-' + p.id,
+                  text:'整周计划 每日兑换码 邮件 登录奖励 清体力 周常联赛 ' + p.summary })),
+                { titles:[title,city.name], text:city.description, anchor:city.id }
               ]
             }
             if (file.replaceAll('\\','/').endsWith('/codes/index.md')) {

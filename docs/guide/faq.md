@@ -50,9 +50,9 @@ Docker 先查镜像有没有拉取成功，再看容器健康状态和[内存占
 
 ## 同步后只有内置预设，也没公告 {#catalog}
 
-本站的四键清单不同步预设和公告。可以对照[日常方案](../presets/index.md#plans)，在助手里[手动排班](./week.md#custom)。
+未能获取[推荐预设](./week.md#presets)时，助手会使用内置方案。旧版若只显示日程片段，可对照[日常方案](../presets/index.md#plans)，[按模块补齐缺项](./week.md#custom)。
 
-用其他来源时，先在[在线资源](../strategies/settings.md#sync)查上次同步时间。只有当前脚本版本适用、仍在有效期内的未读公告才会显示。
+可在[在线资源](../strategies/settings.md#sync)查看上次同步时间。只有当前脚本版本适用、仍在有效期内的未读公告才会显示。
 
 ## 兑换码无效 {#codes}
 

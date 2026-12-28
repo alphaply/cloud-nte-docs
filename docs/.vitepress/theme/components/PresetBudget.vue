@@ -7,8 +7,10 @@ import { freeBudget, plans } from '../../../../lib/preset-planner.mjs'
 const days = ref(7)
 const sundays = ref(4)
 const rows = computed(() => plans.filter(p => p.id !== 'pass').map(plan => ({
-  id:plan.id, ...freeBudget(plan, days.value, days.value === 7 ? 1 : sundays.value)
+  id:plan.id, label:plan.id==='pc'?'家用 PC':'NAS 极简',
+  ...freeBudget(plan, days.value, days.value === 7 ? 1 : sundays.value)
 })))
+const lowReserve = computed(() => rows.value.filter(r => r.left < r.reserve))
 const ticks = computed(() => days.value === 7 ? [0, 15, 30, 45, 60, 75, 90, 105] : [0, 90, 180, 270, 360, 450])
 const percent = value => value / rows.value[0].limit * 100 + '%'
 </script>
@@ -36,7 +38,7 @@ const percent = value => value / rows.value[0].limit * 100 + '%'
           <div class="ticks">
             <span v-for="n in ticks" :key="n" :style="{left:percent(n)}">{{ n }}<template v-if="n===rows[0].limit"> 分钟</template></span>
           </div>
-          <span>剩余时长</span>
+          <span>预计余量</span>
         </div>
         <div class="plot">
           <div class="grid" aria-hidden="true">
@@ -45,22 +47,22 @@ const percent = value => value / rows.value[0].limit * 100 + '%'
           <div v-for="r in rows" :key="r.id" class="row" :class="r.id">
             <div class="identity">
               <component :is="r.id==='pc'?Monitor:Server" :size="18" aria-hidden="true"/>
-              <b>{{ r.id==='pc'?'家用 PC':'NAS 极简' }}</b>
-              <span>用时 {{ r.used }} 分</span>
+              <b>{{ r.label }}</b>
+              <span>预计用 {{ r.used }} 分</span>
             </div>
             <div class="track">
               <span class="daily" :style="{width:percent(r.daily)}">日常 {{ r.daily }}</span>
               <span class="extras" :style="{width:percent(r.extras)}"><span class="sr-note">周日加项</span>+{{ r.extras }}</span>
-              <span class="reserve" :style="{width:percent(r.reserve)}"><span class="sr-note">预留 {{ r.reserve }} 分钟</span></span>
+              <span class="reserve" :style="{width:percent(Math.min(r.left,r.reserve))}" aria-hidden="true"></span>
             </div>
             <div class="left">余 <strong>{{ r.left }}</strong> 分</div>
           </div>
         </div>
       </div>
-      <div class="legend">
-        <span><i class="reserve" aria-hidden="true"/>每天预留 1 分钟</span>
-        <span>周日加跑周本、展柜和排球，先查余额</span>
-        <strong v-if="days === 30 && sundays === 5">NAS 重试前先查余额</strong>
+      <div class="legend" aria-live="polite">
+        <span><i class="reserve" aria-hidden="true"/>每天预留 1 分钟，目标 {{ rows[0].reserve }} 分钟</span>
+        <span>周日加项含周本、展柜和排球</span>
+        <strong v-for="r in lowReserve" :key="r.id">{{ r.id.toUpperCase() }} 预留不足，周赛前请查看累计余额</strong>
       </div>
     </div>
     <div class="pass surface">

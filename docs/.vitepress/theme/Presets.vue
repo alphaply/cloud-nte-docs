@@ -1,12 +1,12 @@
 <script setup>
 import { withBase } from 'vitepress'
 import {
-  ArrowRight, ChevronDown, ChevronRight, CloudCheck, Coffee, Download, Gavel, Gift,
-  LogIn, Monitor, Server, Store, Ticket, Volleyball, Zap
+  ArrowRight, ChevronDown, ChevronRight, CloudCheck, Coffee, Download, Gift,
+  LogIn, Monitor, Server, Store, Ticket, Zap
 } from '@lucide/vue'
 import PresetBudget from './components/PresetBudget.vue'
 import PresetTimings from './components/PresetTimings.vue'
-import { byId, minutes, plans, timings, weekdayLabel } from '../../../lib/preset-planner.mjs'
+import { byId, minutes, plans, slots, timings, weekdayLabel } from '../../../lib/preset-planner.mjs'
 
 const steps = [
   [LogIn, '登录游戏'],
@@ -14,27 +14,10 @@ const steps = [
   [Coffee, '一咖舍领钱'],
   [Gift, '收家具收益']
 ]
-const cards = {
-  pc: {
-    icon:Monitor,
-    text:'每天兑码、送礼。礼物从背包扣，先选好角色。'
-  },
-  nas: {
-    icon:Server,
-    text:'省去赠礼和物流，周日再兑码。照搬 PC 方案，平日就要 ' +
-      minutes(byId['free-pc-daily'],'nas') + ' 分钟。'
-  },
-  pass: {
-    icon:Ticket,
-    text:'呗果会公开发帖。周一把排球分开跑，NAS 连跑可能超过 1 小时。'
-  }
-}
-const specials = [
-  [Gavel, byId['auction-collection'], '周三、周六收展柜。只收菜就删掉竞价。竞价可能亏钱，先查支出上限和出售授权。'],
-  [Volleyball, byId['volleyball-weekly'], '周一单跑，选「周常联赛」，最多场数留空。零氪周日版已有排球，不用再排。'],
-  [Store, byId['city-vitality-fast'], '周六在「店长特供」开启「自动配置挂机队并营业」，设好轮数和时长上限。']
-]
+const icons = { pc:Monitor, nas:Server, pass:Ticket }
+const city = byId['city-vitality-fast']
 const order = slot => slot.modules.map(({kind,params}) => {
+  if (kind === 'volleyball') return '排球周赛（周常联赛，打完本周赛程）'
   const name = timings[kind].name
   if (kind !== 'stamina' || params?.stamina_budget == null) return name
   const mode = params.auto_weekly_first ? '周本优先，' : params.prefer_game_cultivation ? '跟随培养，' : ''
@@ -67,25 +50,28 @@ const order = slot => slot.modules.map(({kind,params}) => {
     </section>
 
     <section aria-labelledby="plans">
-      <h2 id="plans">一周怎么排</h2>
+      <h2 id="plans">三套整周方案</h2>
+      <p>周一到周日每天一份日常。先做云游戏检查，再查可用兑换码，随后收邮件和登录奖励，最后领活跃度奖励。无可用码就跳过，已领的码不重复提交。</p>
       <div class="plans">
-        <article v-for="plan in plans" :key="plan.id" :class="plan.id" class="surface">
-          <h3><component :is="cards[plan.id].icon" :size="19" aria-hidden="true"/>{{ plan.name }}</h3>
-          <p>{{ cards[plan.id].text }}</p>
-          <details v-for="(slot,i) in [plan.daily,plan.extra]" :id="slot.id" :key="slot.id">
+        <article v-for="plan in plans" :id="'plan-'+plan.id" :key="plan.id" :class="plan.id" class="surface">
+          <h3><component :is="icons[plan.id]" :size="19" aria-hidden="true"/>{{ plan.name }}</h3>
+          <p>{{ plan.summary }}</p>
+          <details v-for="slot in slots(plan)" :id="slot.id" :key="slot.id">
             <summary>
-              <span>{{ weekdayLabel(slot.weekdays) }}</span>
+              <span>{{ weekdayLabel(slot.weekdays) }}<template v-if="slot===plan.league"> · 排球</template></span>
               <b v-if="plan.id==='pass'">PC {{ minutes(slot,'pc') }} · NAS {{ minutes(slot,'nas') }} 分</b>
-              <b v-else>{{ minutes(slot,plan.id,i===1) }} 分钟</b>
+              <b v-else>{{ minutes(slot,plan.id,slot===plan.extra) }} 分钟</b>
               <ChevronDown :size="15" aria-hidden="true"/>
             </summary>
             <div class="sequence">
-              <h4>{{ slot.name }}</h4>
               <p>{{ order(slot) }}</p>
+              <p v-if="slot===plan.league">与日常分开跑，已计再次进场。NAS 连跑可能超过 1 小时。</p>
+              <p v-else-if="plan.league && slot===plan.daily">周一打 3 次周本另加 {{ timings.weekly.pc }} 分钟。</p>
             </div>
           </details>
         </article>
       </div>
+      <p>零氪方案的周日已含当天日常。三套方案的排球都默认使用「周常联赛」，每周一次，打完本周赛程。</p>
     </section>
 
     <PresetTimings/>
@@ -101,17 +87,21 @@ const order = slot => slot.modules.map(({kind,params}) => {
         <a :href="withBase('/guide/login.html#cloud')">查看账号设置 <ArrowRight :size="15" aria-hidden="true"/></a>
       </section>
       <section class="surface" aria-labelledby="special">
-        <h2 id="special">单独跑的任务</h2>
-        <div v-for="[icon,slot,tip] in specials" :id="slot.id" :key="slot.id" class="special">
-          <component :is="icon" :size="18" aria-hidden="true"/>
-          <div><h3>{{ slot.name }}</h3><p>{{ tip }}</p></div>
+        <h2 id="special">按需单独安排</h2>
+        <div :id="city.id" class="special">
+          <Store :size="18" aria-hidden="true"/>
+          <div>
+            <h3>{{ city.name }}</h3>
+            <p>三套日常都不含这一项。需要时可在周六单独跑，在「店长特供」选 1-1，开启「自动配置挂机队并营业」，设好轮数和时长上限。</p>
+          </div>
         </div>
-        <a :href="withBase('/guide/modules.html#auction')">竞价怎么设 <ArrowRight :size="15" aria-hidden="true"/></a>
+        <p id="auction-collection">收展柜只需「即刻落槌收益」。自定义排班仍可单独添加竞价或排球模块，已有周赛就不用再加。</p>
+        <a :href="withBase('/guide/modules.html#auction')">查看收益和竞价的区别 <ArrowRight :size="15" aria-hidden="true"/></a>
       </section>
     </div>
     <footer>
-      <p>本站的四键清单不同步预设，可以照着方案<a :href="withBase('/guide/week.html#custom')">手动排班</a>。</p>
-      <a :href="withBase('/downloads/presets.json')" download><Download :size="15" aria-hidden="true"/>下载预设 JSON</a>
+      <p>旧版若只显示部分日程，可对照整周方案<a :href="withBase('/guide/week.html#custom')">手动补齐缺项</a>。</p>
+      <a :href="withBase('/downloads/presets.json')" download><Download :size="15" aria-hidden="true"/>下载兼容预设 JSON（9 条片段）</a>
     </footer>
   </main>
 </template>
@@ -168,13 +158,14 @@ a:hover { text-decoration:underline; text-underline-offset:3px }
   background:color-mix(in srgb,var(--teal) 9%,var(--paper));
 }
 .score strong { font-size:24px; letter-spacing:-.04em; font-weight:710 }
-#plans { margin:26px 0 12px }
+#plans { margin:26px 0 6px }
+.plans { margin:12px 0 }
 .plans,.guides { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start }
 article { padding:18px 20px 6px; background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 9%,var(--paper)),var(--paper) 57%) }
 article h3,summary b { color:var(--ink) }
 article>p { margin:10px 0 14px; min-height:3.5em; text-wrap:balance }
 details { border-top:1px solid var(--vp-c-divider) }
-details:target,.special:target { outline:2px solid var(--vp-c-brand-1); outline-offset:3px; border-radius:6px }
+article:target,details:target,.special:target,#auction-collection:target { outline:2px solid var(--vp-c-brand-1); outline-offset:3px; border-radius:6px }
 summary { cursor:pointer; gap:5px; list-style:none; min-height:45px; font-size:13px; line-height:1.6; padding-block:6px; font-weight:560 }
 summary::-webkit-details-marker { display:none }
 summary:hover { color:var(--ink) }
@@ -184,7 +175,6 @@ summary svg { color:var(--vp-c-text-3); flex-shrink:0 }
 details[open] summary svg { transform:rotate(180deg) }
 .sequence { padding:0 0 13px; font-size:13px }
 .sequence p { margin-top:6px; font-size:13px }
-.sequence h4 { font-weight:640 }
 .guides { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; margin-top:26px }
 .guides section { display:flex; flex-direction:column; padding:20px 24px }
 .guides h2 { font-size:18px }
@@ -197,6 +187,7 @@ details[open] summary svg { transform:rotate(180deg) }
 .special { display:flex; gap:10px; margin-top:13px }
 .special h3 { font-size:15px }
 .special p { margin-top:3px }
+#auction-collection { margin-top:13px }
 .special svg { margin-top:3px; flex-shrink:0 }
 footer { padding-top:20px }
 footer p,footer a { font-size:13px }

@@ -15,7 +15,7 @@ const days = [
   ['二', '08:30', '日常与赠礼', [check, mail, shop, courier, gifts]],
   ['三', '12:30', '午间收菜', [check, shop, furniture, showcase]],
   ['四', '08:30', '日常与材料', [check, mail, shop, courier, '刷硬币记']],
-  ['五', '18:30', '晚间补给', [check, mail, '领兑换码礼包', courier, rewards]],
+  ['五', '18:30', '晚间补给', [check, '检查兑换码', mail, courier, rewards]],
   ['六', '08:00', '周末全清', ['打周本「审判官」', furniture, '开警车锄大地', gifts]],
   ['日', '20:00', '专项挂机', [showcase, '即刻落槌竞价（小吱 · 藏品优先）', rewards]]
 ]

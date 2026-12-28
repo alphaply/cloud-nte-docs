@@ -8,7 +8,7 @@
 
 手动添加来源时填站点根地址，备用站保留 `/cloud-nte-docs/`，末尾别加 `downloads/`。这项设置不影响助手自身的更新地址。
 
-同步失败会沿用上次的资料，已保存的排班不变。本站用四键清单，不同步[推荐预设](../guide/week.md#presets)和公告。
+角色档案同步失败时会沿用上次的资料。[推荐预设](../guide/week.md#presets)获取失败时，助手会使用内置方案。已保存的排班不变。
 
 <ShowcaseFrame src="/images/sync-flow.svg" caption="校验通过后更新本地资料，失败则保留原档案"/>
 

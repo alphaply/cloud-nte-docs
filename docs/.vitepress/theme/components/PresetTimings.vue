@@ -1,8 +1,9 @@
 <script setup>
 import { withBase } from 'vitepress'
-import { frequency, plans, timings } from '../../../../lib/preset-planner.mjs'
+import { frequency, minutes, plans, timings } from '../../../../lib/preset-planner.mjs'
 
 const longest = Math.max(...Object.values(timings).flatMap(t => [t.pc,t.nas]))
+const pcOnNas = minutes(plans.find(plan => plan.id==='pc').daily,'nas')
 const columns = { pc:'家用 PC', nas:'NAS' }
 const labels = { pc:' PC', nas:' NAS', pass:'全清' }
 const rows = Object.entries(timings).map(([kind,t]) => ({
@@ -13,7 +14,7 @@ const rows = Object.entries(timings).map(([kind,t]) => ({
 <template>
   <section aria-labelledby="timings">
     <header>
-      <h2 id="timings">模块耗时（分钟）</h2>
+      <h2 id="timings">模块用时估算（分钟）</h2>
       <a :href="withBase('/guide/login.html#trial')">用临时清单试跑 →</a>
     </header>
     <div class="surface">
@@ -22,7 +23,7 @@ const rows = Object.entries(timings).map(([kind,t]) => ({
           <tr>
             <th scope="col">模块</th>
             <th v-for="(name,device) in columns" :key="device" scope="col">
-              <span class="wide">{{ name }} · {{ device==='pc'?'估算':'实测' }}</span>
+              <span class="wide">{{ name }}</span>
               <span class="narrow">{{ device==='pc'?'PC':'NAS' }}</span>
             </th>
             <th v-for="plan in plans" :key="plan.id" :class="plan.id" scope="col">
@@ -47,6 +48,7 @@ const rows = Object.entries(timings).map(([kind,t]) => ({
         </tbody>
       </table>
     </div>
+    <p>每个时段计一次进场，官网检查不耗云时长。NAS 每天查码按 {{ timings.redeem.nas }} 分钟估算。若在 NAS 上跑零氪 PC 的平日任务，预计需 {{ pcOnNas }} 分钟，实际用时以试跑为准。</p>
   </section>
 </template>
 
@@ -55,6 +57,7 @@ section { margin-top:26px }
 header { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
 h2 { font-size:19px; font-weight:670 }
 a { font-size:14px; color:var(--vp-c-brand-1); font-weight:600 }
+p { font-size:13px; line-height:1.75; color:var(--vp-c-text-2) }
 a:hover { text-decoration:underline }
 .surface { padding:4px 22px 6px; margin:12px 0 10px }
 table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:13px; text-align:left }
