@@ -3,13 +3,14 @@ import { join, relative } from 'node:path'
 import assert from 'node:assert/strict'
 import postcss from 'postcss'
 import { siteBase } from '../lib/base.mjs'
+import release from '../data/release.json' with { type: 'json' }
 import desktop from '../data/desktop.json' with { type: 'json' }
 import characters from '../data/characters.json' with { type: 'json' }
 import calendar from '../data/calendar.json' with { type: 'json' }
 import presets from '../data/presets.json' with { type: 'json' }
 import { plans } from '../lib/preset-planner.mjs'
 import debuts from '../data/character-releases.json' with { type: 'json' }
-import { downloadLinks, platforms, releasesPage } from '../lib/desktop.mjs'
+import { downloadRoot, platforms, releasesPage } from '../lib/desktop.mjs'
 
 const base = siteBase()
 const root = base === '/' ? 'dist/nas' : 'dist/pages'
@@ -68,7 +69,7 @@ for (const decl of blur) {
   for (const gate of ['min-width:960px','hover:hover','pointer:fine']) assert(media.includes(gate), gate)
 }
 const home = html.get('index.html')
-for (const value of ['id="download"','href="#download"','id="devices"','下载桌面版','每周计划','08:30','08:00','审判官','20:00','专项挂机',base+'guide/docker.html',base+'guide/desktop.html']) {
+for (const value of ['id="download"','href="#download"','id="devices"','下载桌面版','每周计划','08:30','周本优先，预算 240','一咖舍 1-1 兜底','周常联赛',base+'guide/docker.html',base+'guide/desktop.html']) {
   assert(home.includes(value), 'Incomplete home SSR: '+value)
 }
 const visibleText = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, '')
@@ -80,10 +81,29 @@ for (const { id } of presets) assert(planner.includes('id="' + id + '"'), '缺�
 for (const { id, name } of plans) {
   assert(planner.includes('id="plan-' + id + '"') && plannerText.includes(name), '缺少整周方案 ' + name)
 }
-assert.doesNotMatch(plannerText, /即刻落槌 · 收益与藏品|排球周赛单跑|周日再兑码/)
-for (const text of ['105 分钟','100活跃度','领取临期礼包','28 天不限时','锄大地 v2','排球周赛',
-  '都市活力 1-1','周常联赛','预留不足','检查兑换码 → 邮件与登录奖励']) {
+assert.equal(plans.length, 2)
+assert.equal(planner.match(/<article\b/g)?.length, 2)
+for (const file of ['index.html','presets/index.html','guide/week.html','guide/modules.html',
+  'guide/stamina.html','guide/faq.html','strategies/settings.html','guide/desktop.html']) {
+  assert.doesNotMatch(visibleText(html.get(file)),
+    /即刻落槌 · 收益与藏品|排球周赛单跑|周日再兑码|三套整周|零氪 (PC|NAS)|NAS 极简|省去赠礼和物流|预留不足|击敌|只追加到草稿|\*\*|v1\.0\.0/, file)
+}
+for (const text of ['105 分钟','100 活跃','合计 110','领取临期礼包','28 天','锄大地 v2','排球周赛',
+  '都市活力 1-1','周常联赛','新人底仓 600 分钟','上限 720 分钟','109.1','148.1','4.1','43.1',
+  '237.1','298.1','一咖舍 1-1 兜底','检查兑换码 → 邮件与登录奖励','周本优先，预算 240','跟随培养，预算 240']) {
   assert(plannerText.includes(text), '日常方案缺少 ' + text)
+}
+for (const file of ['guide/modules.html','guide/faq.html','guide/stamina.html']) {
+  const text = visibleText(html.get(file))
+  for (const part of ['登录游戏 +20','一咖舍收取 1 次方斯 +30','累计消耗 180 点体力 +60','110','160','240','100 档环石']) {
+    assert(text.includes(part), file + ' 活跃度说明缺少 ' + part)
+  }
+}
+for (const file of ['guide/week.html','guide/faq.html','strategies/settings.html']) {
+  const text = visibleText(html.get(file))
+  for (const part of ['方案存档','套用推荐预设','替换当前账号整周草稿','保存周计划']) {
+    assert(text.includes(part), file + ' 方案切换缺少 ' + part)
+  }
 }
 const calendarPage = html.get('calendar/index.html')
 assert(home.includes('href="' + base + 'calendar/"') && calendarPage, '活动日历入口缺失')
@@ -138,11 +158,12 @@ const decoded = yaml[1].replace(/<[^>]+>/g,'').replaceAll('&quot;','"').replaceA
   .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
 assert.equal(decoded, source, 'Rendered compose.yaml differs from the download')
 for (const page of [home,html.get('guide/desktop.html')]) {
-  assert(page.includes('href="'+releasesPage+'/tag/'+desktop.tag+'"'), 'No JS fallback for desktop release missing')
-  assert(visibleText(page).includes('v' + desktop.version), 'Display the installer version')
+  assert(page.includes('href="'+releasesPage+'/tag/'+release.version+'"'), 'No JS fallback for desktop release missing')
+  const version = release.version === desktop.tag ? desktop.version : release.version.slice(1)
+  assert(visibleText(page).includes('v' + version), 'Display the installer version')
   for (const platform of platforms) {
-    const [file] = downloadLinks(desktop, platform)
-    assert(page.includes('href="' + file.url + '"'), 'Missing static download for ' + platform.id)
+    const url = downloadRoot(release.version) + 'Cloud-NTE-' + version + '-' + platform.suffix
+    assert(page.includes('href="' + url + '"'), 'Missing static download for ' + platform.id)
   }
 }
 let count = 0, anchors = 0

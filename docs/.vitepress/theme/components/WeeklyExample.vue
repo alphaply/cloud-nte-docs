@@ -1,24 +1,12 @@
 <script setup>
 import { Calendar } from '@lucide/vue'
 import AmbientHero from './AmbientHero.vue'
+import { free, moduleLabel } from '../../../../lib/preset-planner.mjs'
 
-const check = '领免费时长'
-const mail = '收邮件'
-const shop = '领一咖舍收益'
-const courier = '收发物流'
-const furniture = '收异象家具收益'
-const gifts = '给指定角色送礼'
-const rewards = '领活跃度奖励'
-const showcase = '收展柜收益'
-const days = [
-  ['一', '08:30', '早间日常', [check, mail, shop, courier, '清体力，留 60 点']],
-  ['二', '08:30', '日常与赠礼', [check, mail, shop, courier, gifts]],
-  ['三', '12:30', '午间收菜', [check, shop, furniture, showcase]],
-  ['四', '08:30', '日常与材料', [check, mail, shop, courier, '刷硬币记']],
-  ['五', '18:30', '晚间补给', [check, '检查兑换码', mail, courier, rewards]],
-  ['六', '08:00', '周末全清', ['打周本「审判官」', furniture, '开警车锄大地', gifts]],
-  ['日', '20:00', '专项挂机', [showcase, '即刻落槌竞价（小吱 · 藏品优先）', rewards]]
-]
+const days = [...'一二三四五六日'].map((day,index) => {
+  const slot = free.slots.find(s => s.weekdays.includes(index + 1))
+  return { day, tasks:slot.modules.map(moduleLabel) }
+})
 </script>
 
 <template>
@@ -27,17 +15,17 @@ const days = [
     <section class="schedule-example" aria-label="每周计划示例">
       <header>
         <Calendar :size="20" aria-hidden="true"/>
-        <h2>每周计划示例</h2>
+        <h2>每周计划示例 · 零氪</h2>
       </header>
       <div class="week" role="radiogroup" aria-label="选择星期">
-        <template v-for="([day, time, title, tasks], index) in days" :key="day">
+        <template v-for="({day, tasks}, index) in days" :key="day">
           <input :id="'weekday-' + index" class="sr-note" type="radio" name="weekday" :aria-label="'周' + day"
                  :checked="index === 0" :aria-controls="'plan-' + index">
           <label :for="'weekday-' + index">{{ day }}</label>
           <div :id="'plan-' + index" class="day-plan">
             <div class="slot">
-              <time :datetime="time">{{ time }}</time>
-              <strong>{{ title }}</strong>
+              <time datetime="08:30">08:30</time>
+              <strong>周{{ day }}日常</strong>
             </div>
             <ol>
               <li v-for="task in tasks" :key="task">{{ task }}</li>
@@ -132,8 +120,8 @@ input:checked + label + .day-plan { display:block; animation:show-plan .18s ease
 .slot { padding:16px 0; border-block:1px solid var(--rule); gap:14px }
 time { font-size:29px; letter-spacing:-.045em; line-height:1.1; font-weight:700 }
 .slot strong { font-size:15px; font-weight:650 }
-ol { display:grid; grid-auto-rows:1fr; min-height:180px; padding:10px 0 0; counter-reset:task }
-li { font-size:14px; min-height:34px; counter-increment:task }
+ol { display:grid; padding:10px 0 0; counter-reset:task }
+li { font-size:14px; min-height:29px; counter-increment:task }
 li::before { content:counter(task,decimal-leading-zero); font:500 13px var(--vp-font-family-mono) }
 @media(max-width:959px) {
   .schedule-example { padding:18px 18px 15px; border-radius:20px }
@@ -145,7 +133,7 @@ li::before { content:counter(task,decimal-leading-zero); font:500 13px var(--vp-
   .slot strong,li { font-size:14px }
   time { font-size:24px }
   li { min-height:32px }
-  ol { min-height:168px; padding-top:8px }
+  ol { padding-top:8px }
 }
 @media(max-width:360px) {
   .schedule-example { padding-inline:14px }

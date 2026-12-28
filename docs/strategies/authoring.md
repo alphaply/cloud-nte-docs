@@ -39,7 +39,7 @@
 - `downloads/kits/profiles-v2.json` 与清单同版本，另含 `baseline` 和每人的 `combat_kit`。接入前核对版本和原档案，别混用不同批次。
 - `downloads/combat-kits.json` 是 `CombatKit` 数组，供 Script 生成离线资源。
 
-后两份不进清单。v1.0.0 沿用原同步方式，分段连招需要引擎支持。
+后两份不进清单。v1.0.1 沿用原同步方式，分段连招需要引擎支持。
 
 ::: details V2 标签如何还原
 `km` 是主轴，`ks` 是副轴。每步的序号从 1 开始，后接动作与下划线分隔的参数。例子 `km2_heavy_h590` 表示第二步长按普攻 590 毫秒。标签内时间统一为整数毫秒，原始 JSON 中仅 `hold_ms` 使用毫秒。

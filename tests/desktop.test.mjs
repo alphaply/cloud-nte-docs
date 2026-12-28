@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
 import {
-  browserPlatform, desktopVersion, detectPlatform, downloadLinks, findDesktopRelease,
+  browserPlatform, desktopDownloads, desktopVersion, detectPlatform, downloadLinks, findDesktopRelease,
   platforms, releasesPage, validDesktopPin, validDesktopRelease
 } from '../lib/desktop.mjs'
 import { pinDesktopRelease } from '../scripts/desktop.mjs'
@@ -55,6 +55,20 @@ test('home and installer show the desktop version independently of the script ta
   assert.equal(desktopVersion(stable), 'v1.2.3')
   assert.equal(desktopVersion({ ...stable, tag:'desktop-v1.2.3-preview.12' }), 'v1.2.3')
   assert.equal(desktopVersion(desktop), 'v' + desktop.version)
+})
+
+test('staged downloads use only the target tag and filenames, never stale sizes or hashes', () => {
+  const staged = desktopDownloads('v1.0.1', { ...desktop, tag:'v0.9.0' })
+  assert.equal(staged.version, 'v1.0.1')
+  assert.equal(staged.releaseUrl, releasesPage + '/tag/v1.0.1')
+  for (const system of staged.systems) {
+    const name = 'Cloud-NTE-1.0.1-' + system.suffix
+    assert.deepEqual(system.file, { name, url:releasesPage + '/download/v1.0.1/' + name })
+  }
+  const verified = desktopDownloads(desktop.tag, desktop)
+  assert.equal(verified.version, desktopVersion(desktop))
+  for (const system of verified.systems) assert.deepEqual(system.file, downloadLinks(desktop,system)[0])
+  assert.throws(() => desktopDownloads('../latest',desktop))
 })
 
 test('verified attachment names use a fixed repository and release tag, including both Linux formats', () => {

@@ -70,8 +70,9 @@ diff -r dist/nas/downloads dist/pages/downloads
 
 ### 日常配置与公告
 
-- [日常方案与时长规划](docs/presets/index.md)和站内搜索按[预设源](data/presets.json)的既有 ID 展示三套整周方案。每天一份日常，先查云游戏、兑换码，再领邮件。零氪周日含排球，畅玩卡周三、周六收展柜，周一另排联赛。整周方案的排球默认使用周常联赛。下载文件保留九条 schema 2 片段，不向旧客户端下发排球模式。
-- [耗时和预算](lib/preset-planner.mjs)只在文档中使用。每个时段计一次进场，官网检查不计时。NAS 查码和邮件各按 0.6 分钟估算。周本三次共加 3 分钟。免费额度减预计用时得到余量，再和每天 1 分钟的预留目标比较。改动模块或基准后用[预算测试](tests/preset-planner.test.mjs)复核 7 天和含 4、5 个周日的 30 天。
+- [日常方案与时长规划](docs/presets/index.md)、首页示例和站内搜索共用[整周方案](lib/preset-planner.mjs)。零氪和畅玩卡都在周一优先打周本和排球，畅玩卡另开排球时段。两套每天清体力预算 240，周日物流后用一咖舍 1-1 清剩余都市活力。呗果只列入模块参考。
+- 保留[九条 schema 2 片段](data/presets.json)和原锚点供旧客户端使用。新版助手按已知片段组合整周方案，排球模式和 1-1 设置由客户端处理。更新整周排班时，和助手的 `weeklyPresets.ts`、`presetMinutes.ts` 逐项核对。
+- [预算测试](tests/preset-planner.test.mjs)按时段计一次进场，周一周本加 3 分钟，官网检查不计时。零氪周用时 PC 109.1 分钟、NAS 148.1 分钟。每天领 15 分钟，底仓从 600 分钟起算，用卡期间照领，上限 720 分钟。30 天预算按起始星期计算。
 - 编辑源是数组。[校验规则](lib/player-catalog.mjs)和[契约测试](tests/player-catalog.test.mjs)对应助手的 [v2 契约](https://github.com/alphaply/cloud-nte-script/blob/main/docs/contracts/remote-catalog-v2.md)。预设上限 64 KiB、1–24 套。保留同一语义的 ID，按展示顺序排列。星期为 1–7，模块不重复，`cloud_check` 只能放第一项。
 - `coffee` 只可设置 `coffee_wait_seconds`（整数 8–180）。`stamina` 只可设置布尔项 `auto_weekly_first`、`prefer_game_cultivation`、`prefer_double_claim` 和整数项 `stamina_budget`、`stamina_reserve`（0–3000）。其他模块省略 `params` 或填 `{}`。账号常用配置会继续生效，严禁下发出价、登录信息、时刻、脚本、文件路径或任意操作。
 - 公告上限 32 KiB、0–32 条。无公告时填 `[]`。版本介绍、活动提醒用 `info`，维护等重要事项用 `warning`。开始时刻包含在内，结束时刻不含。可选版本上下界按**脚本版本**数字分段比较，含上下界。不限版本可省略。`guide_path` 仅允许站内相对路径，构建会核对目标页面。正文使用单行纯文本，不要写 HTML。
@@ -96,9 +97,11 @@ diff -r dist/nas/downloads dist/pages/downloads
 
 ### 桌面版发布衔接
 
-安装包仅托管于助手的 [GitHub Releases](https://github.com/alphaply/cloud-nte-script/releases)。**不要把安装包放进本仓库、Netlify 或静态站。** 正式发包后运行 `npm run desktop:sync`，复核并提交 [desktop.json](data/desktop.json)。这样即使 GitHub API 在国内不可用，下载页也能用站内元数据拼出直链和[国内镜像](docs/public/downloads/updater/mirrors.json)地址。开关 `CATALOG_EXTENDED` 不影响下载。
+安装包仅托管于助手的 [GitHub Releases](https://github.com/alphaply/cloud-nte-script/releases)。**不要把安装包放进本仓库、Netlify 或静态站。**
 
-桌面入口固定到 [v1.0.0 正式版](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.0)。`desktop:sync` 只接收 `data/release.json` 指定的标签和提交。Windows EXE、中英文 MSI、两种 Mac 架构的 DMG 和应用 ZIP、Linux AppImage 和 DEB 必须齐全。`release.json` 另存预构建 ZIP 的直链、长度与 SHA-256。校验失败保留原记录。
+先发助手 [v1.0.1 Release](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.1)，再发文档。[release.json](data/release.json) 的 `version` 是目标标签，`verified` 保存上次核验的正式版。两者不同时，本地按目标版本和平台后缀预览链接，不沿用旧包的大小或摘要。Netlify 正式构建和 Pages 发布流程会拒绝未核验的版本。目录的 `updated_at` 独立于发包日期。
+
+等脚本预构建包和桌面附件齐全，核对标签提交、`latest.json`、`SHA256SUMS.txt` 和 Release 文件列表，更新 `verified` 的标签、提交、日期和 ZIP 元数据。再跑 `npm run desktop:sync`，核对 [desktop.json](data/desktop.json) 中九个桌面包的名称、长度和 SHA-256。复跑双路径构建，确认预览提示消失后再发布。
 
 下载区直接使用已核对的附件，不在浏览器里查询发布列表。国内加速使用[公开代理清单](docs/public/downloads/updater/mirrors.json)的第一项，GitHub 直连始终保留。更新器使用同一份清单。变更节点时请核对发布附件、校验清单和脚本更新元数据。
 

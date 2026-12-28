@@ -1,8 +1,9 @@
 import { defineConfig } from 'vitepress'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { desktopDownloads } from '../../lib/desktop.mjs'
 import { siteBase } from '../../lib/base.mjs'
-import { byId, plans } from '../../lib/preset-planner.mjs'
+import { city, plans } from '../../lib/preset-planner.mjs'
 const read = name => JSON.parse(readFileSync(new URL('../../data/' + name + '.json',import.meta.url)))
 const release = read('release'), characters = read('characters'), codes = read('codes')
 // Only the display order goes to the picker. Keep source URLs out of the
@@ -67,6 +68,7 @@ export default defineConfig({
   vite:{plugins:[outlineGuard],define:{
     __PACKAGED_AT__:String(Date.now()),
     __CHARACTER_ORDER__:JSON.stringify(debuts.flatMap(batch => batch.ids)),
+    __DESKTOP_DOWNLOADS__:JSON.stringify(desktopDownloads(release.version, read('desktop'))),
     __DESKTOP_MIRRORS__:JSON.stringify(mirrors),
     __DESKTOP_PAGE__:JSON.stringify((onPages ? pagesSite : mainSite) + 'guide/desktop.html')
   }},
@@ -109,14 +111,14 @@ export default defineConfig({
           _splitIntoSections(file){
             if (file.replaceAll('\\','/').endsWith('/presets/index.md')) {
               const title = '日常方案与时长规划'
-              const city = byId['city-vitality-fast']
               return [
-                { titles:[title], text:'每天 15 分钟 免费云时长 零氪 家用 PC NAS 98 元 28 天畅玩卡', anchor:'' },
-                { titles:[title,'每日 100 活跃'], text:'清体力 击敌 一咖舍 家具 赠礼', anchor:'activity' },
+                { titles:[title], text:'免费时长 底仓 600 分钟 上限 720 每天 15 每周 105 零氪 PC NAS 7 天畅玩卡回血 98 元 28 天', anchor:'' },
+                { titles:[title,'每日 100 活跃'], text:'登录游戏 一咖舍 方斯 累计消耗 180 点体力 预算 240 环石', anchor:'activity' },
+                { titles:[title,'模块用时估算'], text:'周本 展柜 物流派遣 一咖舍 1-1 兜底 都市活力 呗果日常', anchor:'timings' },
                 { titles:[title,'自动领取'], text:'畅玩卡 自动兑换 临期礼包', anchor:'cloud' },
                 ...plans.map(p => ({ titles:[title,p.name], anchor:'plan-' + p.id,
-                  text:'整周计划 每日兑换码 邮件 登录奖励 清体力 周常联赛 ' + p.summary })),
-                { titles:[title,city.name], text:city.description, anchor:city.id }
+                  text:'整周计划 每日兑换码 邮件 登录奖励 清体力 周常联赛 周日都市活力 一咖舍 1-1 兜底 ' + p.summary })),
+                { titles:[title,city.name], text:'店长特供 自动配置挂机队并营业 轮数 时长上限', anchor:city.id }
               ]
             }
             if (file.replaceAll('\\','/').endsWith('/codes/index.md')) {

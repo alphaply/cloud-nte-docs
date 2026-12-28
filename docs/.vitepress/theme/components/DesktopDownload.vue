@@ -2,8 +2,6 @@
 import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { ArrowUpRight, Check, Download, Laptop, Monitor, SquareTerminal } from '@lucide/vue'
-import { desktopVersion, downloadLinks, platforms, releasesPage } from '../../../../lib/desktop.mjs'
-import pinned from '../../../../data/desktop.json'
 import { usePlatform } from '../usePlatform.js'
 
 defineProps({ home: Boolean })
@@ -11,9 +9,8 @@ const interactive = ref(false)
 const detected = usePlatform()
 const picked = ref('')
 const icons = { windows: Monitor, mac: Laptop, linux: SquareTerminal }
-const systems = platforms.map(p => ({ ...p, file: downloadLinks(pinned, p)[0] }))
+const { systems, version, releaseUrl } = __DESKTOP_DOWNLOADS__
 const selected = computed(() => systems.find(p => p.id === (picked.value || detected.value)))
-const releaseUrl = releasesPage + '/tag/' + pinned.tag
 const mirror = __DESKTOP_MIRRORS__[0]
 onMounted(() => { interactive.value = true })
 </script>
@@ -23,7 +20,7 @@ onMounted(() => { interactive.value = true })
     <header>
       <h2 v-if="home">下载桌面版</h2>
       <strong v-else>选择电脑系统</strong>
-      <span>{{ desktopVersion(pinned) }}</span>
+      <span>{{ version }}</span>
     </header>
 
     <div class="choices" role="group" aria-label="系统和芯片">
@@ -39,7 +36,7 @@ onMounted(() => { interactive.value = true })
     <div class="download-row">
       <div class="file-info">
         <div class="file" role="status">
-          <template v-if="selected">{{ selected.file.name }} <span>{{ selected.file.size }}</span></template>
+          <template v-if="selected">{{ selected.file.name }} <span v-if="selected.file.size">{{ selected.file.size }}</span></template>
           <template v-else-if="detected === 'mac'">在「苹果菜单 → 关于本机」查看芯片型号</template>
           <template v-else-if="detected === 'unsupported'">这台设备可用 <a :href="withBase('/guide/docker.html')">Docker 版</a></template>
           <template v-else>请选择电脑系统</template>

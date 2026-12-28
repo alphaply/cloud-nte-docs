@@ -1,82 +1,101 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { byId, freeBudget, frequency, minutes, plans, slots, timings } from '../lib/preset-planner.mjs'
+import {
+  afterPass, city, free, freeBudget, frequency, minutes, pass, plans, timings, weekMinutes
+} from '../lib/preset-planner.mjs'
 import { validatePlayerCatalog } from '../lib/player-catalog.mjs'
 
-const [pc, nas, pass] = plans
+const source = JSON.parse(readFileSync(new URL('../data/presets.json',import.meta.url)))
+const byId = Object.fromEntries(source.map(p => [p.id, p]))
 const kinds = slot => slot.modules.map(m => m.kind)
+const times = slot => ['pc','nas'].map(device => minutes(slot,device))
 
-test('three week plans use known IDs without rewriting the nine legacy fragments', () => {
-  const source = JSON.parse(readFileSync(new URL('../data/presets.json',import.meta.url)))
-  assert.deepEqual(Object.values(byId), source)
-  assert.equal(source.length, 9)
-  assert.deepEqual(plans.map(plan => slots(plan).map(slot => slot.id)), [
-    ['free-pc-daily','free-pc-sunday'], ['free-nas-daily','free-nas-sunday'],
-    ['pass-daily','pass-showcase','volleyball-weekly']
-  ])
+test('two week plans preserve the nine original schema 2 fragments and their anchors', () => {
+  assert.deepEqual(JSON.parse(readFileSync(new URL('../docs/public/downloads/presets.json',import.meta.url))).presets, source)
+  assert.equal(byId[city.id].name, city.name)
+  assert.deepEqual(Object.keys(byId), ['free-pc-daily','free-pc-sunday','free-nas-daily','free-nas-sunday',
+    'pass-daily','pass-showcase','auction-collection','volleyball-weekly','city-vitality-fast'])
+  assert.deepEqual(plans.map(p => p.id), ['free','pass'])
   assert.deepEqual(kinds(byId['free-nas-daily']).slice(0,3), ['cloud_check','mail','stamina'])
   assert.deepEqual(kinds(byId['free-pc-daily']).slice(0,3), ['cloud_check','mail','redeem'])
   assert.deepEqual(byId['city-vitality-fast'].weekdays, [6])
   assert.deepEqual(byId['auction-collection'].weekdays, [3,6])
 })
 
-test('each week has one routine per day, checking codes before mail and collecting rewards last', () => {
+test('daily schedules have exact order, weekdays and 240-point budgets with weekly bosses on Monday only', () => {
+  const start = ['cloud_check','redeem','mail','stamina','coffee','furniture']
+  const routine = (...extra) => [...start, ...extra, 'activity_rewards']
+  const full = (...extra) => routine('courier', ...extra, 'gifts','overworld_v2')
+  const schedule = plan => plan.slots.map(s => [s.weekdays,kinds(s)])
+  assert.deepEqual(schedule(free), [
+    [[1],routine('courier','volleyball')],
+    [[2,3,4,5,6],routine('courier')],
+    [[7],routine('pearls','courier','city_vitality')]
+  ])
+  assert.deepEqual(schedule(pass), [
+    [[1],full()], [[1],['volleyball']], [[2,4,5],full()],
+    [[3,6],full('pearls')], [[7],full('city_vitality')]
+  ])
   for (const plan of plans) {
-    assert.deepEqual([...plan.daily.weekdays, ...plan.extra.weekdays].sort(), [1,2,3,4,5,6,7])
-    for (const slot of [plan.daily, plan.extra]) {
-      const order = kinds(slot)
-      assert.deepEqual(order.slice(0,3), ['cloud_check','redeem','mail'])
-      assert.equal(new Set(order).size, order.length)
-      assert.equal(order.at(-1), 'activity_rewards')
-      for (const kind of ['stamina', 'coffee', 'furniture']) assert(order.includes(kind))
-      for (const kind of order) assert(Object.hasOwn(timings, kind), kind)
-      const settings = slot.modules.find(m => m.kind === 'stamina').params
-      assert.deepEqual(settings, byId[slot.id].modules.find(m => m.kind === 'stamina').params)
-      assert.equal(settings.stamina_budget, 180)
-      assert.equal(settings.stamina_reserve, 0)
-      assert.equal(settings.prefer_double_claim, true)
-      assert.equal(settings.auto_weekly_first, plan === pass || slot === plan.extra)
-      assert.equal(settings.prefer_game_cultivation, !settings.auto_weekly_first)
+    for (const slot of plan.slots) {
+      const stamina = slot.modules.find(m => m.kind === 'stamina')
+      if (!stamina) continue
+      const monday = slot.weekdays.includes(1)
+      assert.deepEqual(stamina.params, {
+        stamina_budget:240, stamina_reserve:0, prefer_double_claim:true,
+        auto_weekly_first:monday, prefer_game_cultivation:!monday
+      })
     }
-    for (const kind of ['redeem','mail']) assert.equal(frequency(plan,kind), '每天')
-    for (const kind of ['auction','city_vitality']) assert.equal(frequency(plan,kind), '—')
+    for (const kind of start.concat('courier','activity_rewards')) assert.equal(frequency(plan, kind),'每天')
+    for (const kind of ['auction','bagel']) assert.equal(frequency(plan,kind), '—')
+    for (const kind of ['weekly','volleyball']) assert.equal(frequency(plan,kind), '周一')
+    assert.equal(frequency(plan,'city_vitality'), '周日')
   }
-  for (const plan of [pc, nas]) {
-    assert.deepEqual(plan.extra.weekdays, [7])
-    for (const kind of ['volleyball','pearls']) assert.equal(frequency(plan, kind), '周日')
-    for (const kind of ['bagel','overworld_v2','courier']) assert.equal(frequency(plan, kind), '—')
-  }
-  assert.equal(frequency(pc, 'gifts'), '每天')
-  assert.equal(frequency(nas, 'gifts'), '—')
-  for (const kind of ['bagel','overworld_v2','courier','gifts']) assert.equal(frequency(pass, kind), '每天')
-  assert.equal(frequency(pass, 'pearls'), '周三、六')
-  assert.equal(frequency(pass, 'volleyball'), '周一')
+  assert.equal(frequency(free,'pearls'), '周日')
+  assert.equal(frequency(pass,'pearls'), '周三、六')
+  assert.equal(frequency(pass,'entry'), '每天，周一两次')
 })
 
-test('free budgets compare unused minutes with the reserve without deducting it twice', () => {
-  assert.deepEqual([timings.cloud_check.pc, timings.cloud_check.nas], [0,0])
-  assert.deepEqual([minutes(pc.daily,'pc'),minutes(pc.extra,'pc',true)], [10.8,26.6])
-  assert.deepEqual([minutes(nas.daily,'nas'),minutes(nas.extra,'nas',true)], [11.4,29.7])
-  assert.deepEqual(freeBudget(pc,7,1), { daily:75.6, extras:15.8, used:91.4, reserve:7, limit:105, left:13.6 })
-  assert.deepEqual(freeBudget(nas,7,1), { daily:79.8, extras:18.3, used:98.1, reserve:7, limit:105, left:6.9 })
-  for (const [plan, four, five] of [[pc,62.8,47],[nas,34.8,16.5]]) {
-    for (const [sundays, expected] of [[4,four],[5,five]]) {
-      const budget = freeBudget(plan,30,sundays)
-      assert.equal(budget.left, expected)
-      assert.equal(budget.used + budget.left, 450)
-      assert.equal(budget.reserve, 30)
-      assert.equal(budget.left < budget.reserve, plan === nas && sundays === 5)
-    }
-  }
-  assert.equal(minutes(pc.daily, 'nas'), 15.2)
+test('timings include entry once per slot, a separate league login and Sunday eight-round cleanup', () => {
+  assert.deepEqual(Object.fromEntries(Object.entries(timings).map(([kind,t]) => [kind,[t.pc,t.nas]])), {
+    entry:[1.2,1.8],cloud_check:[0,0],redeem:[0.4,0.6],mail:[0.4,0.6],stamina:[4.6,5.7],
+    weekly:[3,3],coffee:[0.5,0.8],furniture:[1,1.5],courier:[3.5,5.3],pearls:[0.8,1.2],
+    gifts:[2.5,3.8],volleyball:[12,14.1],city_vitality:[5.1,5.9],overworld_v2:[15.5,17.2],
+    activity_rewards:[1,1.4],bagel:[6.5,8.8]
+  })
+  assert.deepEqual(free.slots.map(times), [[27.6,34.8],[12.6,17.7],[18.5,24.8]])
+  assert.deepEqual(['pc','nas'].map(device => weekMinutes(pass,device)),[237.1,298.1])
+  assert.deepEqual(pass.slots.map(times), [[33.6,41.7],[13.2,15.9],[30.6,38.7],[31.4,39.9],[35.7,44.6]])
 })
 
-test('the pass plan runs Monday league separately, including a second login', () => {
-  assert.deepEqual(['pc','nas'].map(d => minutes(pass.daily,d)), [36.3,46.5])
-  assert.deepEqual(['pc','nas'].map(d => minutes(pass.extra,d)), [37.1,47.7])
-  assert.deepEqual(['pc','nas'].map(d => minutes(pass.league,d)), [13.2,15.9])
-  assert(minutes(pass.daily,'nas',true) + timings.volleyball.nas > 60)
+test('free minutes cover 105 per week and accumulate during a pass up to 720', () => {
+  const pc = freeBudget('pc')
+  const nas = freeBudget('nas')
+  assert.deepEqual(pc, { used:109.1, earned:105, spent:4.1, balance:595.9 })
+  assert.deepEqual(nas, { used:148.1, earned:105, spent:43.1, balance:556.9 })
+  assert(600 / pc.spent > 104)
+  assert.equal(Math.round(600 / nas.spent),14)
+  assert.equal(afterPass(pc.balance,7),700.9)
+  assert.equal(afterPass(nas.balance,7),661.9)
+  assert.equal(afterPass(615,7),720)
+  assert.equal(afterPass(700,7),720)
+  assert.equal(afterPass(nas.balance,28),720)
+})
+
+test('30-day estimates count the actual number of Mondays and Sundays', () => {
+  for (const [device, totals] of [
+    ['pc', [476.6,461.6,461.6,461.6,461.6,467.5,482.5]],
+    ['nas',[644.9,627.8,627.8,627.8,627.8,634.9,652]]
+  ]) {
+    totals.forEach((expected,i) => {
+      const result = freeBudget(device,30,i+1)
+      assert.equal(result.used,expected)
+      assert.equal(result.earned,450)
+      assert.equal(result.balance + result.spent,600)
+      assert.deepEqual(freeBudget(device,7,i+1),freeBudget(device))
+    })
+  }
 })
 
 test('specials inherit local settings, including weekly volleyball and city stage selection', () => {

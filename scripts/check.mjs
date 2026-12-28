@@ -22,19 +22,28 @@ const text = (value,max) => typeof value === 'string' && value.trim() && [...val
 const exactKeys = (object, keys) => assert.deepEqual(Object.keys(object).sort(), keys.toSorted())
 const unique = values => assert.equal(new Set(values).size,values.length)
 const version = /^\d+\.\d+\.\d+(?:\.\d+)?$/
-assert.match(release.version.slice(1),version)
+const { verified } = release
+assert.equal(release.version, 'v1.0.1')
+assert.match(verified.version.slice(1),version)
 assert.match(release.min_app_version,version)
-assert.match(release.sha,/^[0-9a-f]{40}$/)
+assert.match(verified.sha,/^[0-9a-f]{40}$/)
 assert(isTime(release.updated_at))
 assert.equal(release.repo, repository)
 assert(validDesktopPin(desktop), '桌面安装包、直链或校验值不完整')
-assert.equal(release.version, 'v1.0.0')
-assert.equal(desktop.tag, release.version)
-assert.equal(desktop.commit, release.sha)
-assert.equal(release.prebuilt.name, 'cloud-nte-script-' + release.version + '-prebuilt.zip')
-assert.equal(release.prebuilt.url, repository + '/releases/download/' + release.version + '/' + release.prebuilt.name)
-assert(Number.isSafeInteger(release.prebuilt.size) && release.prebuilt.size > 0)
-assert.match(release.prebuilt.sha256,/^[a-f0-9]{64}$/)
+assert.equal(desktop.tag, verified.version)
+assert.equal(desktop.commit, verified.sha)
+assert.equal(verified.prebuilt.name, 'cloud-nte-script-' + verified.version + '-prebuilt.zip')
+assert.equal(verified.prebuilt.url, repository + '/releases/download/' + verified.version + '/' + verified.prebuilt.name)
+assert(Number.isSafeInteger(verified.prebuilt.size) && verified.prebuilt.size > 0)
+assert.match(verified.prebuilt.sha256,/^[a-f0-9]{64}$/)
+if (verified.version !== release.version) {
+  // Local builds can preview a coordinated release. Both production hosts
+  // must still require the target tag's verified artifacts before publishing.
+  const deploying = process.env.CONTEXT === 'production'
+    || process.env.GITHUB_WORKFLOW_REF?.includes('/.github/workflows/pages.yml@')
+  assert(!deploying, '发布前须先核验 ' + release.version + ' 的脚本和桌面附件')
+  console.warn(release.version, '仅预览下载链接，发布文档前请更新 verified 并执行 desktop:sync')
+}
 assert.equal(mirrors.schema_version, 1)
 assert(isTime(mirrors.updated_at))
 assert(Array.isArray(mirrors.mirrors) && mirrors.mirrors.length > 0)

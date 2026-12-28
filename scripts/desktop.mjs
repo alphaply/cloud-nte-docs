@@ -54,6 +54,7 @@ async function readMetadata(root, name) {
 }
 
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
+  assert.equal(current.verified.version, current.version, '请先核对目标 Release 的提交和预构建包，更新 release.json 中的 verified')
   const response = await fetch(releasesApi, { redirect: 'error', signal: AbortSignal.timeout(15000) })
   if (!response.ok) throw Error('GitHub Release 查询失败 ' + response.status)
   const rows = await response.json()
@@ -63,7 +64,7 @@ if (fileURLToPath(import.meta.url) === process.argv[1]) {
     const root = downloadRoot(candidate.tag)
     const [index, sums] = await Promise.all([readMetadata(root, indexName), readMetadata(root, sumsName)])
     const release = pinDesktopRelease(row, index, sums)
-    assert.equal(release.commit,current.sha,'正式版提交与下载清单不符')
+    assert.equal(release.commit,current.verified.sha,'正式版提交与下载清单不符')
     writeFileSync(new URL('../data/desktop.json', import.meta.url), JSON.stringify(release, null, 2) + '\n')
     console.log(release.tag, release.commit, release.files.length, '个安装包，直链和 SHA-256 已核对并保存')
   } else {

@@ -1,11 +1,9 @@
 <script setup>
 import { withBase } from 'vitepress'
-import { frequency, minutes, plans, timings } from '../../../../lib/preset-planner.mjs'
+import { frequency, plans, timings } from '../../../../lib/preset-planner.mjs'
 
 const longest = Math.max(...Object.values(timings).flatMap(t => [t.pc,t.nas]))
-const pcOnNas = minutes(plans.find(plan => plan.id==='pc').daily,'nas')
 const columns = { pc:'家用 PC', nas:'NAS' }
-const labels = { pc:' PC', nas:' NAS', pass:'全清' }
 const rows = Object.entries(timings).map(([kind,t]) => ({
   kind, ...t, schedule:plans.map(plan => ({ id:plan.id, when:frequency(plan,kind) }))
 }))
@@ -27,13 +25,13 @@ const rows = Object.entries(timings).map(([kind,t]) => ({
               <span class="narrow">{{ device==='pc'?'PC':'NAS' }}</span>
             </th>
             <th v-for="plan in plans" :key="plan.id" :class="plan.id" scope="col">
-              {{ plan.id==='pass'?'畅玩卡':'零氪' }}<br class="narrow">{{ labels[plan.id] }}
+              {{ plan.id==='pass'?'畅玩卡':'零氪' }}
             </th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="t in rows" :key="t.kind">
-            <th scope="row">{{ t.name }}</th>
+            <th scope="row">{{ t.name }}<template v-if="t.kind==='stamina'">（240）</template><template v-if="t.kind==='bagel'">（可选）</template></th>
             <td v-for="(_,device) in columns" :key="device" :class="device">
               <div class="time">
                 <span>{{ t[device].toFixed(1) }}</span>
@@ -48,7 +46,8 @@ const rows = Object.entries(timings).map(([kind,t]) => ({
         </tbody>
       </table>
     </div>
-    <p>每个时段计一次进场，官网检查不耗云时长。NAS 每天查码按 {{ timings.redeem.nas }} 分钟估算。若在 NAS 上跑零氪 PC 的平日任务，预计需 {{ pcOnNas }} 分钟，实际用时以试跑为准。</p>
+    <p>每个时段含一次进场。周一另开排球时段已计二次登录。呗果日常会公开发帖，与 100 活跃无关，两套方案默认都不跑。</p>
+    <p>周日 1-1 按 1 倍、每局 18 点估算。五连胜余 140 点跑 8 局。四胜一负余 152 点约需 PC 5.6 / NAS 6.4 分钟。双倍活动周或已耗尽时，读到 0 直接跳过，约需 PC 1.2 / NAS 1.4 分钟。</p>
   </section>
 </template>
 
@@ -62,7 +61,7 @@ a:hover { text-decoration:underline }
 .surface { padding:4px 22px 6px; margin:12px 0 10px }
 table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:13px; text-align:left }
 thead th { padding:11px 0; color:var(--vp-c-text-2); font-size:13px; font-weight:610 }
-thead th:first-child { width:17% }
+thead th:first-child { width:21% }
 thead th:nth-child(2),thead th:nth-child(3) { width:23% }
 thead th:nth-child(n+4),.when { text-align:center; color:var(--ink) }
 tbody tr { border-top:1px solid var(--vp-c-divider) }
@@ -73,7 +72,7 @@ tbody th { font-size:14px; font-weight:550; padding:7px 0 }
 .time div { flex:1; height:7px; background:var(--vp-c-bg-soft); border-radius:5px }
 .time i { display:block; height:100%; border-radius:5px; background:var(--tone) }
 .when { color:var(--vp-c-text-3); font-size:12px }
-.when span { display:inline-block; min-width:55px; padding:1px 7px; border-radius:5px; color:var(--ink); font-weight:570; background:color-mix(in srgb,var(--tone) 11%,var(--paper)) }
+.when span { display:inline-block; text-wrap:balance; min-width:55px; padding:1px 7px; border-radius:5px; color:var(--ink); font-weight:570; background:color-mix(in srgb,var(--tone) 11%,var(--paper)) }
 .narrow { display:none }
 @media(max-width:850px) {
   .surface { padding-inline:16px }
@@ -89,7 +88,7 @@ tbody th { font-size:14px; font-weight:550; padding:7px 0 }
   .narrow { display:revert }
   thead th,tbody th,table { font-size:12px }
   thead th { text-align:center; line-height:1.45 }
-  thead th:first-child { width:28%; text-align:left }
+  thead th:first-child { width:32%; text-align:left }
   thead th:nth-child(2),thead th:nth-child(3) { width:13% }
   .time { justify-content:center; margin:0 }
   .time span { width:auto; text-align:center }
@@ -99,6 +98,6 @@ tbody th { font-size:14px; font-weight:550; padding:7px 0 }
 @media(max-width:370px) {
   .surface { padding-inline:6px }
   thead th,tbody th,table { font-size:11px }
-  .when span { padding:1px; font-size:10px }
+  .when span { padding:1px; line-height:1.5 }
 }
 </style>
