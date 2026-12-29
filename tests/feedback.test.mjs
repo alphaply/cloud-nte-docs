@@ -2,20 +2,17 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { cooldownSeconds, feedbackError, feedbackUrl, supportsFeedback } from '../lib/feedback.mjs'
-import { checkFeedbackForm } from '../scripts/check-feedback.mjs'
 
 const read = path => readFileSync(new URL('../docs/' + path, import.meta.url), 'utf8')
 const component = read('.vitepress/theme/Feedback.vue')
 
-test('the feedback page declares Netlify fields without files or external challenges', () => {
+test('the public form uses Turnstile and the function without collecting email or attachments', () => {
   assert.match(read('feedback/index.md'), /<Feedback\s*\/>/)
-  assert.doesNotMatch(component, /recaptcha|type\s*=\s*["']file["']/i)
-  assert.match(component, /请勿填写手机号、UID、Cookie 或登录目录/)
-  const form = component.match(/<form\b[\s\S]*?<\/form>/)[0]
-  checkFeedbackForm(form)
-  assert.throws(() => checkFeedbackForm(form.replace('name="email"', ':name="email"')))
-  assert.throws(() => checkFeedbackForm(form.replace('</form>', '<input type="FILE"></form>')))
-  assert.throws(() => checkFeedbackForm('<script>' + JSON.stringify(form) + '</script>'))
+  assert.doesNotMatch(component, /data-netlify|netlify-honeypot|form-name|type=["'](?:email|file)["']|name=["']email["']/i)
+  assert.match(component, /提交后会生成公开 GitHub Issue/)
+  assert.match(component, /import\.meta\.env\.VITE_TURNSTILE_SITE_KEY/)
+  assert.match(component, /\/\.netlify\/functions\/feedback/)
+  assert.match(read('.vitepress/theme/components/Turnstile.vue'), /https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js\?render=explicit/)
 })
 
 test('only the main Netlify site and its previews accept feedback at the root base', () => {
@@ -35,15 +32,16 @@ test('the FAQ resolves to the feedback page on both site bases', () => {
   }
 })
 
-test('feedback requires every field, ten visible characters and the correct sum', () => {
-  const valid = { email:'test@example.org', type:'Bug 报错', environment:'本地源码', version:'v1.0.1', description:'一二三四五六七八九十' }
-  const check = (changes, answer = '7') => feedbackError({ ...valid, ...changes }, answer, 7)?.[0]
+test('public feedback accepts an optional nickname and 10 to 2000 visible characters', () => {
+  const valid = { type:'Bug 报错', environment:'本地源码', version:'v1.0.1', description:'一二三四五六七八九十' }
+  const check = changes => feedbackError({ ...valid, ...changes })?.[0]
   assert.equal(check({}), undefined)
   for (const key of Object.keys(valid)) assert.equal(check({ [key]:'' }), key)
-  for (const email of ['foo', 'a@@b.com', 'x@y', 'a b@example.org']) assert.equal(check({ email }), 'email')
-  assert.equal(check({ version:'   ' }), 'version')
+  assert.equal(check({ nickname:'玩家' }), undefined)
+  assert.equal(check({ nickname:'用户＠example.org' }), 'nickname')
   assert.equal(check({ description:'一二三 \n四五六\u200b七八😀' }), 'description')
-  for (const answer of ['', '8', '7a']) assert.equal(check({}, answer), 'answer')
+  assert.equal(check({ description:'字'.repeat(2000) }), undefined)
+  assert.equal(check({ description:'字'.repeat(2001) }), 'description')
 })
 
 test('feedback cooldown rounds up until 60 seconds and ignores invalid storage', () => {

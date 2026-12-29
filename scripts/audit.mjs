@@ -3,7 +3,6 @@ import { join, relative } from 'node:path'
 import assert from 'node:assert/strict'
 import postcss from 'postcss'
 import { siteBase } from '../lib/base.mjs'
-import { checkFeedbackForm } from './check-feedback.mjs'
 import release from '../data/release.json' with { type: 'json' }
 import desktop from '../data/desktop.json' with { type: 'json' }
 import characters from '../data/characters.json' with { type: 'json' }
@@ -75,9 +74,12 @@ assert(home.includes('href="' + base + 'feedback/"') && feedback, '问题反馈�
 assert.match(html.get('guide/faq.html'), /<a href="\.\/\.\.\/feedback\/">问题反馈<\/a>/)
 assert(feedback.includes('href="' + release.repo + '/issues/new"'))
 assert(feedback.includes('href="mailto:plyalpha712@gmail.com?subject='))
-assert.doesNotMatch(feedback, /<input\b[^>]*type="file"/i)
-if (base === '/') {
-  assert.equal(checkFeedbackForm(feedback).get('version').value, release.version)
+assert.doesNotMatch(feedback, /data-netlify|netlify-honeypot|form-name|<input\b[^>]*type="(?:file|email)"/i)
+if (base === '/' && (process.env.VITE_TURNSTILE_SITE_KEY?.trim() || feedback.includes('<form'))) {
+  assert(feedback.includes('name="version" value="' + release.version + '"'))
+  assert(feedback.includes('提交后会生成公开 GitHub Issue'))
+} else if (base === '/') {
+  assert(feedback.includes('在线提交暂未开放'))
 } else {
   assert.doesNotMatch(feedback, /<form\b/i)
   assert(feedback.includes('href="https://cloudnte.netlify.app/feedback/"'))
