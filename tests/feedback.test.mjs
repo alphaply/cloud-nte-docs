@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { cooldownSeconds, feedbackError, feedbackUrl, supportsFeedback } from '../lib/feedback.mjs'
+import release from '../data/release.json' with { type: 'json' }
 
 const read = path => readFileSync(new URL('../docs/' + path, import.meta.url), 'utf8')
 const component = read('.vitepress/theme/Feedback.vue')
@@ -36,6 +37,7 @@ test('public feedback accepts an optional nickname and 10 to 2000 visible charac
   const valid = { type:'Bug 报错', environment:'本地源码', version:'v1.0.1', description:'一二三四五六七八九十' }
   const check = changes => feedbackError({ ...valid, ...changes })?.[0]
   assert.equal(check({}), undefined)
+  assert.equal(feedbackError({ ...valid, version:'' })[1], '请填写软件版本，例如 ' + release.version)
   for (const key of Object.keys(valid)) assert.equal(check({ [key]:'' }), key)
   assert.equal(check({ nickname:'玩家' }), undefined)
   assert.equal(check({ nickname:'用户＠example.org' }), 'nickname')

@@ -99,9 +99,9 @@ diff -r dist/nas/downloads dist/pages/downloads
 
 安装包仅托管于助手的 [GitHub Releases](https://github.com/alphaply/cloud-nte-script/releases)。**不要把安装包放进本仓库、Netlify 或静态站。**
 
-先发助手 [v1.0.1 Release](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.1)，再发文档。[release.json](data/release.json) 的 `version` 是目标标签，`verified` 保存上次核验的正式版。两者不同时，本地按目标版本和平台后缀预览链接，不沿用旧包的大小或摘要。Netlify 正式构建和 Pages 发布流程会拒绝未核验的版本。目录的 `updated_at` 独立于发包日期。
+先发助手 [v1.0.3 Release](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.3)，再发文档。[release.json](data/release.json) 的 `version` 是目标标签，`verified` 保存上次核验的正式版。两者不同时，本地按目标版本和平台后缀预览链接，不沿用旧包的大小或摘要。Netlify 正式构建和 Pages 发布流程会拒绝未核验的版本。目录的 `updated_at` 独立于发包日期。
 
-等脚本预构建包和桌面附件齐全，核对标签提交、`latest.json`、`SHA256SUMS.txt` 和 Release 文件列表，更新 `verified` 的标签、提交、日期和 ZIP 元数据。再跑 `npm run desktop:sync`，核对 [desktop.json](data/desktop.json) 中九个桌面包的名称、长度和 SHA-256。复跑双路径构建，确认预览提示消失后再发布。
+确认正式版已设为 Latest，等预构建包和桌面附件齐全。核对标签提交、Release 中的 `latest.json`、`SHA256SUMS.txt` 和文件列表，更新 `verified` 的标签、提交、日期和 ZIP 元数据。再跑 `npm run desktop:sync`，核对 [desktop.json](data/desktop.json) 中九个桌面包的名称、长度和 SHA-256。复跑双路径构建，确认预览提示消失后再发布。
 
 下载区直接使用已核对的附件，不在浏览器里查询发布列表。国内加速使用[公开代理清单](docs/public/downloads/updater/mirrors.json)的第一项，GitHub 直连始终保留。更新器使用同一份清单。变更节点时请核对发布附件、校验清单和脚本更新元数据。
 

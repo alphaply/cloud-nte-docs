@@ -4,11 +4,17 @@ description: 下载 Windows、macOS 或 Linux 桌面版，设置开机自启、�
 
 <script setup>
 import DesktopDownload from '../.vitepress/theme/components/DesktopDownload.vue'
+import { version } from '../../data/release.json'
+import { downloadRoot } from '../../lib/desktop.mjs'
+
+const checksums = downloadRoot(version) + 'desktop-SHA256SUMS.txt'
 </script>
 
 # 桌面版下载与安装
 
 <DesktopDownload/>
+
+**v1.0.3** 修复了 Windows 上登录画面不出现、任务一直排队的问题。登录时不再加载 OpenCV。旧版用户可在托盘点「检查更新…」获取修复。
 
 ## 安装和首次启动 {#start}
 
@@ -19,14 +25,15 @@ import DesktopDownload from '../.vitepress/theme/components/DesktopDownload.vue'
 ## 关窗后继续跑 {#tray}
 
 - 在 Windows 任务栏右下角或 Mac 菜单栏点 Cloud NTE，勾选「登录时静默启动」。
-- 勾选「设置 → 关闭窗口时隐藏到托盘」。关窗后照常跑，双击应用或点「打开主界面」就能回来。要停用，等任务结束再点「安全退出」。
+- 勾选「设置 → 关闭窗口时隐藏到托盘」。关窗后照常跑，双击应用或点「打开主界面」就能回来。
+- 退出时选「安全退出」，等任务结束。卡住时再选「强制退出…」。确认后会取消排队任务，中断执行和诊断。已提交的游戏操作无法撤销，重跑前先核对结果。
 - **关屏能跑，休眠会停。** 笔记本合盖通常会休眠。长挂要接电、联网并保持唤醒，或[改用 NAS](./docker.md#start)。
 
 ## 选安装包与首次放行 {#packages}
 
 「国内加速下载」走第三方镜像，慢时换「GitHub 直连」。中英文 MSI、Mac 应用 ZIP 和 Linux DEB 在「更多格式」里。
 
-在同版 GitHub Release 找到 `desktop-SHA256SUMS.txt` 核对文件。**来源不明、校验不符或系统报毒就停止安装。**
+用同版的 <a :href="checksums">desktop-SHA256SUMS.txt</a> 核对安装包。**来源不明、校验不符或系统报毒就停止安装。**
 
 ### Windows x64 {#windows}
 
@@ -56,7 +63,7 @@ Debian / Ubuntu 用软件安装器打开 `linux-x64.deb`。用 `linux-x64.AppIma
 
 ## 更新和存储 {#storage}
 
-在托盘点「检查更新…」。脚本会等任务、诊断和签到结束再更新并重启服务。只有桌面应用更新时才要另下载安装包。
+在托盘点「检查更新…」。助手会等任务、诊断和签到结束，再更新脚本并重启服务。要查看轻量更新的下载进度或使用「强制退出…」，请覆盖安装新版桌面程序，保留用户数据目录。
 
 | 位置 | 保存内容 |
 | --- | --- |

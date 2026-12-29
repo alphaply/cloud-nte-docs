@@ -127,6 +127,7 @@ for (const label of [calendar.version.name, ...calendar.events.map(e => e.name),
 }
 assert.doesNotMatch(visibleText(home), /工作日极速收菜|3 GiB|校验安装包|检查新版|预览版|preview|SHA-256/i)
 assert(html.get('guide/desktop.html').includes('3 GiB'), 'First launch requirements belong in the guide')
+assert(html.get('guide/desktop.html').includes('href="' + downloadRoot(release.version) + 'desktop-SHA256SUMS.txt"'), '安装包校验清单与下载版本不符')
 assert.equal(home.match(/name="weekday"/g)?.length, 7)
 for (const [index, day] of [...'一二三四五六日'].entries()) {
   assert(home.includes('for="weekday-' + index + '"') && home.includes('aria-label="周' + day + '"'))

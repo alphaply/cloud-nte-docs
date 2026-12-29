@@ -1,61 +1,61 @@
 {
-  "tag": "v1.0.1",
-  "version": "1.0.1",
-  "commit": "9a9c91769818cd171b536f4fe36779703b43f43a",
+  "tag": "v1.0.3",
+  "version": "1.0.3",
+  "commit": "2513373e53e81ea2fdad59419094a7f206151724",
   "files": [
     {
-      "name": "Cloud-NTE-1.0.1-linux-x64.AppImage",
-      "size": 130632184,
-      "sha256": "65cc7cd3962d7c57f23ad61011fb8b3660c6254d1f09da013caa1ef2e290409e",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.1/Cloud-NTE-1.0.1-linux-x64.AppImage"
+      "name": "Cloud-NTE-1.0.3-linux-x64.AppImage",
+      "size": 130640376,
+      "sha256": "6e4d7f9db3523e588d2f4fcd5319bb3cfd4be18ad065d4585a5a3c995c0d4132",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.3/Cloud-NTE-1.0.3-linux-x64.AppImage"
     },
     {
-      "name": "Cloud-NTE-1.0.1-linux-x64.deb",
-      "size": 54164300,
-      "sha256": "b055eab2ee3817e4588e128560ad3eec15c1cb1a2f86a7a111e04bd373cd51f8",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.1/Cloud-NTE-1.0.1-linux-x64.deb"
+      "name": "Cloud-NTE-1.0.3-linux-x64.deb",
+      "size": 54174514,
+      "sha256": "763f7b376d5e69cc5a70bf27430f90366ce84a03a3198407f44cb411eec67f94",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.3/Cloud-NTE-1.0.3-linux-x64.deb"
     },
     {
-      "name": "Cloud-NTE-1.0.1-macos-arm64.app.zip",
-      "size": 49930052,
-      "sha256": "b1c8cd5f9fcc59610338633199d9915c9b6c0408a6e9d1dc02f13b279fff3736",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.1/Cloud-NTE-1.0.1-macos-arm64.app.zip"
+      "name": "Cloud-NTE-1.0.3-macos-arm64.app.zip",
+      "size": 49973262,
+      "sha256": "81a084db3430eb5ada25ff9e1485b1e8307ac13be977b78faf693422b0089ba9",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.3/Cloud-NTE-1.0.3-macos-arm64.app.zip"
     },
     {
-      "name": "Cloud-NTE-1.0.1-macos-arm64.dmg",
-      "size": 50052760,
-      "sha256": "703a6319b052dc615f4b275201b90a80315735f4b8cad0c3102013119f6eef92",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.1/Cloud-NTE-1.0.1-macos-arm64.dmg"
+      "name": "Cloud-NTE-1.0.3-macos-arm64.dmg",
+      "size": 50085601,
+      "sha256": "20569661a567fa26e6b0911d63f56a00f029a7325c18fa7c42d80220c04d8cef",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.3/Cloud-NTE-1.0.3-macos-arm64.dmg"
     },
     {
-      "name": "Cloud-NTE-1.0.1-macos-x64.app.zip",
-      "size": 53039973,
-      "sha256": "0fc399603fcfec59e1d37bfd1a3e0fcc892055b1bab30db1ffef62fa6ef3d1c9",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.1/Cloud-NTE-1.0.1-macos-x64.app.zip"
+      "name": "Cloud-NTE-1.0.3-macos-x64.app.zip",
+      "size": 53053201,
+      "sha256": "5d87e25fa47b704a9a7ccccf9bfd2ae828644006aae2a8421e91da683635d878",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.3/Cloud-NTE-1.0.3-macos-x64.app.zip"
     },
     {
-      "name": "Cloud-NTE-1.0.1-macos-x64.dmg",
-      "size": 53124804,
-      "sha256": "790b180ed33c22394fcf6fa5c99759e5033db92052d2081f192a0d5a812bf836",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.1/Cloud-NTE-1.0.1-macos-x64.dmg"
+      "name": "Cloud-NTE-1.0.3-macos-x64.dmg",
+      "size": 53137697,
+      "sha256": "054c80163de7894ccffdea418ce0e399aba48076b5c84bb2f6f4e2caca5f399d",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.3/Cloud-NTE-1.0.3-macos-x64.dmg"
     },
     {
-      "name": "Cloud-NTE-1.0.1-windows-x64-en-US.msi",
-      "size": 51159040,
-      "sha256": "9fabb394752adaa76a8b08ef67658e1144b6fc9a6094701347ad283fd410605b",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.1/Cloud-NTE-1.0.1-windows-x64-en-US.msi"
+      "name": "Cloud-NTE-1.0.3-windows-x64-en-US.msi",
+      "size": 51163136,
+      "sha256": "9b87015fcab7de1b11ad5c961de6f27ffa005fbe168fddc12153de48b87df871",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.3/Cloud-NTE-1.0.3-windows-x64-en-US.msi"
     },
     {
-      "name": "Cloud-NTE-1.0.1-windows-x64-zh-CN.msi",
-      "size": 51159040,
-      "sha256": "b8c521bf35f61bda8900df94651793586b2b499aa2d7ce0c4d33dfdea683ad28",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.1/Cloud-NTE-1.0.1-windows-x64-zh-CN.msi"
+      "name": "Cloud-NTE-1.0.3-windows-x64-zh-CN.msi",
+      "size": 51163136,
+      "sha256": "ea1ed60f2d14626a7b819b99bfec5544452cac254984de6dc12c37b6ca59c47e",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.3/Cloud-NTE-1.0.3-windows-x64-zh-CN.msi"
     },
     {
-      "name": "Cloud-NTE-1.0.1-windows-x64.exe",
-      "size": 46170543,
-      "sha256": "2cdc5d6dd0fb09190bf166e3eef7f08176c3612b696e101818608c13d8ccd698",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.1/Cloud-NTE-1.0.1-windows-x64.exe"
+      "name": "Cloud-NTE-1.0.3-windows-x64.exe",
+      "size": 46176755,
+      "sha256": "f6b54fdc81b842c1f848da9a8da1729b9077f93817cbf11fe661f19b15b1b3b9",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.3/Cloud-NTE-1.0.3-windows-x64.exe"
     }
   ]
 }
