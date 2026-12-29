@@ -51,7 +51,7 @@ const guides = [
   { text:'设置助手', items:[
     link('日常方案与时长规划','/presets/'),link('安排每周计划','/guide/week'),link('日常模块怎么选','/guide/modules'),
     link('清体力与周本','/guide/stamina'),link('运行结果与诊断台','/guide/logs'),
-    link('常见问题','/guide/faq')
+    link('常见问题','/guide/faq'),link('问题反馈','/feedback/')
   ]},
   { text:'队伍与档案',items:[link('角色策略库','/strategies/'),link('配队模拟器','/strategies/builder'),link('在线同步与备份','/strategies/settings'),link('活动日历','/calendar/'),link('兑换码','/codes/')] }
 ]
@@ -94,7 +94,7 @@ export default defineConfig({
     sidebarMenuLabel:'目录',returnToTopLabel:'返回顶部',skipToContentLabel:'跳到正文',
     notFound:{title:'没有找到这一页',quote:'请检查地址，或使用顶部搜索查找文档。',linkText:'返回首页',linkLabel:'返回首页'},
     footer:{
-      message:'非官方工具 · 进游戏会消耗国服云时长 · <a href="' + (onPages ? mainSite : pagesSite) + '">' + (onPages ? '主站' : '备用站') + '</a>'
+      message:'非官方工具 · 进游戏会消耗国服云时长 · <a href="' + base + 'feedback/">问题反馈</a> · <a href="' + (onPages ? mainSite : pagesSite) + '">' + (onPages ? '主站' : '备用站') + '</a>'
     },
     search:{
       provider:'local',

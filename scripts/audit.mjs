@@ -3,6 +3,7 @@ import { join, relative } from 'node:path'
 import assert from 'node:assert/strict'
 import postcss from 'postcss'
 import { siteBase } from '../lib/base.mjs'
+import { checkFeedbackForm } from './check-feedback.mjs'
 import release from '../data/release.json' with { type: 'json' }
 import desktop from '../data/desktop.json' with { type: 'json' }
 import characters from '../data/characters.json' with { type: 'json' }
@@ -69,6 +70,18 @@ for (const decl of blur) {
   for (const gate of ['min-width:960px','hover:hover','pointer:fine']) assert(media.includes(gate), gate)
 }
 const home = html.get('index.html')
+const feedback = html.get('feedback/index.html')
+assert(home.includes('href="' + base + 'feedback/"') && feedback, '问题反馈入口缺失')
+assert.match(html.get('guide/faq.html'), /<a href="\.\/\.\.\/feedback\/">问题反馈<\/a>/)
+assert(feedback.includes('href="' + release.repo + '/issues/new"'))
+assert(feedback.includes('href="mailto:plyalpha712@gmail.com?subject='))
+assert.doesNotMatch(feedback, /<input\b[^>]*type="file"/i)
+if (base === '/') {
+  assert.equal(checkFeedbackForm(feedback).get('version').value, release.version)
+} else {
+  assert.doesNotMatch(feedback, /<form\b/i)
+  assert(feedback.includes('href="https://cloudnte.netlify.app/feedback/"'))
+}
 for (const value of ['id="download"','href="#download"','id="devices"','下载桌面版','每周计划','08:30','周本优先，预算 240','一咖舍 1-1 兜底','周常联赛',base+'guide/docker.html',base+'guide/desktop.html']) {
   assert(home.includes(value), 'Incomplete home SSR: '+value)
 }
