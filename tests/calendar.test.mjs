@@ -59,6 +59,46 @@ test('extract cross-year periods, labelled code candidates and explicit bindings
   assert.throws(() => validateCalendar({ ...doc, unexpected:true }))
 })
 
+test('a stale codex still needs a successful calendar source and ongoing CN banners', async () => {
+  const syncMeta = { status:'ok', sources:{ nteCalendar:{ ok:true } } }
+  const load = fixture(html, { stale:true, syncMeta })
+  const end = Date.parse('2027-01-07T05:59:00+08:00')
+  const options = { load, manual, codes:[], now }
+  const { doc } = await collect({ ...options, now:end+59_999 })
+  assert.equal(doc.version.number, version.number)
+  await assert.rejects(collect({ ...options, now:end+60_000 }), /卡池不在开放期/)
+  await assert.rejects(collect({ ...options, now:Date.parse(version.end_at)+60_000 }), /版本已过期/)
+  for (const patch of [
+    { needsInitialSync:true }, { syncMeta:{ ...syncMeta, status:'error' } },
+    { syncMeta:{ status:'ok', sources:{ nteCalendar:{ ok:false } } } }
+  ]) {
+    await assert.rejects(collect({ ...options, load:fixture(html, { stale:true, syncMeta, ...patch }) }), /图鉴/)
+  }
+})
+
+test('retry a connection timeout once without retrying HTTP errors', async t => {
+  const timeout = new TypeError('fetch failed', { cause:{ code:'UND_ERR_CONNECT_TIMEOUT' } })
+  const load = fixture()
+  let attempts = 0
+  const request = t.mock.method(globalThis, 'fetch', async url => {
+    if (url.endsWith('/main.html') && ++attempts === 1) throw timeout
+    return new Response(await load(url))
+  })
+  const dir = mkdtempSync(join(tmpdir(),'calendar-'))
+  t.after(() => rmSync(dir,{recursive:true,force:true}))
+  const options = { path:join(dir,'calendar.json'), now, dryRun:true }
+  await syncCalendar(options)
+  assert.equal(attempts, 2)
+  request.mock.resetCalls()
+  request.mock.mockImplementation(async () => { throw timeout })
+  await assert.rejects(syncCalendar(options), timeout)
+  assert.equal(request.mock.callCount(), 2)
+  request.mock.resetCalls()
+  request.mock.mockImplementation(async () => new Response('', { status:403 }))
+  await assert.rejects(syncCalendar(options), /HTTP 403/)
+  assert.equal(request.mock.callCount(), 1)
+})
+
 test('idempotent file writes, no pollution on upstream error, omissions, malformed dates or mismatched banners', async t => {
   const dir = mkdtempSync(join(tmpdir(),'calendar-'))
   t.after(() => rmSync(dir,{recursive:true,force:true}))

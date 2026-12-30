@@ -6,7 +6,11 @@ import codes from '../data/codes.json' with { type: 'json' }
 import manual from '../data/calendar-manual.json' with { type: 'json' }
 
 async function fetchText(url) {
-  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(25_000) })
+  const request = () => fetch(url, { redirect: 'error', signal: AbortSignal.timeout(25_000) })
+  const response = await request().catch(error => {
+    if (error.cause?.code !== 'UND_ERR_CONNECT_TIMEOUT') throw error
+    return request()
+  })
   assert(response.ok, url + ' HTTP ' + response.status)
   const chunks = []
   let size = 0
