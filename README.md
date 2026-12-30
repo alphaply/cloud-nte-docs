@@ -8,9 +8,12 @@
 
 使用 Node.js 22.14+，首次运行 `npm ci`，预览用 `npm run dev`。
 
+VitePress 1.6.4 默认依赖的 Vite 5 无法通过 `npm audit`，因此只对这个版本固定使用 Vite 6.4.6。升级 VitePress 时一并复核 `overrides`、本地预览和双站构建。
+
 | 命令 | 用途 |
 | --- | --- |
 | `npm test` 或 `npm run check` | 单测、桌面附件、角色与别名、反应、兑换码、预设和公告校验 |
+| `npm audit` | 检查锁文件中的依赖，含本地开发和构建工具 |
 | `npm run build` | 构建 `dist/nas`，导出十份 JSON，检查页面、站内链接和安装包禁入规则 |
 | `npm run build:pages` | 构建 `dist/pages`，默认前缀 `/cloud-nte-docs/`，可设 `DOCS_BASE` |
 | `npm run catalog:public` | 生成并校验 `docs/public/downloads/` 下六份目录内容、三份独立数据与清单。开发、构建命令都会先运行 |
@@ -40,6 +43,7 @@ V2 客户端使用严格的额外字段校验。构建器将每步动作和毫�
 - [手工配置](data/calendar-manual.json) 维护同名活动的模块绑定、周期锚点与高优先级完整事件。相同 `kind` 和 `name` 的手工事件最后合并。每周一 05:00 重置周本，轨外之境按已知赛期每 14 天推算，未知赛期不借用上一期名称。
 - [日历](data/calendar.json) 使用带时区的北京时间。公告截止分钟包括在内。用 `lib/calendar.mjs` 根据当前时间计算状态与剩余时间，避免倒计时引发无意义的定时提交。只在内容改变时刷新 `updated_at`。导出到 `downloads/calendar.json`，不改变战斗与兑换码批次。
 - 对明确标注「兑换码」或「礼包码」的完整字母数字串去重，排除已收录的国服码。新线索仅保存在 `code_candidates`。人工核对区服、来源和期限后再写入 `data/codes.json`。
+- 连接超时只重试一次。图鉴标记为 `stale` 时，须确认日历源同步成功、国服版本仍有效，且在开放期内的卡池与官网公告一致。HTTP 错误直接报错。
 - 上游失败、空数据、[Schema](schemas/calendar.schema.json) 不符、时间倒置、卡池冲突或丢失未到期活动时，任务报错退出，原文件保持不变。只有单测、双站构建和目录比对全部通过，工作流才提交日历源与导出文件。Netlify 由 Git 集成构建。因 [GitHub 的令牌触发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)，推送后显式触发 Pages 工作流。仓库需允许 Actions 写入 main 并触发工作流。
 
 ### 四键兼容与六键灰度
@@ -99,9 +103,9 @@ diff -r dist/nas/downloads dist/pages/downloads
 
 安装包仅托管于助手的 [GitHub Releases](https://github.com/alphaply/cloud-nte-script/releases)。**不要把安装包放进本仓库、Netlify 或静态站。**
 
-先发助手 [v1.0.3 Release](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.3)，再发文档。[release.json](data/release.json) 的 `version` 是目标标签，`verified` 保存上次核验的正式版。两者不同时，本地按目标版本和平台后缀预览链接，不沿用旧包的大小或摘要。Netlify 正式构建和 Pages 发布流程会拒绝未核验的版本。目录的 `updated_at` 独立于发包日期。
+先发助手 [v1.0.4 Release](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.4)，再发文档。[release.json](data/release.json) 的 `version` 是目标标签，`verified` 保存上次核验的正式版。两者不同时，本地按目标版本和平台后缀预览链接，不沿用旧包的大小或摘要。Netlify 正式构建和 Pages 发布流程会拒绝未核验的版本。目录的 `updated_at` 独立于发包日期。
 
-确认正式版已设为 Latest，等预构建包和桌面附件齐全。核对标签提交、Release 中的 `latest.json`、`SHA256SUMS.txt` 和文件列表，更新 `verified` 的标签、提交、日期和 ZIP 元数据。再跑 `npm run desktop:sync`，核对 [desktop.json](data/desktop.json) 中九个桌面包的名称、长度和 SHA-256。复跑双路径构建，确认预览提示消失后再发布。
+确认正式版已设为 Latest，把预构建 ZIP 和九个桌面包下载到仓库外。实算字节数和 SHA-256，对照 Release、`latest.json`、`SHA256SUMS.txt` 及对应的 `desktop-` 清单，核对包内 `.release_meta.json` 与标签提交。更新 `verified` 的标签、提交、日期和 ZIP 元数据，再跑 `npm run desktop:sync`，逐项比对 [desktop.json](data/desktop.json)。同步[更新说明](docs/guide/index.md#changes)，复跑双站构建，确认预览提示消失后再发布。
 
 下载区直接使用已核对的附件，不在浏览器里查询发布列表。国内加速使用[公开代理清单](docs/public/downloads/updater/mirrors.json)的第一项，GitHub 直连始终保留。更新器使用同一份清单。变更节点时请核对发布附件、校验清单和脚本更新元数据。
 

@@ -14,7 +14,7 @@ const checksums = downloadRoot(version) + 'desktop-SHA256SUMS.txt'
 
 <DesktopDownload/>
 
-**v1.0.3** 修复了 Windows 上登录画面不出现、任务一直排队的问题。登录时不再加载 OpenCV。旧版用户可在托盘点「检查更新…」获取修复。
+**Windows 安装目录和用户名可以用中文。** 旧版在托盘点「检查更新…」，轻量更新即可获得 [v1.0.4 的全部应用层修复](./index.md#changes)，不用迁移数据。
 
 ## 安装和首次启动 {#start}
 
@@ -38,6 +38,8 @@ const checksums = downloadRoot(version) + 'desktop-SHA256SUMS.txt'
 ### Windows x64 {#windows}
 
 Windows 10 / 11 选 `windows-x64.exe`，按提示安装到当前用户。缺 WebView2 时按提示补装。批量部署可选 MSI。
+
+安装目录可以有空格。运行环境和账号数据默认保存在当前用户的 `AppData` 下。按 `Win + R`，输入 `%LOCALAPPDATA%\CloudNTE` 就能打开。更改安装目录不会移动这些数据。
 
 安装包尚未签名，首次打开可能遇到 [SmartScreen 提醒](https://learn.microsoft.com/windows/apps/package-and-deploy/publish-first-app)。只在确认来源和校验值后点「更多信息 → 仍要运行」。别关系统防护。
 

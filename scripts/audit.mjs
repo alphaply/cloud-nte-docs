@@ -126,6 +126,9 @@ for (const label of [calendar.version.name, ...calendar.events.map(e => e.name),
   assert(visibleText(calendarPage).includes(label), '日历缺少 ' + label)
 }
 assert.doesNotMatch(visibleText(home), /工作日极速收菜|3 GiB|校验安装包|检查新版|预览版|preview|SHA-256/i)
+if (release.version === release.verified.version) {
+  assert(visibleText(html.get('guide/index.html')).includes(release.version + ' 更新说明'), '快速上手的更新说明与下载版本不符')
+}
 assert(html.get('guide/desktop.html').includes('3 GiB'), 'First launch requirements belong in the guide')
 assert(html.get('guide/desktop.html').includes('href="' + downloadRoot(release.version) + 'desktop-SHA256SUMS.txt"'), '安装包校验清单与下载版本不符')
 assert.equal(home.match(/name="weekday"/g)?.length, 7)
