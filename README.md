@@ -103,11 +103,13 @@ diff -r dist/nas/downloads dist/pages/downloads
 
 安装包仅托管于助手的 [GitHub Releases](https://github.com/alphaply/cloud-nte-script/releases)。**不要把安装包放进本仓库、Netlify 或静态站。**
 
-先发助手 [v1.0.4 Release](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.4)，再发文档。[release.json](data/release.json) 的 `version` 是目标标签，`verified` 保存上次核验的正式版。两者不同时，本地按目标版本和平台后缀预览链接，不沿用旧包的大小或摘要。Netlify 正式构建和 Pages 发布流程会拒绝未核验的版本。目录的 `updated_at` 独立于发包日期。
+先发助手 [v1.0.5 Release](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.5)，再发文档。[release.json](data/release.json) 的 `version` 是目标标签，`verified` 保存上次核验的正式版。两者不同时，本地按目标版本和平台后缀预览链接，不沿用旧包的大小或摘要。Netlify 正式构建和 Pages 发布流程会拒绝未核验的版本。目录的 `updated_at` 独立于发包日期。
 
 确认正式版已设为 Latest，把预构建 ZIP 和九个桌面包下载到仓库外。实算字节数和 SHA-256，对照 Release、`latest.json`、`SHA256SUMS.txt` 及对应的 `desktop-` 清单，核对包内 `.release_meta.json` 与标签提交。更新 `verified` 的标签、提交、日期和 ZIP 元数据，再跑 `npm run desktop:sync`，逐项比对 [desktop.json](data/desktop.json)。同步[更新说明](docs/guide/index.md#changes)，复跑双站构建，确认预览提示消失后再发布。
 
 下载区直接使用已核对的附件，不在浏览器里查询发布列表。国内加速使用[公开代理清单](docs/public/downloads/updater/mirrors.json)的第一项，GitHub 直连始终保留。更新器使用同一份清单。变更节点时请核对发布附件、校验清单和脚本更新元数据。
+
+从 v1.0.5 起，轻量更新器还支持可选的 `direct_mirrors`。以后接入 R2 自定义域名时，填发布目录的根地址，根目录下应提供 `latest.json` 和 `<标签>/<预构建包名>`。旧版继续读 `mirrors`。目前两站只列原有的两条 GitHub 代理。
 
 ## 官网主站与备用站
 

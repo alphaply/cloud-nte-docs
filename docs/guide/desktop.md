@@ -14,7 +14,7 @@ const checksums = downloadRoot(version) + 'desktop-SHA256SUMS.txt'
 
 <DesktopDownload/>
 
-**Windows 安装目录和用户名可以用中文。** 旧版在托盘点「检查更新…」，轻量更新即可获得 [v1.0.4 的全部应用层修复](./index.md#changes)，不用迁移数据。
+**要看新版启动和下载进度，请退出旧版，覆盖安装桌面程序，保留用户数据目录。** 羁遇赠礼和警车巡场的修复可在托盘点「检查更新…」获取。[查看本版更新](./index.md#changes)
 
 ## 安装和首次启动 {#start}
 
@@ -39,7 +39,7 @@ const checksums = downloadRoot(version) + 'desktop-SHA256SUMS.txt'
 
 Windows 10 / 11 选 `windows-x64.exe`，按提示安装到当前用户。缺 WebView2 时按提示补装。批量部署可选 MSI。
 
-安装目录可以有空格。运行环境和账号数据默认保存在当前用户的 `AppData` 下。按 `Win + R`，输入 `%LOCALAPPDATA%\CloudNTE` 就能打开。更改安装目录不会移动这些数据。
+安装目录和用户名可以用中文，安装目录也可以有空格。运行环境和账号数据默认保存在当前用户的 `AppData` 下。按 `Win + R`，输入 `%LOCALAPPDATA%\CloudNTE` 就能打开。更改安装目录不会移动这些数据。
 
 安装包尚未签名，首次打开可能遇到 [SmartScreen 提醒](https://learn.microsoft.com/windows/apps/package-and-deploy/publish-first-app)。只在确认来源和校验值后点「更多信息 → 仍要运行」。别关系统防护。
 
@@ -65,7 +65,9 @@ Debian / Ubuntu 用软件安装器打开 `linux-x64.deb`。用 `linux-x64.AppIma
 
 ## 更新和存储 {#storage}
 
-在托盘点「检查更新…」。助手会等任务、诊断和签到结束，再更新脚本并重启服务。要查看轻量更新的下载进度或使用「强制退出…」，请覆盖安装新版桌面程序，保留用户数据目录。
+在托盘点「检查更新…」。助手会等任务、诊断和签到结束，再更新脚本并重启服务。轻量更新不会替换桌面程序和启动器。
+
+启动时，进度条下方会显示下载来源、已下载大小和最近 2 秒的网速。换源后会从头下载，整体进度条不会回退。展开「启动详情」可查看换源原因。[下载一直没动？](./faq.md#downloads)
 
 | 位置 | 保存内容 |
 | --- | --- |
