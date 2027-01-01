@@ -23,7 +23,7 @@ const exactKeys = (object, keys) => assert.deepEqual(Object.keys(object).sort(),
 const unique = values => assert.equal(new Set(values).size,values.length)
 const version = /^\d+\.\d+\.\d+(?:\.\d+)?$/
 const { verified } = release
-assert.equal(release.version, 'v1.0.5')
+assert.equal(release.version, 'v1.0.6')
 assert.match(verified.version.slice(1),version)
 assert.match(release.min_app_version,version)
 assert.match(verified.sha,/^[0-9a-f]{40}$/)
