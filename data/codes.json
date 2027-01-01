@@ -1,5 +1,20 @@
 [
   {
+    "code": "MIRTH",
+    "region": "国服",
+    "rewards": "环石×50、方斯×20000、资深猎人攻略×3",
+    "event": "海特洛之声丨岁启新程",
+    "verified_at": "2027-01-01",
+    "expires_at": "2027-01-31T00:00:00+08:00",
+    "status": "checked",
+    "sources": [
+      {
+        "name": "《异环》TapTap 官方公告",
+        "url": "https://www.taptap.cn/moment/887716234479536728"
+      }
+    ]
+  },
+  {
     "code": "CRAZYPUKALAND",
     "region": "国服",
     "rewards": "1.6 前瞻奖励，三组合计 300 环晶及养成材料",

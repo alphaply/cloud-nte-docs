@@ -28,7 +28,7 @@ VitePress 1.6.4 默认依赖的 Vite 5 无法通过 `npm audit`，因此只对�
 
 1. 对照技能页面，补 [图鉴](data/characters.json) 与 [调优](data/profiles.json)。`slug` 用小写 ASCII，页面按 `[slug].paths.js` 自动生成。主输出需有 `as_sub_dps`。新角色使用 `community`，新动作必须等助手支持后再用。`legacy_roles` 和 `version` 只描述旧版内置队伍，不限制 v2 名单。
 2. 维护[环合](data/synergies.json)、[分服兑换码](data/codes.json)和[旧方案](data/teams.json)。保留原始大小写、HTTPS 出处、查阅日期与带时区的截止时间，未知填 `null`。`checked` 仅表示公开资料已核对，账号领取状态不进仓库。
-3. 修改[推荐预设](data/presets.json)或[公告](data/notices.json)后，一并更新 [release.json](data/release.json) 的 `updated_at`。助手换版时核对正式标签、提交、日期和公开 Compose。跑两种构建并提交默认模式生成的公开 JSON。CI 不抓取助手仓库，本地可用新版助手工作树做契约验证。
+3. 修改兑换码、[推荐预设](data/presets.json)或[公告](data/notices.json)后，一并更新 [release.json](data/release.json) 的 `updated_at`。助手换版时核对正式标签、提交、日期和公开 Compose。跑两种构建并提交默认模式生成的公开 JSON。CI 不抓取助手仓库，本地可用新版助手工作树做契约验证。
 
 ### 0+1 角色建档
 
@@ -42,7 +42,8 @@ V2 客户端使用严格的额外字段校验。构建器将每步动作和毫�
 
 - [手工配置](data/calendar-manual.json) 维护同名活动的模块绑定、周期锚点与高优先级完整事件。相同 `kind` 和 `name` 的手工事件最后合并。每周一 05:00 重置周本，轨外之境按已知赛期每 14 天推算，未知赛期不借用上一期名称。
 - [日历](data/calendar.json) 使用带时区的北京时间。公告截止分钟包括在内。用 `lib/calendar.mjs` 根据当前时间计算状态与剩余时间，避免倒计时引发无意义的定时提交。只在内容改变时刷新 `updated_at`。导出到 `downloads/calendar.json`，不改变战斗与兑换码批次。
-- 对明确标注「兑换码」或「礼包码」的完整字母数字串去重，排除已收录的国服码。新线索仅保存在 `code_candidates`。人工核对区服、来源和期限后再写入 `data/codes.json`。
+- 采集器只从官网公告正文提取单独成行、标注「兑换码」或「礼包码」且同时含字母和数字的 6–24 位串。排除已收录的国服码后，新线索只写入日历的 `code_candidates`，不会改写 [分服兑换码](data/codes.json)。
+- 纯字母码、直播码和社群临时码可能漏检。对照[国服 TapTap 官方公告](https://www.taptap.cn/app/714119/topic?type=official)或官方直播原文核实区服、奖励和期限后，直接按[更新目录](#更新目录)的步骤补入 `data/codes.json`，无需等日历同步。
 - 连接超时只重试一次。图鉴标记为 `stale` 时，须确认日历源同步成功、国服版本仍有效，且在开放期内的卡池与官网公告一致。HTTP 错误直接报错。
 - 上游失败、空数据、[Schema](schemas/calendar.schema.json) 不符、时间倒置、卡池冲突或丢失未到期活动时，任务报错退出，原文件保持不变。只有单测、双站构建和目录比对全部通过，工作流才提交日历源与导出文件。Netlify 由 Git 集成构建。因 [GitHub 的令牌触发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)，推送后显式触发 Pages 工作流。仓库需允许 Actions 写入 main 并触发工作流。
 

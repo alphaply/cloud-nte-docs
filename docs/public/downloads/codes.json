@@ -1,8 +1,23 @@
 {
   "schema": 2,
-  "version": "a749e311787870013db2fbb14a5b6cf3c202a449f496298ad1e176c5b6f2c2b8",
-  "updated_at": "2026-12-27T11:58:58Z",
+  "version": "473523a1cad5fdb820f60fc5731165e44cbe14443295189d45375b902b3de1d4",
+  "updated_at": "2027-01-01T07:25:08Z",
   "codes": [
+    {
+      "code": "MIRTH",
+      "region": "国服",
+      "rewards": "环石×50、方斯×20000、资深猎人攻略×3",
+      "event": "海特洛之声丨岁启新程",
+      "verified_at": "2027-01-01",
+      "expires_at": "2027-01-31T00:00:00+08:00",
+      "status": "checked",
+      "sources": [
+        {
+          "name": "《异环》TapTap 官方公告",
+          "url": "https://www.taptap.cn/moment/887716234479536728"
+        }
+      ]
+    },
     {
       "code": "CRAZYPUKALAND",
       "region": "国服",
