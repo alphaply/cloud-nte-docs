@@ -104,7 +104,7 @@ diff -r dist/nas/downloads dist/pages/downloads
 
 安装包仅托管于助手的 [GitHub Releases](https://github.com/alphaply/cloud-nte-script/releases)。**不要把安装包放进本仓库、Netlify 或静态站。**
 
-先发助手 [v1.0.7 Release](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.7)，再发文档。[release.json](data/release.json) 的 `version` 是目标标签，`verified` 保存上次核验的正式版。两者不同时，本地按目标版本和平台后缀预览链接，不沿用旧包的大小或摘要。Netlify 正式构建和 Pages 发布流程会拒绝未核验的版本。目录的 `updated_at` 独立于发包日期。
+先发助手 [v1.0.8 Release](https://github.com/alphaply/cloud-nte-script/releases/tag/v1.0.8)，再发文档。[release.json](data/release.json) 的 `version` 是目标标签，`verified` 保存上次核验的正式版。两者不同时，本地按目标版本和平台后缀预览链接，不沿用旧包的大小或摘要。Netlify 正式构建和 Pages 发布流程会拒绝未核验的版本。目录的 `updated_at` 独立于发包日期。
 
 确认正式版已设为 Latest，把预构建 ZIP 和九个桌面包下载到仓库外。实算字节数和 SHA-256，对照 Release、`latest.json`、`SHA256SUMS.txt` 及对应的 `desktop-` 清单，核对包内 `.release_meta.json` 与标签提交。更新 `verified` 的标签、提交、日期和 ZIP 元数据，再跑 `npm run desktop:sync`，逐项比对 [desktop.json](data/desktop.json)。同步[更新说明](docs/guide/index.md#changes)，复跑双站构建，确认预览提示消失后再发布。
 
