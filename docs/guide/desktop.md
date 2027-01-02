@@ -14,7 +14,7 @@ const checksums = downloadRoot(version) + 'desktop-SHA256SUMS.txt'
 
 <DesktopDownload/>
 
-更新[警车巡场路线](./index.md#changes)只需在托盘点「检查更新…」，不用重装桌面版。
+已安装桌面版的用户在托盘点「检查更新…」即可，无需重装。[查看本版更新](./index.md#changes)
 
 ## 安装和首次启动 {#start}
 

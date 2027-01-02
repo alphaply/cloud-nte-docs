@@ -1,17 +1,17 @@
 {
-  "version": "v1.0.6",
+  "version": "v1.0.7",
   "repo": "https://github.com/alphaply/cloud-nte-script",
   "updated_at": "2027-01-01T07:25:08Z",
   "min_app_version": "0.1.5.0",
   "verified": {
-    "version": "v1.0.6",
-    "sha": "2560800c1f2340751182fcee9176280ff05d2573",
-    "date": "2027-01-01",
+    "version": "v1.0.7",
+    "sha": "4fbaf72f4ae07acd24f12b099c9b0f6871570d8b",
+    "date": "2027-01-02",
     "prebuilt": {
-      "name": "cloud-nte-script-v1.0.6-prebuilt.zip",
-      "size": 32773680,
-      "sha256": "791acf487b56b3c0662e7d7839fd13ea61d3032d7bbecbc078b35cc02739bbe2",
-      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.6/cloud-nte-script-v1.0.6-prebuilt.zip"
+      "name": "cloud-nte-script-v1.0.7-prebuilt.zip",
+      "size": 32778270,
+      "sha256": "1d08b71370940fdf82e51b4931d3ceff8d5f77f72b43bdfb4596659397d0ba8c",
+      "url": "https://github.com/alphaply/cloud-nte-script/releases/download/v1.0.7/cloud-nte-script-v1.0.7-prebuilt.zip"
     }
   }
 }
